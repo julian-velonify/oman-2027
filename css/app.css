@@ -162,4 +162,4 @@ body:not(.learning) #app{max-width:none;margin-left:104px;padding:36px 48px 60px
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .steps{margin:14px 0;padding-left:22px;display:grid;gap:12px}.steps li::marker{font-weight:600;color:var(--wadi)}
-.people .btn{min-height:60px;font-size:1.0625rem}.trip{margin-bottom:18px}.who{color:var(--wadi);font-weight:500}.plain{display:grid;gap:8px;padding:0;margin:8px 0 0;list-style:none;color:var(--mute)}
+.people .btn{min-height:60px;font-size:1.0625rem}.trip{margin:22px 0 18px}.who{color:var(--wadi);font-weight:500}.plain{display:grid;gap:8px;padding:0;margin:8px 0 0;list-style:none;color:var(--mute)}
