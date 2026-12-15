@@ -1,0 +1,223 @@
+{
+ "week": 9,
+ "title": "Souq und Handeln",
+ "items": [
+  {
+   "id": "w09-01",
+   "ar": "سُوق",
+   "tr": "sūq",
+   "de": "Souq, Markt",
+   "type": "word",
+   "ex": {
+    "ar": "أَيْنَ السُّوق؟",
+    "tr": "aina s-sūq",
+    "de": "Wo ist der Souq?"
+   }
+  },
+  {
+   "id": "w09-02",
+   "ar": "ذَلِك",
+   "tr": "dhālika",
+   "de": "jenes, das da",
+   "type": "word",
+   "ex": {
+    "ar": "أُرِيد ذَلِك",
+    "tr": "urīd dhālika",
+    "de": "Ich möchte das da"
+   }
+  },
+  {
+   "id": "w09-03",
+   "ar": "أَشْتَري",
+   "tr": "aschtarī",
+   "de": "ich kaufe",
+   "type": "word",
+   "ex": {
+    "ar": "أَشْتَري هَذا",
+    "tr": "aschtarī hādhā",
+    "de": "Ich kaufe das"
+   }
+  },
+  {
+   "id": "w09-04",
+   "ar": "أَنا أَنْظُر فَقَط",
+   "tr": "anā anẓur faqaṭ",
+   "de": "Ich schaue nur",
+   "type": "phrase"
+  },
+  {
+   "id": "w09-05",
+   "ar": "سِعْر",
+   "tr": "siʿr",
+   "de": "Preis",
+   "type": "word",
+   "ex": {
+    "ar": "السِّعْر غالي",
+    "tr": "as-siʿr ghālī",
+    "de": "Der Preis ist hoch"
+   }
+  },
+  {
+   "id": "w09-06",
+   "ar": "أَقَلّ",
+   "tr": "aqall",
+   "de": "weniger, billiger",
+   "type": "word",
+   "ex": {
+    "ar": "سِعْر أَقَلّ",
+    "tr": "siʿr aqall",
+    "de": "Ein niedrigerer Preis"
+   }
+  },
+  {
+   "id": "w09-07",
+   "ar": "أَكْثَر",
+   "tr": "akthar",
+   "de": "mehr",
+   "type": "word",
+   "ex": {
+    "ar": "أُرِيد أَكْثَر",
+    "tr": "urīd akthar",
+    "de": "Ich möchte mehr"
+   }
+  },
+  {
+   "id": "w09-08",
+   "ar": "كَبير",
+   "tr": "kabīr",
+   "de": "groß",
+   "type": "word",
+   "ex": {
+    "ar": "هَذا كَبير",
+    "tr": "hādhā kabīr",
+    "de": "Das ist groß"
+   }
+  },
+  {
+   "id": "w09-09",
+   "ar": "صَغير",
+   "tr": "ṣaghīr",
+   "de": "klein",
+   "type": "word",
+   "ex": {
+    "ar": "هَذا صَغير",
+    "tr": "hādhā ṣaghīr",
+    "de": "Das ist klein"
+   }
+  },
+  {
+   "id": "w09-10",
+   "ar": "لَوْن",
+   "tr": "laun",
+   "de": "Farbe",
+   "type": "word",
+   "ex": {
+    "ar": "ما اللَّوْن؟",
+    "tr": "mā l-laun",
+    "de": "Welche Farbe?"
+   }
+  },
+  {
+   "id": "w09-11",
+   "ar": "هَدِيَّة",
+   "tr": "hadiyya",
+   "de": "Geschenk",
+   "type": "word",
+   "ex": {
+    "ar": "هَذا هَدِيَّة",
+    "tr": "hādhā hadiyya",
+    "de": "Das ist ein Geschenk"
+   }
+  },
+  {
+   "id": "w09-12",
+   "ar": "بَخور",
+   "tr": "bakhūr",
+   "de": "Räucherwerk",
+   "type": "word",
+   "ex": {
+    "ar": "بَخور عُمانِيّ",
+    "tr": "bakhūr ʿumānī",
+    "de": "Omanisches Räucherwerk"
+   }
+  },
+  {
+   "id": "w09-13",
+   "ar": "لُبان",
+   "tr": "lubān",
+   "de": "Weihrauch",
+   "type": "word",
+   "note": "Omans berühmtes Harz aus Dhofar",
+   "ex": {
+    "ar": "لُبان وَبَخور",
+    "tr": "lubān wa-bakhūr",
+    "de": "Weihrauch und Räucherwerk"
+   }
+  },
+  {
+   "id": "w09-14",
+   "ar": "خِنْجَر",
+   "tr": "khandschar",
+   "de": "Krummdolch",
+   "type": "word",
+   "note": "Der Khanjar ist Omans Wahrzeichen",
+   "ex": {
+    "ar": "خِنْجَر عُمانِيّ",
+    "tr": "khandschar ʿumānī",
+    "de": "Omanischer Khanjar"
+   }
+  },
+  {
+   "id": "w09-15",
+   "ar": "فِضَّة",
+   "tr": "fiḍḍa",
+   "de": "Silber",
+   "type": "word",
+   "ex": {
+    "ar": "خِنْجَر فِضَّة",
+    "tr": "khandschar fiḍḍa",
+    "de": "Silberdolch"
+   }
+  },
+  {
+   "id": "w09-16",
+   "ar": "قُماش",
+   "tr": "qumāsch",
+   "de": "Stoff",
+   "type": "word",
+   "ex": {
+    "ar": "قُماش جَميل",
+    "tr": "qumāsch dschamīl",
+    "de": "Schöner Stoff"
+   }
+  },
+  {
+   "id": "w09-17",
+   "ar": "ما آخِر سِعْر؟",
+   "tr": "mā ākhir siʿr",
+   "de": "Was ist dein letzter Preis?",
+   "type": "phrase"
+  },
+  {
+   "id": "w09-18",
+   "ar": "هَذا كَثير",
+   "tr": "hādhā kathīr",
+   "de": "Das ist zu viel",
+   "type": "phrase"
+  },
+  {
+   "id": "w09-19",
+   "ar": "هَلْ يُمْكِن خَصْم؟",
+   "tr": "hal yumkin khaṣm",
+   "de": "Ist ein Rabatt möglich?",
+   "type": "phrase"
+  },
+  {
+   "id": "w09-20",
+   "ar": "اِتَّفَقْنا",
+   "tr": "ittafaqnā",
+   "de": "Abgemacht",
+   "type": "phrase"
+  }
+ ]
+}

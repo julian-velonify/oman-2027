@@ -1,0 +1,234 @@
+{
+ "week": 8,
+ "title": "Trinken und Restaurant",
+ "items": [
+  {
+   "id": "w08-01",
+   "ar": "قَهْوَة",
+   "tr": "qahwa",
+   "de": "Kaffee",
+   "type": "word",
+   "note": "Omanische Kahwa: Kardamom, dazu Datteln",
+   "ex": {
+    "ar": "قَهْوَة وَتَمْر",
+    "tr": "qahwa wa-tamr",
+    "de": "Kaffee und Datteln"
+   }
+  },
+  {
+   "id": "w08-02",
+   "ar": "شاي",
+   "tr": "schāy",
+   "de": "Tee",
+   "type": "word",
+   "ex": {
+    "ar": "شاي، مِنْ فَضْلِك",
+    "tr": "schāy, min faḍlik",
+    "de": "Tee, bitte"
+   }
+  },
+  {
+   "id": "w08-03",
+   "ar": "حَليب",
+   "tr": "ḥalīb",
+   "de": "Milch",
+   "type": "word",
+   "ex": {
+    "ar": "شاي وَحَليب",
+    "tr": "schāy wa-ḥalīb",
+    "de": "Tee und Milch"
+   }
+  },
+  {
+   "id": "w08-04",
+   "ar": "عَصير",
+   "tr": "ʿaṣīr",
+   "de": "Saft",
+   "type": "word",
+   "ex": {
+    "ar": "عَصير فاكِهَة",
+    "tr": "ʿaṣīr fākiha",
+    "de": "Fruchtsaft"
+   }
+  },
+  {
+   "id": "w08-05",
+   "ar": "سُكَّر",
+   "tr": "sukkar",
+   "de": "Zucker",
+   "type": "word",
+   "ex": {
+    "ar": "شاي وَسُكَّر",
+    "tr": "schāy wa-sukkar",
+    "de": "Tee und Zucker"
+   }
+  },
+  {
+   "id": "w08-06",
+   "ar": "بِدون",
+   "tr": "bidūn",
+   "de": "ohne",
+   "type": "word",
+   "ex": {
+    "ar": "قَهْوَة بِدون سُكَّر",
+    "tr": "qahwa bidūn sukkar",
+    "de": "Kaffee ohne Zucker"
+   }
+  },
+  {
+   "id": "w08-07",
+   "ar": "مَعَ",
+   "tr": "maʿa",
+   "de": "mit",
+   "type": "word",
+   "ex": {
+    "ar": "شاي مَعَ حَليب",
+    "tr": "schāy maʿa ḥalīb",
+    "de": "Tee mit Milch"
+   }
+  },
+  {
+   "id": "w08-08",
+   "ar": "ثَلْج",
+   "tr": "thaldsch",
+   "de": "Eis",
+   "type": "word",
+   "ex": {
+    "ar": "ماء بِدون ثَلْج",
+    "tr": "māʾ bidūn thaldsch",
+    "de": "Wasser ohne Eis"
+   }
+  },
+  {
+   "id": "w08-09",
+   "ar": "بارِد",
+   "tr": "bārid",
+   "de": "kalt",
+   "type": "word",
+   "ex": {
+    "ar": "ماء بارِد",
+    "tr": "māʾ bārid",
+    "de": "Kaltes Wasser"
+   }
+  },
+  {
+   "id": "w08-10",
+   "ar": "ساخِن",
+   "tr": "sākhin",
+   "de": "heiß (Getränk, Speise)",
+   "type": "word",
+   "ex": {
+    "ar": "شاي ساخِن",
+    "tr": "schāy sākhin",
+    "de": "Heißer Tee"
+   }
+  },
+  {
+   "id": "w08-11",
+   "ar": "مَطْعَم",
+   "tr": "maṭʿam",
+   "de": "Restaurant",
+   "type": "word",
+   "ex": {
+    "ar": "أَيْنَ المَطْعَم؟",
+    "tr": "aina l-maṭʿam",
+    "de": "Wo ist das Restaurant?"
+   }
+  },
+  {
+   "id": "w08-12",
+   "ar": "قائِمَة الطَّعام",
+   "tr": "qāʾimat aṭ-ṭaʿām",
+   "de": "Speisekarte",
+   "type": "phrase",
+   "gulf": {
+    "ar": "مِنيو",
+    "tr": "minyu"
+   }
+  },
+  {
+   "id": "w08-13",
+   "ar": "طاوِلَة",
+   "tr": "ṭāwila",
+   "de": "Tisch",
+   "type": "word",
+   "ex": {
+    "ar": "طاوِلَة لِأَرْبَعَة",
+    "tr": "ṭāwila li-arbaʿa",
+    "de": "Tisch für vier"
+   }
+  },
+  {
+   "id": "w08-14",
+   "ar": "الحِساب مِنْ فَضْلِك",
+   "tr": "al-ḥisāb min faḍlik",
+   "de": "Die Rechnung, bitte",
+   "type": "phrase"
+  },
+  {
+   "id": "w08-15",
+   "ar": "هَلْ عِنْدَكُم …؟",
+   "tr": "hal ʿindakum …",
+   "de": "Habt ihr …?",
+   "type": "phrase"
+  },
+  {
+   "id": "w08-16",
+   "ar": "حارّ",
+   "tr": "ḥārr",
+   "de": "scharf",
+   "type": "word",
+   "note": "Auch „heiß“ beim Wetter",
+   "ex": {
+    "ar": "رُزّ حارّ",
+    "tr": "ruzz ḥārr",
+    "de": "Scharfer Reis"
+   }
+  },
+  {
+   "id": "w08-17",
+   "ar": "عَطْشان",
+   "tr": "ʿaṭschān",
+   "de": "durstig",
+   "type": "word",
+   "note": "Frau: ʿaṭschāna",
+   "ex": {
+    "ar": "أَنا عَطْشان",
+    "tr": "anā ʿaṭschān",
+    "de": "Ich habe Durst"
+   }
+  },
+  {
+   "id": "w08-18",
+   "ar": "كوب",
+   "tr": "kūb",
+   "de": "Glas, Tasse",
+   "type": "word",
+   "ex": {
+    "ar": "كوب ماء",
+    "tr": "kūb māʾ",
+    "de": "Ein Glas Wasser"
+   }
+  },
+  {
+   "id": "w08-19",
+   "ar": "زُجاجَة",
+   "tr": "zudschādscha",
+   "de": "Flasche",
+   "type": "word",
+   "ex": {
+    "ar": "زُجاجَة ماء",
+    "tr": "zudschādschat māʾ",
+    "de": "Eine Flasche Wasser"
+   }
+  },
+  {
+   "id": "w08-20",
+   "ar": "بِالهَنا وَالشِّفا",
+   "tr": "bi-l-hanā wa-sch-schifā",
+   "de": "Guten Appetit",
+   "type": "phrase",
+   "note": "Üblicher Wunsch am Tisch in der Golfregion"
+  }
+ ]
+}

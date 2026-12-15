@@ -1,0 +1,146 @@
+{
+ "week": 18,
+ "title": "Generalprobe",
+ "items": [
+  {
+   "id": "w18-01",
+   "ar": "هَلْ عِنْدَكُم غُرْفَة لِأَرْبَعَة؟",
+   "tr": "hal ʿindakum ghurfa li-arbaʿa",
+   "de": "Habt ihr ein Zimmer für vier?",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-02",
+   "ar": "غُرْفَة لِلَيْلَتَيْن، مِنْ فَضْلِك",
+   "tr": "ghurfa li-lailatain, min faḍlik",
+   "de": "Ein Zimmer für zwei Nächte, bitte",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-03",
+   "ar": "مَتى الفُطور؟",
+   "tr": "matā l-fuṭūr",
+   "de": "Wann gibt es Frühstück?",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-04",
+   "ar": "أَيْنَ أَقْرَب صَيْدَلِيَّة، لَوْ سَمَحْت؟",
+   "tr": "aina aqrab ṣaidaliyya, lau samaḥt",
+   "de": "Wo ist die nächste Apotheke, bitte?",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-05",
+   "ar": "أَحْتاج إِلى طَبيب الآن",
+   "tr": "aḥtādsch ilā ṭabīb al-ān",
+   "de": "Ich brauche jetzt einen Arzt",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-06",
+   "ar": "عِنْدي أَلَم فِي الرَّأْس وَحُمّى",
+   "tr": "ʿindī alam fī r-raʾs wa-ḥummā",
+   "de": "Ich habe Kopfschmerzen und Fieber",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-07",
+   "ar": "نُرِيد تاكْسي إِلى الفُنْدُق",
+   "tr": "nurīd tāksī ilā l-funduq",
+   "de": "Wir möchten ein Taxi zum Hotel",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-08",
+   "ar": "كَمْ رِيالًا إِلى المَطار؟",
+   "tr": "kam riyālan ilā l-maṭār",
+   "de": "Wie viele Rial bis zum Flughafen?",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-09",
+   "ar": "هَلْ هَذا الطَّريق إِلى المَسْجِد الكَبير؟",
+   "tr": "hal hādhā aṭ-ṭarīq ilā l-masdschid al-kabīr",
+   "de": "Ist das der Weg zur großen Moschee?",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-10",
+   "ar": "مَتى يَفْتَح السُّوق؟",
+   "tr": "matā yaftaḥ as-sūq",
+   "de": "Wann öffnet der Souq?",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-11",
+   "ar": "هَلْ تَقْبَلون بِطاقَة؟",
+   "tr": "hal taqbalūn biṭāqa",
+   "de": "Nehmt ihr Karte?",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-12",
+   "ar": "أَنا نَباتي، بِدون لَحْم وَسَمَك",
+   "tr": "anā nabātī, bidūn laḥm wa-samak",
+   "de": "Ich bin Vegetarier, ohne Fleisch und Fisch",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-13",
+   "ar": "هَذا حارّ جِدًّا لي",
+   "tr": "hādhā ḥārr dschiddan lī",
+   "de": "Das ist zu scharf für mich",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-14",
+   "ar": "أُرِيد قَهْوَة عُمانِيَّة وَتَمْر",
+   "tr": "urīd qahwa ʿumāniyya wa-tamr",
+   "de": "Ich möchte omanischen Kaffee und Datteln",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-15",
+   "ar": "كَيْفَ أَصِلُ إِلى الشّاطِئ؟",
+   "tr": "kaifa aṣilu ilā asch-schāṭiʾ",
+   "de": "Wie komme ich zum Strand?",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-16",
+   "ar": "غَدًا نَحْنُ فِي الصَّحْراء",
+   "tr": "ghadan naḥnu fī ṣ-ṣaḥrāʾ",
+   "de": "Morgen sind wir in der Wüste",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-17",
+   "ar": "أَنا مِنْ أَلْمانِيا، وَأَنْتَ؟",
+   "tr": "anā min almānyā, wa-anta",
+   "de": "Ich komme aus Deutschland, und du?",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-18",
+   "ar": "شُكْرًا لَكَ، عُمان بَلَد رائِع",
+   "tr": "schukran laka, ʿumān balad rāʾiʿ",
+   "de": "Danke dir, Oman ist ein tolles Land",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-19",
+   "ar": "تَكَلَّمْ بِبُطْء، مِنْ فَضْلِك",
+   "tr": "takallam bi-buṭʾ, min faḍlik",
+   "de": "Sprich bitte langsam",
+   "type": "phrase"
+  },
+  {
+   "id": "w18-20",
+   "ar": "أَتَمَنّى أَنْ أَعودَ إِلى عُمان",
+   "tr": "atamannā an aʿūda ilā ʿumān",
+   "de": "Ich hoffe, ich komme nach Oman zurück",
+   "type": "phrase"
+  }
+ ]
+}

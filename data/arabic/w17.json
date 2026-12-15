@@ -1,0 +1,205 @@
+{
+ "week": 17,
+ "title": "Smalltalk",
+ "items": [
+  {
+   "id": "w17-01",
+   "ar": "مِنْ أَيْنَ أَنْتُم؟",
+   "tr": "min aina antum",
+   "de": "Woher kommt ihr?",
+   "type": "phrase"
+  },
+  {
+   "id": "w17-02",
+   "ar": "هَلْ هَذِهِ أَوَّل زِيارَة لَكَ؟",
+   "tr": "hal hādhihi awwal ziyāra laka",
+   "de": "Ist das dein erster Besuch?",
+   "type": "phrase"
+  },
+  {
+   "id": "w17-03",
+   "ar": "أَعْجَبَتْني عُمان كَثيرًا",
+   "tr": "aʿdschabatnī ʿumān kathīran",
+   "de": "Oman gefällt mir sehr",
+   "type": "phrase"
+  },
+  {
+   "id": "w17-04",
+   "ar": "بَلَد",
+   "tr": "balad",
+   "de": "Land",
+   "type": "word",
+   "ex": {
+    "ar": "بَلَد جَميل",
+    "tr": "balad dschamīl",
+    "de": "Ein schönes Land"
+   }
+  },
+  {
+   "id": "w17-05",
+   "ar": "ناس",
+   "tr": "nās",
+   "de": "Menschen, Leute",
+   "type": "word",
+   "ex": {
+    "ar": "النّاس لَطيفون",
+    "tr": "an-nās laṭīfūn",
+    "de": "Die Leute sind freundlich"
+   }
+  },
+  {
+   "id": "w17-06",
+   "ar": "لَطيف",
+   "tr": "laṭīf",
+   "de": "nett, freundlich",
+   "type": "word",
+   "ex": {
+    "ar": "هَذا لَطيف، شُكْرًا",
+    "tr": "hādhā laṭīf, schukran",
+    "de": "Das ist nett, danke"
+   }
+  },
+  {
+   "id": "w17-07",
+   "ar": "عائِلَة",
+   "tr": "ʿāʾila",
+   "de": "Familie",
+   "type": "word",
+   "ex": {
+    "ar": "عائِلَتي كَبيرَة",
+    "tr": "ʿāʾilatī kabīra",
+    "de": "Meine Familie ist groß"
+   }
+  },
+  {
+   "id": "w17-08",
+   "ar": "صَديق",
+   "tr": "ṣadīq",
+   "de": "Freund",
+   "type": "word",
+   "note": "Freundin: ṣadīqa",
+   "ex": {
+    "ar": "هَذا صَديقي",
+    "tr": "hādhā ṣadīqī",
+    "de": "Das ist mein Freund"
+   }
+  },
+  {
+   "id": "w17-09",
+   "ar": "مُتَزَوِّج",
+   "tr": "mutazawwidsch",
+   "de": "verheiratet",
+   "type": "word",
+   "note": "Frau: mutazawwidscha",
+   "ex": {
+    "ar": "أَنا مُتَزَوِّج",
+    "tr": "anā mutazawwidsch",
+    "de": "Ich bin verheiratet"
+   }
+  },
+  {
+   "id": "w17-10",
+   "ar": "عَمَل",
+   "tr": "ʿamal",
+   "de": "Arbeit",
+   "type": "word",
+   "ex": {
+    "ar": "عَمَلي جَميل",
+    "tr": "ʿamalī dschamīl",
+    "de": "Meine Arbeit ist schön"
+   }
+  },
+  {
+   "id": "w17-11",
+   "ar": "أُحِبّ",
+   "tr": "uḥibb",
+   "de": "ich mag, ich liebe",
+   "type": "word",
+   "ex": {
+    "ar": "أُحِبّ القَهْوَة العُمانِيَّة",
+    "tr": "uḥibb al-qahwa al-ʿumāniyya",
+    "de": "Ich mag omanischen Kaffee"
+   }
+  },
+  {
+   "id": "w17-12",
+   "ar": "لا أُحِبّ الحارّ",
+   "tr": "lā uḥibb al-ḥārr",
+   "de": "Ich mag nichts Scharfes",
+   "type": "phrase"
+  },
+  {
+   "id": "w17-13",
+   "ar": "هَلْ تُحِبّ القَهْوَة؟",
+   "tr": "hal tuḥibb al-qahwa",
+   "de": "Magst du Kaffee?",
+   "type": "phrase",
+   "note": "Zu einer Frau: tuḥibbīn"
+  },
+  {
+   "id": "w17-14",
+   "ar": "أَنا هُنا أُسْبوعَيْن",
+   "tr": "anā hunā usbūʿain",
+   "de": "Ich bin zwei Wochen hier",
+   "type": "phrase"
+  },
+  {
+   "id": "w17-15",
+   "ar": "رائِع",
+   "tr": "rāʾiʿ",
+   "de": "toll, wunderbar",
+   "type": "word",
+   "ex": {
+    "ar": "الجَبَل رائِع",
+    "tr": "al-dschabal rāʾiʿ",
+    "de": "Der Berg ist toll"
+   }
+  },
+  {
+   "id": "w17-16",
+   "ar": "صورَة",
+   "tr": "ṣūra",
+   "de": "Foto",
+   "type": "word",
+   "ex": {
+    "ar": "صورَة، مِنْ فَضْلِك",
+    "tr": "ṣūra, min faḍlik",
+    "de": "Ein Foto, bitte"
+   }
+  },
+  {
+   "id": "w17-17",
+   "ar": "هَلْ يُمْكِنُني أَخْذ صورَة؟",
+   "tr": "hal yumkinunī akhdh ṣūra",
+   "de": "Darf ich ein Foto machen?",
+   "type": "phrase",
+   "note": "Bei Menschen immer vorher fragen"
+  },
+  {
+   "id": "w17-18",
+   "ar": "أَتَمَنّى لَكَ يَوْمًا سَعيدًا",
+   "tr": "atamannā laka yauman saʿīdan",
+   "de": "Ich wünsche dir einen schönen Tag",
+   "type": "phrase"
+  },
+  {
+   "id": "w17-19",
+   "ar": "سَعيد",
+   "tr": "saʿīd",
+   "de": "glücklich, froh",
+   "type": "word",
+   "ex": {
+    "ar": "أَنا سَعيد هُنا",
+    "tr": "anā saʿīd hunā",
+    "de": "Ich bin hier glücklich"
+   }
+  },
+  {
+   "id": "w17-20",
+   "ar": "أَراكَ قَريبًا",
+   "tr": "arāka qarīban",
+   "de": "Wir sehen uns bald",
+   "type": "phrase"
+  }
+ ]
+}

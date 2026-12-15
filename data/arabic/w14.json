@@ -1,0 +1,251 @@
+{
+ "week": 14,
+ "title": "Zeit und Tage",
+ "items": [
+  {
+   "id": "w14-01",
+   "ar": "اليَوْم",
+   "tr": "al-yaum",
+   "de": "heute",
+   "type": "word",
+   "ex": {
+    "ar": "اليَوْم جَميل",
+    "tr": "al-yaum dschamīl",
+    "de": "Heute ist es schön"
+   }
+  },
+  {
+   "id": "w14-02",
+   "ar": "غَدًا",
+   "tr": "ghadan",
+   "de": "morgen",
+   "type": "word",
+   "gulf": {
+    "ar": "بُكْرَة",
+    "tr": "bukra"
+   },
+   "ex": {
+    "ar": "إِلى اللِّقاء غَدًا",
+    "tr": "ilā l-liqāʾ ghadan",
+    "de": "Bis morgen"
+   }
+  },
+  {
+   "id": "w14-03",
+   "ar": "أَمْس",
+   "tr": "ams",
+   "de": "gestern",
+   "type": "word",
+   "ex": {
+    "ar": "أَمْس فِي السُّوق",
+    "tr": "ams fī s-sūq",
+    "de": "Gestern im Souq"
+   }
+  },
+  {
+   "id": "w14-04",
+   "ar": "الآن",
+   "tr": "al-ān",
+   "de": "jetzt",
+   "type": "word",
+   "gulf": {
+    "ar": "الحين",
+    "tr": "al-ḥīn"
+   },
+   "ex": {
+    "ar": "أُرِيد الحِساب الآن",
+    "tr": "urīd al-ḥisāb al-ān",
+    "de": "Ich möchte jetzt die Rechnung"
+   }
+  },
+  {
+   "id": "w14-05",
+   "ar": "بَعْد",
+   "tr": "baʿd",
+   "de": "nach, später",
+   "type": "word",
+   "ex": {
+    "ar": "بَعْد ساعَة",
+    "tr": "baʿd sāʿa",
+    "de": "In einer Stunde"
+   }
+  },
+  {
+   "id": "w14-06",
+   "ar": "صَباح",
+   "tr": "ṣabāḥ",
+   "de": "Morgen (Tageszeit)",
+   "type": "word",
+   "ex": {
+    "ar": "الفُطور فِي الصَّباح",
+    "tr": "al-fuṭūr fī ṣ-ṣabāḥ",
+    "de": "Frühstück am Morgen"
+   }
+  },
+  {
+   "id": "w14-07",
+   "ar": "ظُهْر",
+   "tr": "ẓuhr",
+   "de": "Mittag",
+   "type": "word",
+   "ex": {
+    "ar": "الغَداء عِنْد الظُّهْر",
+    "tr": "al-ghadāʾ ʿind aẓ-ẓuhr",
+    "de": "Mittagessen am Mittag"
+   }
+  },
+  {
+   "id": "w14-08",
+   "ar": "مَساء",
+   "tr": "masāʾ",
+   "de": "Abend",
+   "type": "word",
+   "ex": {
+    "ar": "مَساء جَميل",
+    "tr": "masāʾ dschamīl",
+    "de": "Schöner Abend"
+   }
+  },
+  {
+   "id": "w14-09",
+   "ar": "ساعَة",
+   "tr": "sāʿa",
+   "de": "Stunde, Uhr",
+   "type": "word",
+   "ex": {
+    "ar": "ساعَة واحِدَة",
+    "tr": "sāʿa wāḥida",
+    "de": "Eine Stunde"
+   }
+  },
+  {
+   "id": "w14-10",
+   "ar": "كَمِ السّاعَة؟",
+   "tr": "kami s-sāʿa",
+   "de": "Wie spät ist es?",
+   "type": "phrase"
+  },
+  {
+   "id": "w14-11",
+   "ar": "يَوْم",
+   "tr": "yaum",
+   "de": "Tag",
+   "type": "word",
+   "ex": {
+    "ar": "يَوْم جَميل",
+    "tr": "yaum dschamīl",
+    "de": "Ein schöner Tag"
+   }
+  },
+  {
+   "id": "w14-12",
+   "ar": "أُسْبوع",
+   "tr": "usbūʿ",
+   "de": "Woche",
+   "type": "word",
+   "ex": {
+    "ar": "أُسْبوع واحِد",
+    "tr": "usbūʿ wāḥid",
+    "de": "Eine Woche"
+   }
+  },
+  {
+   "id": "w14-13",
+   "ar": "شَهْر",
+   "tr": "schahr",
+   "de": "Monat",
+   "type": "word",
+   "note": "Wir reisen im Mai: schahr māyū",
+   "ex": {
+    "ar": "فِي شَهْر مايو",
+    "tr": "fī schahr māyū",
+    "de": "Im Monat Mai"
+   }
+  },
+  {
+   "id": "w14-14",
+   "ar": "الأَحَد",
+   "tr": "al-aḥad",
+   "de": "Sonntag",
+   "type": "word",
+   "ex": {
+    "ar": "اليَوْم الأَحَد",
+    "tr": "al-yaum al-aḥad",
+    "de": "Heute ist Sonntag"
+   }
+  },
+  {
+   "id": "w14-15",
+   "ar": "الاِثْنَيْن",
+   "tr": "al-ithnain",
+   "de": "Montag",
+   "type": "word",
+   "ex": {
+    "ar": "غَدًا الاِثْنَيْن",
+    "tr": "ghadan al-ithnain",
+    "de": "Morgen ist Montag"
+   }
+  },
+  {
+   "id": "w14-16",
+   "ar": "الثُّلاثاء",
+   "tr": "ath-thulāthāʾ",
+   "de": "Dienstag",
+   "type": "word",
+   "ex": {
+    "ar": "أَمْس الثُّلاثاء",
+    "tr": "ams ath-thulāthāʾ",
+    "de": "Gestern war Dienstag"
+   }
+  },
+  {
+   "id": "w14-17",
+   "ar": "الأَرْبِعاء",
+   "tr": "al-arbiʿāʾ",
+   "de": "Mittwoch",
+   "type": "word",
+   "ex": {
+    "ar": "اليَوْم الأَرْبِعاء",
+    "tr": "al-yaum al-arbiʿāʾ",
+    "de": "Heute ist Mittwoch"
+   }
+  },
+  {
+   "id": "w14-18",
+   "ar": "الخَميس",
+   "tr": "al-khamīs",
+   "de": "Donnerstag",
+   "type": "word",
+   "ex": {
+    "ar": "غَدًا الخَميس",
+    "tr": "ghadan al-khamīs",
+    "de": "Morgen ist Donnerstag"
+   }
+  },
+  {
+   "id": "w14-19",
+   "ar": "الجُمْعَة",
+   "tr": "al-dschumʿa",
+   "de": "Freitag",
+   "type": "word",
+   "note": "Wochenende in Oman: Freitag und Samstag",
+   "ex": {
+    "ar": "غَدًا الجُمْعَة",
+    "tr": "ghadan al-dschumʿa",
+    "de": "Morgen ist Freitag"
+   }
+  },
+  {
+   "id": "w14-20",
+   "ar": "السَّبْت",
+   "tr": "as-sabt",
+   "de": "Samstag",
+   "type": "word",
+   "ex": {
+    "ar": "اليَوْم السَّبْت",
+    "tr": "al-yaum as-sabt",
+    "de": "Heute ist Samstag"
+   }
+  }
+ ]
+}

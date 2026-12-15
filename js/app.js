@@ -1,0 +1,384 @@
+import { get, set, onChange, me, mine, setMine, members, exportAll } from './store.js';
+import * as Sync from './sync.js';
+import { esc, uid, iso, day, addDays, diff, today, fmt, arDigits, safeUrl, icon } from './util.js';
+import { WPLACES, forecast, mayAverage, sky, warnings } from './weather.js';
+import { makeMap, pin, drive, geocode, AIRPORT } from './map.js';
+import { door } from './door.js';
+import * as L from './learn.js';
+
+const app = document.getElementById('app'), nav = document.getElementById('nav'), sheet = document.getElementById('sheet');
+const $ = (s, r = document) => r.querySelector(s);
+const D = { places: [], routes: [], info: [], checklist: [] };
+const ui = { region: '', type: '', loved: false, open: true };
+const TYPES = { wadi: 'Wadi', wueste: 'Wüste', berge: 'Berge', meer: 'Meer', stadt: 'Stadt', kultur: 'Kultur', essen: 'Essen' };
+const STATUS = { idee: 'Idee', route: 'In der Route', gebucht: 'Gebucht' };
+const place = id => D.places.find(p => p.id === id);
+const TABS = [['start', 'Start'], ['guide', 'Guide'], ['reise', 'Reise'], ['arabisch', 'Arabisch'], ['liste', 'Liste']];
+let map = null, tick = null, drawId = 0;
+
+const items = i => Object.entries(get(`trip/plan/${i}`) || {}).filter(([, x]) => x).map(([id, x]) => ({ id, ...x })).sort((a, b) => (a.o || 0) - (b.o || 0));
+const size = () => get('trip/size', 4);
+const trip = () => ({ a: get('trip/start'), b: get('trip/end') });
+const days = () => { const { a, b } = trip(); return a && b ? Array.from({ length: Math.min(60, Math.max(0, diff(a, b)) + 1) }, (_, i) => addDays(a, i)) : []; };
+const stays = () => Object.entries(get('trip/stays', {})).map(([id, s]) => ({ id, ...s })).sort((x, y) => x.in.localeCompare(y.in) || x.out.localeCompare(y.out));
+const routeStays = () => stays().filter(s => s.status !== 'idee');
+const nightAt = d => routeStays().find(s => s.in <= d && d < s.out);
+const hearts = id => Object.keys(get(`trip/hearts/${id}`, {}));
+const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); };
+const sayBtn = t => L.hasVoice() ? `<button class="snd" data-say="${esc(t)}" aria-label="Anhören">${icon('sound')}</button>` : '';
+const head = (t, back) => `<div class="top">${back ? `<a class="ib" href="${back}" aria-label="Zurück">${icon('back')}</a>` : ''}<h1 style="flex:1">${t}</h1><button class="ib" data-a="settings" aria-label="Einstellungen">${icon('gear')}</button></div>`;
+
+/* ---------- Einrichtung ---------- */
+const flightFields = () => { const at = mine('flight/at') || ''; return `<div class="two"><label class="f">Dein Abflug<input type="date" name="d" required min="2026-12-01" max="2027-12-31" value="${esc(at.slice(0, 10) || get('trip/start', ''))}"></label><label class="f">Uhrzeit<input type="time" name="t" required value="${esc(at.slice(11) || '10:00')}"></label></div>`; };
+function vSetup() {
+  const m = members(), known = !!trip().a;
+  return `<div class="narrow" style="padding-top:4vh"><p lang="ar" dir="rtl" class="ar" style="font-size:2.5rem;color:var(--wadi);text-align:left">أهلًا</p><h1 style="font-size:2.125rem;margin:4px 0 10px">Oman 2027</h1><p class="lead" style="margin-bottom:24px">${known ? 'Ahlan heißt willkommen. Eure Reise ist schon angelegt, es fehlt nur noch du.' : 'Ahlan heißt willkommen. Damit hast du schon dein erstes Wort. Jetzt noch kurz die Reisedaten.'}</p></div>
+  ${Sync.available && !Sync.group() ? `<div class="narrow" style="margin-bottom:26px"><p style="font-weight:500">Hast du einen Einladungslink?</p>${joinForm()}<p class="small mute" style="margin-top:8px">Ohne Link planst du nur für dich auf diesem Gerät.</p></div>` : ''}
+  <form data-f="setup" class="narrow">
+    ${m.length ? `<fieldset style="border:0;padding:0;margin:0 0 6px"><legend style="font-weight:500;padding:0">Wer bist du?</legend><div class="people">${m.map(p => `<label><input type="radio" name="old" value="${esc(p)}"><span>${esc(p)}</span></label>`).join('')}</div></fieldset>` : ''}
+    <label class="f">${m.length ? 'Oder neu dazukommen' : 'Wie heißt du?'}<input name="name" maxlength="20" autocomplete="given-name" placeholder="Dein Vorname" ${m.length ? '' : 'required'}></label>
+    ${flightFields()}
+    ${known ? '' : '<div class="two"><label class="f">Rückflug<input type="date" name="b" required min="2026-12-01" max="2027-12-31"></label><label class="f">Wie viele seid ihr?<input type="number" name="size" min="1" max="12" value="4" required></label></div>'}
+    <p class="small mute" style="margin:10px 0 20px">Steht noch nichts fest? Trag eine Schätzung ein. Du kannst alles später ändern.</p>
+    <button class="btn wide">Los geht’s</button></form>`;
+}
+const standalone = () => navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+const joinForm = () => '<form data-f="join" class="inl" style="margin-top:12px"><input name="link" required autocomplete="off" placeholder="Einladungslink einfügen" aria-label="Einladungslink"><button class="btn sec">Verbinden</button></form>';
+function settingsHtml() {
+  const g = Sync.group(), t = trip();
+  return `<h2 style="margin-top:0">Einstellungen</h2>
+  <h3 style="margin-top:18px">Gemeinsam planen</h3>
+  ${!Sync.available ? '<p class="mute">Das gemeinsame Google Sheet ist noch nicht verbunden. Bis dahin speichert jedes Gerät nur für sich.</p>'
+    : g ? `<p class="mute">${Sync.isLive() ? 'Verbunden.' : 'Gerade offline. Änderungen werden später übertragen.'} Dabei: ${members().map(esc).join(', ')}. Wer den Link hat, kann mitplanen, also nur an eure Gruppe schicken.</p><button class="btn wide" style="margin-top:12px" data-a="invite">Einladungslink teilen</button>`
+    : `<p class="mute">Füg den Einladungslink eurer Gruppe ein. Dann seht ihr alle denselben Plan und den Stand der Essens-Wette.</p>${joinForm()}`}
+  <form data-f="settings"><h3 style="margin-top:26px">Reisedaten</h3>${flightFields()}
+  <div class="two"><label class="f">Reise von<input type="date" name="a" required value="${esc(t.a)}"></label><label class="f">bis<input type="date" name="b" required value="${esc(t.b)}"></label></div>
+  <label class="f">Personen<input type="number" name="size" min="1" max="12" required value="${size()}"></label><p class="small mute" style="margin:6px 0 14px">Zeitraum und Personenzahl gelten für alle.</p><button class="btn wide">Speichern</button></form>
+  <h3 style="margin-top:26px">Dieses Gerät</h3><p class="mute">Du bist ${esc(me())}.</p>${standalone() ? '' : '<button class="btn sec wide" style="margin-top:12px" data-a="home">Auf den Homescreen legen</button>'}
+  <div class="bar2" style="flex-wrap:wrap;justify-content:flex-start;margin-top:4px"><button class="txt" data-a="switch">Person wechseln</button><button class="txt" data-a="backup">Sicherung speichern</button><button class="txt" data-a="restore">Sicherung laden</button></div>
+  <input type="file" id="file" accept="application/json,.json" hidden><div class="bar2"><span></span><button class="txt" data-a="close">Schließen</button></div>`;
+}
+
+/* ---------- Start ---------- */
+function left() {
+  const at = mine('flight/at'); if (!at) return null;
+  const ms = new Date(at) - Date.now();
+  return { ms, d: Math.floor(ms / 864e5), h: Math.floor(ms / 36e5) % 24, m: Math.floor(ms / 6e4) % 60 };
+}
+function countText() {
+  const c = left();
+  if (!c || c.ms <= 0) return { big: 'Los!', unit: 'Gute Reise', sub: 'رحلة سعيدة' };
+  return { big: c.d, unit: `${c.d === 1 ? 'Tag' : 'Tage'}, ${c.h} Std. und ${c.m} Min. bis Oman`, sub: arDigits(c.d) };
+}
+function betHtml() {
+  const win = get('trip/winner');
+  if (win) return `<h2>Das Essen geht an ${esc(win.n)}</h2><p class="mute">${win.sure} sichere Vokabeln beim Abflug. Die anderen zahlen.</p>`;
+  const s = L.standing(), max = Math.max(1, ...s.map(x => x.sure)), act = s.filter(x => x.active), lead = s[0];
+  const tie = act.length > 1 && s[0].sure === s[1].sure && s[0].xp === s[1].xp;
+  return `<h2>Wer bekommt das Essen?</h2><p class="mute">Wer beim Abflug die meisten Vokabeln sicher kann, wird in Oman von den anderen eingeladen.</p>
+  <ul class="bet">${s.map((x, i) => `<li class="${x.n === me() ? 'me' : ''}"><span>${i + 1}.</span><span class="nm">${esc(x.n)}</span><span class="bar"><i style="width:${x.sure / max * 100}%"></i></span><b>${x.sure}</b></li>`).join('')}</ul>
+  <p class="small mute">${lead.sure === 0 ? 'Noch hat niemand ein sicheres Wort. Sicher ist ein Wort, wenn du es über gut zwei Wochen immer wieder richtig hattest.' : tie ? 'Gleichstand.' : `${esc(lead.n)} führt.`} ${s.length < size() ? (Sync.group() ? 'Es fehlen noch Leute.' : 'Verbinde dich mit der Gruppe, damit ihr euch vergleichen könnt.') : ''}</p>${s.length < size() && Sync.available ? `<button class="txt" data-a="${Sync.group() ? 'invite' : 'settings'}">${Sync.group() ? 'Einladungslink teilen' : 'Mit der Gruppe verbinden'}</button>` : ''}`;
+}
+function vStart() {
+  const done = L.doneWeeks(), seen = mine('doorSeen', []), fresh = done.filter(w => !seen.includes(w)), w = L.currentWeek(), due = L.due().length, n = L.weekDone(w);
+  if (fresh.length) setTimeout(() => setMine('doorSeen', done, true), 600);
+  const cl = checks().filter(c => !c.done), late = cl.filter(c => c.date && c.date <= today()), next = [...cl].sort((a, b) => (a.date || '9').localeCompare(b.date || '9'))[0], c = countText();
+  return `${head(`Hallo ${esc(me())}`)}<div class="startgrid"><div>${door({ open: done, fresh, ...c, label: `${c.big} ${c.unit}. ${done.length} von 18 Feldern offen.` })}
+    <p class="small mute" style="text-align:center;margin-top:12px">${done.length ? `${done.length} von 18 Feldern sind offen.` : 'Jede geschaffte Arabisch-Woche öffnet ein Feld.'}</p></div>
+  <div><div class="weather" id="w"></div><div id="ww"></div>
+  <ul class="rows" style="margin-top:20px">
+    <li><a class="row" href="#arabisch/${due ? 'wiederholen' : w}">${icon('arabisch')}<div><h3>${due ? `${due} ${due === 1 ? 'Wort' : 'Wörter'} wiederholen` : `Woche ${w}: ${esc(L.COURSE[w]?.title || '')}`}</h3><p>${due ? 'Heute fällig' : n >= 20 ? 'Geschafft' : `${n} von 20 gelernt`}</p></div>${icon('next')}</a></li>
+    <li><a class="row" href="#liste">${icon('liste')}<div><h3>${next ? esc(next.text) : 'Alles erledigt'}</h3><p class="${late.length ? 'late' : ''}">${late.length ? `${late.length} ${late.length === 1 ? 'Punkt ist' : 'Punkte sind'} fällig` : `${cl.length} Punkte offen`}</p></div>${icon('next')}</a></li>
+    <li><a class="row" href="#reise/route">${icon('bed')}<div><h3>Unterkünfte</h3><p>${stays().length ? `${stays().length} gesammelt, ${gaps().n} ${gaps().n === 1 ? 'Nacht' : 'Nächte'} offen` : 'Noch keine eingetragen'}</p></div>${icon('next')}</a></li>
+  </ul>${betHtml()}</div></div>`;
+}
+async function fillStart(id) {
+  const p = WPLACES.find(x => x.n === get('local/wplace')) || WPLACES[0], el = $('#w');
+  const sel = `<select data-c="wplace" aria-label="Ort für das Wetter">${WPLACES.map(x => `<option ${x === p ? 'selected' : ''}>${x.n}</option>`).join('')}</select>`;
+  el.innerHTML = `${icon('cloud')}<div class="t">Wetter lädt</div><div>${sel}</div>`;
+  const r = await forecast(p); if (id !== drawId) return;
+  if (!r) { el.innerHTML = `${icon('cloud')}<div class="t">Kein Wetter verfügbar</div><div>${sel} <span class="mute small">Prüfe deine Verbindung.</span></div>`; return; }
+  const c = r.d.current, d = r.d.daily, s = sky(c.weather_code, c.is_day), z = new Date().toLocaleTimeString('de-DE', { timeZone: 'Asia/Muscat', hour: '2-digit', minute: '2-digit' });
+  el.innerHTML = `${s.i}<div class="t">${Math.round(c.temperature_2m)} °C, ${s.t}</div><div>${sel}<p class="mute small">Dort ist es ${z} Uhr. Gefühlt ${Math.round(c.apparent_temperature)} °C, Wind ${Math.round(c.wind_speed_10m)} km/h, UV bis ${Math.round(d.uv_index_max[0] ?? 0)}. Sonne ${d.sunrise[0].slice(11)} bis ${d.sunset[0].slice(11)}.${r.stale ? ` Stand ${new Date(r.at).toLocaleString('de-DE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}, gerade offline.` : ''}</p></div>`;
+  $('#ww').innerHTML = warnings(d).map(x => `<p class="warn">${x}</p>`).join('');
+}
+
+/* ---------- Guide ---------- */
+const heart = id => { const h = hearts(id), on = h.includes(me()); return `<button class="heart" data-a="heart" data-id="${id}" aria-pressed="${on}" aria-label="${on ? 'Nicht mehr merken' : 'Will ich sehen'}${h.length ? `, bisher ${esc(h.join(', '))}` : ''}">${icon('heart')}${h.length || ''}</button>`; };
+const may = p => `<span class="tag ${esc(p.may)}">${{ gut: 'Gut im Mai', okay: 'Okay im Mai', schwierig: 'Schwierig im Mai' }[p.may] || ''}</span>`;
+function vGuide() {
+  const l = D.places.filter(p => (!ui.region || p.region === ui.region) && (!ui.type || p.type === ui.type) && (!ui.loved || hearts(p.id).length));
+  const chip = (k, v, t) => `<button class="chip" data-a="filter" data-k="${k}" data-v="${esc(v)}" aria-pressed="${ui[k] === v}">${esc(t)}</button>`;
+  return `${head('Guide')}<nav class="seg" aria-label="Guide"><a href="#guide" aria-current="page">Orte</a><a href="#guide/infos">Gut zu wissen</a></nav>
+  <div class="chips"><button class="chip" data-a="loved" aria-pressed="${ui.loved}">Unsere Herzen</button>${[...new Set(D.places.map(p => p.region))].map(r => chip('region', r, r)).join('')}</div>
+  <div class="chips">${Object.entries(TYPES).filter(([k]) => D.places.some(p => p.type === k)).map(([k, t]) => chip('type', k, t)).join('')}</div>
+  ${l.length ? `<ul class="rows">${l.map(p => `<li class="place"><a class="row" href="#guide/${p.id}">${icon(p.type)}<div><h3>${esc(p.name)}</h3><p>${esc(p.duration)}${p.fourwd ? ', nur mit 4x4' : ''}</p><p>${may(p)}</p></div></a>${heart(p.id)}</li>`).join('')}</ul>`
+    : `<div class="empty"><h3>Hier ist noch nichts</h3><p>${ui.loved ? 'Tippt bei Orten auf das Herz. Dann seht ihr hier, was ihr alle wollt.' : 'Zu diesem Filter gibt es keinen Ort.'}</p><button class="btn sec" data-a="nofilter">Filter zurücksetzen</button></div>`}`;
+}
+function vPlace(p) {
+  const h = hearts(p.id), g = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
+  return `${head(esc(p.name), '#guide')}<div class="narrow"><p class="ar" lang="ar" dir="rtl" style="text-align:left;color:var(--wadi);font-size:1.75rem">${esc(p.ar)}</p><p class="lead" style="margin:10px 0 16px">${esc(p.text)}</p>
+  ${p.tip ? `<p class="warn">${esc(p.tip)}</p>` : ''}
+  <dl class="facts"><div><dt>Im Mai</dt><dd>${may(p)} ${esc(p.mayNote)}</dd></div><div><dt>Beste Zeit</dt><dd>${esc(p.best)}</dd></div><div><dt>Dauer</dt><dd>${esc(p.duration)}</dd></div><div><dt>Anfahrt</dt><dd>${esc(p.drive)}</dd></div><div><dt>Auto</dt><dd>${p.fourwd ? '4x4 nötig' : 'Normaler Mietwagen reicht'}</dd></div><div><dt>Kosten</dt><dd>${esc(p.cost)}</dd></div><div><dt>Wetter</dt><dd id="pw">Lädt</dd></div></dl>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" data-a="toplan" data-id="${p.id}">${icon('plus')}In den Plan</button>${heart(p.id)}<span class="small mute">${h.length ? `${esc(h.join(', '))} ${h.length > 1 ? 'wollen' : 'will'} hin` : ''}</span></div>
+  <p style="margin-top:18px"><a href="${g}" target="_blank" rel="noopener">In Google Maps öffnen</a></p>
+  <p class="small mute" style="margin-top:22px">Geprüft ${esc(p.checked)}. Quellen: ${(p.sources || []).map(safeUrl).filter(Boolean).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join(', ')}</p></div>`;
+}
+async function fillPlace(p, id) {
+  const [r, m] = await Promise.all([forecast(p), mayAverage(p)]); if (id !== drawId) return;
+  const c = r?.d.current;
+  $('#pw').textContent = [c ? `Jetzt ${Math.round(c.temperature_2m)} °C, ${sky(c.weather_code).t}.` : '', m ? `Im Mai 2026 waren es im Schnitt ${m.min} bis ${m.max} °C.` : ''].filter(Boolean).join(' ') || 'Gerade nicht verfügbar';
+}
+const vInfo = () => `${head('Guide')}<nav class="seg" aria-label="Guide"><a href="#guide">Orte</a><a href="#guide/infos" aria-current="page">Gut zu wissen</a></nav>
+  <p class="warn" style="margin:0 auto 14px">Die Sicherheitslage in der Region kann sich schnell ändern. <a href="https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160" target="_blank" rel="noopener">Aktuelle Hinweise des Auswärtigen Amts</a></p>
+  <div>${D.info.map(i => `<details><summary>${esc(i.title)}${icon('next')}</summary><ul>${i.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="small mute">${(i.sources || []).map(safeUrl).filter(Boolean).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join(', ')}</p></details>`).join('')}</div>`;
+
+/* ---------- Reise ---------- */
+const seg = r => `<nav class="seg" aria-label="Reise"><a href="#reise" ${r ? '' : 'aria-current="page"'}>Tage</a><a href="#reise/route" ${r ? 'aria-current="page"' : ''}>Route</a></nav>`;
+function gaps() {
+  const n = days().slice(0, -1).filter(d => !nightAt(d)), r = [];
+  n.forEach(d => { const l = r.at(-1); if (l && addDays(l[1], 1) === d) l[1] = d; else r.push([d, d]); });
+  return { n: n.length, t: r.map(([a, b]) => `${fmt(a)} bis ${fmt(addDays(b, 1))}`).join(', ') };
+}
+function vDays() {
+  const ds = days(), any = ds.some((_, i) => items(i).length);
+  return `${head('Reise')}${seg(0)}${any ? '' : `<div class="empty"><h3>Mit einer Route starten</h3><p>Nimm einen Vorschlag und passt ihn an, oder füllt die Tage selbst.</p><div style="display:flex;flex-wrap:wrap;gap:10px">${D.routes.map(r => `<button class="btn sec" data-a="route" data-id="${r.id}">${r.days} Tage</button>`).join('')}</div></div>`}
+  <div>${ds.map((d, i) => { const n = nightAt(d), l = items(i);
+    return `<section class="day"><h3>Tag ${i + 1}, ${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}</h3><p class="small mute" data-w="${i}"></p>
+    ${i < ds.length - 1 ? `<p class="night">${icon('bed', 's')}${n ? esc(n.name) : '<a href="#reise/route">Unterkunft fehlt</a>'}</p>` : ''}
+    <ul>${l.map(x => { const p = x.p && place(x.p); return `<li>${p ? `<a href="#guide/${p.id}">${esc(p.name)}</a>` : `<span>${esc(x.t || 'Eintrag')}</span>`}<select data-c="move" data-day="${i}" data-id="${x.id}" aria-label="Verschieben"><option value="">Tag ${i + 1}</option>${ds.map((_, j) => j === i ? '' : `<option value="${j}">Tag ${j + 1}</option>`).join('')}</select><button class="ib" data-a="unplan" data-day="${i}" data-id="${x.id}" aria-label="Entfernen">${icon('x', 's')}</button></li>`; }).join('')}</ul>
+    <button class="txt" data-a="add" data-day="${i}">Etwas hinzufügen</button></section>`; }).join('')}</div>${any ? '<p style="margin-top:20px"><button class="txt del" data-a="clearplan">Plan leeren</button></p>' : ''}`;
+}
+async function fillDays(id) {
+  days().forEach(async (d, i) => {
+    const n = nightAt(d), p = n?.lat ? n : items(i).map(x => place(x.p)).find(Boolean) || WPLACES[0];
+    const ahead = diff(today(), d); let t = '';
+    if (ahead >= 0 && ahead < 15) { const r = await forecast(p), k = r?.d.daily.time.indexOf(d); if (k >= 0) t = `${sky(r.d.daily.weather_code[k]).t}, ${Math.round(r.d.daily.temperature_2m_min[k])} bis ${Math.round(r.d.daily.temperature_2m_max[k])} °C`; }
+    else if (day(d).getMonth() === 4) { const m = await mayAverage(p); if (m) t = `Mai-Schnitt 2026: ${m.min} bis ${m.max} °C`; }
+    if (id === drawId) { const e = $(`[data-w="${i}"]`); if (e) e.textContent = t; }
+  });
+}
+const host = u => { try { const h = new URL(u).hostname.replace('www.', ''); return /airbnb|abnb/.test(h) ? 'Airbnb' : /booking/.test(h) ? 'Booking' : h; } catch { return ''; } };
+function vRoute() {
+  const s = stays(), r = s.filter(x => x.status !== 'idee'), ideas = s.filter(x => x.status === 'idee'), g = gaps(), sum = r.reduce((a, x) => a + (+x.price || 0), 0);
+  const item = (x, n) => { const u = safeUrl(x.url); return `<li class="stay"><span class="pin ${n ? '' : 'idea'}" style="flex:none">${n || '?'}</span><div><h3>${esc(x.name)}</h3><p class="mute">${fmt(x.in)} bis ${fmt(x.out)}, ${diff(x.in, x.out)} ${diff(x.in, x.out) === 1 ? 'Nacht' : 'Nächte'}${x.price ? `, ${(+x.price).toLocaleString('de-DE')} €` : ''}</p>${x.note ? `<p class="small">${esc(x.note)}</p>` : ''}<div class="act">${x.status === 'gebucht' ? '<span class="tag">Gebucht</span>' : ''}${x.lat ? '' : '<span class="tag schwierig">Ort fehlt</span>'}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${icon('link', 's')}${esc(host(u))}</a>` : ''}</div></div><button class="ib" data-a="stay" data-id="${x.id}" aria-label="${esc(x.name)} bearbeiten">${icon('edit', 's')}</button></li>`; };
+  return `${head('Reise')}${seg(1)}<div class="routegrid"><div class="map" id="map"></div><div>
+  <button class="btn wide" data-a="stay">${icon('plus')}Unterkunft eintragen</button>
+  ${s.length ? '' : `<div class="empty"><h3>Eure Route entsteht hier</h3><p>Kopier den Link aus Airbnb oder Booking, trag den Ort ein und die Karte verbindet alle Stationen ab Flughafen Maskat.</p></div>`}
+  ${r.length ? `<p class="mute" style="margin:16px 0 4px" id="sum">${r.length} ${r.length === 1 ? 'Station' : 'Stationen'}${sum ? `, zusammen ${sum.toLocaleString('de-DE')} €, pro Person ${Math.ceil(sum / size()).toLocaleString('de-DE')} €` : ''}</p>` : ''}
+  ${r.length && g.n ? `<p class="warn">Noch ohne Unterkunft: ${g.t}</p>` : ''}
+  <ul>${r.map((x, i) => `<li class="leg" data-leg="${x.id}">${i ? 'Weiterfahrt' : 'Ab Flughafen Maskat'}</li>${item(x, i + 1)}`).join('')}${r.length ? '<li class="leg" data-leg="end">Zurück zum Flughafen</li>' : ''}</ul>
+  ${ideas.length ? `<h2>Ideen</h2><ul>${ideas.map(x => item(x)).join('')}</ul>` : ''}</div></div>`;
+}
+async function fillRoute(id) {
+  try {
+    const m = await makeMap($('#map')); if (!m) return; if (id !== drawId) return m.remove();
+    map = m; const G = window.L, r = routeStays().filter(x => x.lat), pts = [AIRPORT, ...r, AIRPORT], nums = routeStays();
+    G.marker([AIRPORT.lat, AIRPORT.lon], { icon: pin('M', 'air'), title: AIRPORT.name }).addTo(m).bindPopup(esc(AIRPORT.name));
+    new Set(days().flatMap((_, i) => items(i).map(x => x.p))).forEach(q => { const p = place(q); if (p) G.marker([p.lat, p.lon], { icon: pin('', 'pl'), title: p.name }).addTo(m).bindPopup(`<a href="#guide/${p.id}">${esc(p.name)}</a>`); });
+    stays().filter(x => x.lat).forEach(x => { const n = nums.findIndex(y => y.id === x.id); G.marker([x.lat, x.lon], { icon: pin(n < 0 ? '?' : n + 1, n < 0 ? 'idea' : ''), title: x.name, zIndexOffset: 500 }).addTo(m).bindPopup(`<b>${esc(x.name)}</b><br>${fmt(x.in)} bis ${fmt(x.out)}`); });
+    const at = stays().filter(x => x.lat).map(x => [x.lat, x.lon]);
+    if (at.length) m.fitBounds([[AIRPORT.lat, AIRPORT.lon], ...at], { padding: [36, 36], maxZoom: 11 });
+    if (!r.length) return;
+    const d = await drive(pts); if (id !== drawId) return;
+    G.polyline(d.line, { color: '#0B6B62', weight: 4, opacity: .85, dashArray: d.road ? null : '6 8' }).addTo(m);
+    d.legs.forEach((l, i) => { const e = $(`[data-leg="${i < r.length ? r[i].id : 'end'}"]`); if (e) e.textContent += d.road ? `, ${l.km} km, ca. ${l.min > 59 ? `${Math.floor(l.min / 60)} Std. ` : ''}${l.min % 60} Min.` : `, ${l.km} km Luftlinie`; });
+    const s = $('#sum'); if (s && d.road) s.append(`, ${d.legs.reduce((a, l) => a + l.km, 0)} km`);
+  } catch { const e = $('#map'); if (e && id === drawId) e.innerHTML = '<p style="padding:24px">Die Karte lädt gerade nicht. Prüfe deine Verbindung. Eure Unterkünfte sind gespeichert.</p>'; }
+}
+async function staySheet(id) {
+  const { a, b } = trip(), last = routeStays().at(-1), start = last && last.out < b ? last.out : a, s = id ? get(`trip/stays/${id}`) : { in: start, out: addDays(start, 1), status: 'route' };
+  open(`<form data-f="stay" data-id="${id || ''}"><h2 style="margin-top:0">${id ? 'Unterkunft bearbeiten' : 'Unterkunft eintragen'}</h2>
+  <label class="f">Link<input name="url" type="url" inputmode="url" placeholder="https://www.airbnb.de/rooms/..." value="${esc(s.url || '')}"></label>
+  <label class="f">Name<input name="name" required maxlength="80" value="${esc(s.name || '')}"></label>
+  <div class="two"><label class="f">Check-in<input type="date" name="in" required value="${esc(s.in)}"></label><label class="f">Check-out<input type="date" name="out" required value="${esc(s.out)}"></label></div>
+  <div class="two"><label class="f">Gesamtpreis in €<input type="number" name="price" min="0" step="1" inputmode="decimal" value="${esc(s.price || '')}"></label><label class="f">Status<select name="status">${Object.entries(STATUS).map(([k, t]) => `<option value="${k}" ${s.status === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+  <label class="f" for="q">Wo liegt sie?</label><div class="inl"><input id="q" placeholder="z. B. Nizwa" enterkeyhint="search"><button type="button" class="btn sec" data-a="geo">Suchen</button></div><p class="small mute" id="qr" role="status" style="margin-top:6px">Ort suchen oder auf die Karte tippen. Airbnb zeigt vor der Buchung nur die ungefähre Lage.</p>
+  <div class="map mini" id="mini"></div><input type="hidden" name="lat" value="${esc(s.lat || '')}"><input type="hidden" name="lon" value="${esc(s.lon || '')}">
+  <label class="f">Notiz<input name="note" maxlength="200" value="${esc(s.note || '')}"></label>
+  <div class="bar2">${id ? `<button type="button" class="txt del" data-a="delstay" data-id="${id}">Löschen</button>` : '<button type="button" class="txt" data-a="close">Abbrechen</button>'}<button class="btn">Speichern</button></div></form>`);
+  try {
+    const m = await makeMap($('#mini'), s.lat ? [s.lat, s.lon] : [22.9, 58.3], s.lat ? 11 : 6); if (!m) return;
+    let k; const put = (lat, lon, z) => { $('[name=lat]', sheet).value = lat.toFixed(5); $('[name=lon]', sheet).value = lon.toFixed(5); if (k) k.setLatLng([lat, lon]); else k = window.L.marker([lat, lon], { icon: pin('') }).addTo(m); if (z) m.setView([lat, lon], z); };
+    if (s.lat) put(+s.lat, +s.lon); m.on('click', e => { put(e.latlng.lat, e.latlng.lng); $('#qr').textContent = 'Markierung gesetzt.'; }); sheet._put = put; sheet._map = m; setTimeout(() => m.invalidateSize(), 60);
+  } catch { $('#mini')?.remove(); }
+}
+async function geo() {
+  const q = $('#q').value.trim(), o = $('#qr'); if (!q) return;
+  const hit = [...WPLACES.map(w => ({ ...w, name: w.n })), ...D.places].find(p => p.name.toLowerCase().includes(q.toLowerCase()));
+  if (hit) { sheet._put?.(hit.lat, hit.lon, 11); o.textContent = `${hit.name} gefunden. Tippe auf die Karte, um genauer zu werden.`; return; }
+  o.textContent = 'Suche läuft';
+  try { const r = await geocode(q); if (!r.length) o.textContent = 'Nichts gefunden. Tippe die Lage auf der Karte an.'; else { sheet._put?.(r[0].lat, r[0].lon, 11); o.textContent = `${r[0].name}${r[0].sub ? `, ${r[0].sub}` : ''} gefunden. Tippe auf die Karte, um genauer zu werden.`; } }
+  catch { o.textContent = 'Die Suche klappt gerade nicht. Tippe die Lage auf der Karte an.'; }
+}
+
+/* ---------- Arabisch ---------- */
+function vArabic() {
+  const due = L.due().length, w = L.currentWeek(), n = L.weekDone(w), st = L.streak(), any = Object.keys(L.COURSE).length;
+  if (!any) return `${head('Arabisch')}<div class="empty"><h3>Die Lektionen laden nicht</h3><p>Prüfe deine Verbindung und lade die Seite neu.</p></div>`;
+  return `${head('Arabisch')}<p class="lead">${mine('xp', 0)} Punkte${st ? `, ${st} ${st === 1 ? 'Tag' : 'Tage'} in Folge` : ''}</p>
+  <div class="empty"><h3>${due ? `${due} ${due === 1 ? 'Wort wartet' : 'Wörter warten'} auf dich` : `Woche ${w}: ${esc(L.COURSE[w].title)}`}</h3><p>${due ? 'Wiederholen bringt Wörter in Richtung sicher. Das zählt für die Essens-Wette.' : n < 20 ? `${n} von 20 gelernt. Fünf neue Einträge pro Lektion.` : `Diese Woche ist geschafft. ${w < 18 ? `Woche ${w + 1} startet am ${fmt(L.weekStart(w + 1))}.` : ''}`}</p><a class="btn" href="#lernen/${due ? 'wiederholen' : w}">${due ? 'Wiederholen' : n < 20 ? 'Lektion starten' : 'Noch mal üben'}</a></div>
+  ${L.hasVoice() ? '' : '<p class="small mute">Auf diesem Gerät ist keine arabische Stimme installiert. Auf dem iPhone findest du sie unter Einstellungen, Bedienungshilfen, Gesprochene Inhalte, Stimmen.</p>'}
+  <h2>Alle Wochen</h2><ul class="rows weeks">${Array.from({ length: 18 }, (_, i) => { const k = i + 1, c = L.COURSE[k], o = L.isOpen(k), d = L.weekDone(k); if (!c) return ''; const b = `<span class="n">${k}</span><div><h3>${esc(c.title)}</h3><p class="small mute">${o ? `${d} von 20` : `Ab ${fmt(L.weekStart(k), { day: 'numeric', month: 'long' })}`}</p></div>`; return `<li class="${d >= 20 ? 'done' : o ? '' : 'lock'}">${o ? `<a href="#arabisch/${k}">${b}${icon('next')}</a>` : `<div>${b}</div>`}</li>`; }).join('')}</ul>
+  <h2>Die Schrift</h2><p class="mute" style="margin-bottom:12px">28 Buchstaben, gelesen von rechts nach links.</p><div class="letters">${L.LETTERS.map(l => `<div><span class="ar" lang="ar">${esc(l.ar)}</span>${esc(l.name)}</div>`).join('')}</div>${betHtml()}`;
+}
+function vWeek(w) {
+  const c = L.COURSE[w]; if (!c) return vArabic();
+  if (!L.isOpen(w)) return `${head(`Woche ${w}`, '#arabisch')}<div class="empty"><h3>${esc(c.title)}</h3><p>Diese Woche öffnet am ${fmt(L.weekStart(w), { day: 'numeric', month: 'long' })}.</p><a class="btn sec" href="#arabisch">Zur aktuellen Woche</a></div>`;
+  const n = L.weekDone(w);
+  return `${head(`Woche ${w}: ${esc(c.title)}`, '#arabisch')}<a class="btn wide" style="max-width:420px;margin-left:0" href="#lernen/${w}">${n === 0 ? 'Erste Lektion starten' : n < 20 ? 'Nächste Lektion starten' : 'Noch mal üben'}</a>
+  <p class="small mute" style="margin-top:14px">Die Balken zeigen, wie sicher du bist. Ab vier Balken zählt das Wort für die Wette.</p>
+  <ul class="rows vocab" style="margin-top:10px">${c.items.map(i => { const b = mine(`words/${i.id}/b`, 0); return `<li>${sayBtn(i.ar)}<div><span class="ar" lang="ar" dir="rtl" style="text-align:left">${esc(i.ar)}</span><span class="tr">${esc(i.tr)}</span><br>${esc(i.de)}</div><span class="boxes" role="img" aria-label="Stufe ${b} von 5">${[1, 2, 3, 4, 5].map(x => `<i class="${x <= b ? 'on' : ''}"></i>`).join('')}</span></li>`; }).join('')}</ul>`;
+}
+
+/* ---------- Liste ---------- */
+function checks() {
+  const a = trip().a, own = Object.entries(get('trip/checks', {})).map(([id, c]) => ({ id, ...c })).filter(c => c.scope !== 'ich' || c.by === me());
+  return [...D.checklist, ...own].map(c => ({ ...c, done: c.scope === 'ich' ? mine(`checks/${c.id}`) : get(`trip/done/${c.id}`), date: a && c.dueDays != null ? addDays(a, -c.dueDays) : '' }));
+}
+function vList() {
+  const l = checks(), s = l.filter(c => !ui.open || !c.done), cats = [...new Set(l.map(c => c.cat))], n = l.filter(c => c.done).length;
+  return `${head('Checkliste')}<div><progress style="width:100%" max="${l.length}" value="${n}" aria-label="Erledigt"></progress><p class="mute" style="margin:6px 0 12px">${n} von ${l.length} erledigt</p></div>
+  <div class="chips"><button class="chip" data-a="open" data-v="1" aria-pressed="${ui.open}">Offen</button><button class="chip" data-a="open" data-v="" aria-pressed="${!ui.open}">Alle</button><button class="chip" data-a="addcheck">Punkt hinzufügen</button></div>
+  ${s.length ? cats.map(k => { const x = s.filter(c => c.cat === k).sort((a, b) => a.date.localeCompare(b.date)); return x.length ? `<section><h2 style="margin-top:22px">${esc(k)}</h2><ul class="rows">${x.map(c => `<li><label class="ck"><input type="checkbox" data-c="check" data-id="${esc(c.id)}" data-scope="${c.scope}" ${c.done ? 'checked' : ''}><span><span class="x">${esc(c.text)}</span><small>${c.scope === 'ich' ? 'Jede Person selbst' : c.done ? `Für alle, erledigt von ${esc(c.done)}` : 'Einmal für alle'}</small></span><small class="${!c.done && c.date && c.date <= today() ? 'late' : ''}">${c.by ? `<button class="ib" data-a="delcheck" data-id="${esc(c.id)}" aria-label="Löschen">${icon('x', 's')}</button>` : c.date ? `bis ${fmt(c.date)}` : ''}</small></label></li>`).join('')}</ul></section>` : ''; }).join('') : '<div class="empty"><h3>Alles erledigt</h3><p>Ihr seid startklar. Über „Alle“ siehst du die ganze Liste.</p></div>'}`;
+}
+
+/* ---------- Fenster ---------- */
+function open(h) { sheet.innerHTML = h; sheet._put = null; if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; }
+function close() {
+  if (location.hash.startsWith('#einladung') && sheet.open) history.replaceState(null, '', location.pathname + location.search + '#start'); sheet._map?.remove(); sheet._map = null; if (sheet.open) sheet.close(); sheet.innerHTML = ''; }
+sheet.addEventListener('click', e => { if (e.target === sheet) close(); });
+sheet.addEventListener('cancel', e => { e.preventDefault(); close(); });
+function addSheet(i) {
+  const l = [...D.places].sort((a, b) => hearts(b.id).length - hearts(a.id).length);
+  open(`<h2 style="margin-top:0">Für Tag ${+i + 1}</h2><form data-f="own" data-day="${i}" class="inl"><input name="t" required maxlength="80" placeholder="Eigener Eintrag" aria-label="Eigener Eintrag"><button class="btn sec">Dazu</button></form><h3 style="margin:22px 0 8px">Aus dem Guide</h3><ul class="rows">${l.map(p => `<li><button class="row" data-a="pick" data-day="${i}" data-id="${p.id}">${icon(p.type)}<div><h3>${esc(p.name)}</h3><p>${esc(p.region)}, ${esc(p.duration)}${hearts(p.id).length ? `, Herz von ${esc(hearts(p.id).join(', '))}` : ''}</p></div></button></li>`).join('')}</ul>`);
+}
+const plan = (i, x) => set(`trip/plan/${i}/${uid()}`, { o: Date.now(), ...x });
+
+/* ---------- Ablauf ---------- */
+function draw(keep) {
+  const id = ++drawId, y = scrollY; map?.remove(); map = null; clearInterval(tick);
+  const [tab, sub] = (location.hash.slice(1) || 'start').split('/');
+  const ready = me() && mine('flight/at') && trip().a && trip().b;
+  nav.hidden = !ready; document.body.classList.toggle('learning', !ready || tab === 'lernen');
+  if (!ready) { app.innerHTML = vSetup(); return; }
+  nav.innerHTML = TABS.map(([k, t]) => `<a href="#${k}" ${k === tab || (tab === 'lernen' && k === 'arabisch') ? 'aria-current="page"' : ''}>${icon(k)}${t}</a>`).join('');
+  if (tab === 'lernen') {
+    const w = +sub; if (sub !== 'wiederholen' && !(L.COURSE[w] && L.isOpen(w))) { location.hash = 'arabisch'; return; }
+    L.startLesson(app, sub === 'wiederholen' ? { review: true } : { week: w }, () => { location.hash = sub === 'wiederholen' ? 'arabisch' : `arabisch/${w}`; }); scrollTo(0, 0); return;
+  }
+  if (tab === 'guide') { const p = sub && place(sub); app.innerHTML = p ? vPlace(p) : sub === 'infos' ? vInfo() : vGuide(); if (p) fillPlace(p, id); }
+  else if (tab === 'reise') { app.innerHTML = sub === 'route' ? vRoute() : vDays(); sub === 'route' ? fillRoute(id) : fillDays(id); }
+  else if (tab === 'arabisch') { if (sub === 'wiederholen') { location.replace('#lernen/wiederholen'); return; } app.innerHTML = sub ? vWeek(+sub) : vArabic(); }
+  else if (tab === 'liste') app.innerHTML = vList();
+  else { app.innerHTML = vStart(); fillStart(id); tick = setInterval(() => { const c = countText(), n = $('.d-num'); if (!n) return; n.textContent = c.big; $('.d-unit').textContent = c.unit; $('.d-ar').textContent = c.sub; }, 2e4); }
+  if (keep === true) scrollTo(0, y); else { scrollTo(0, 0); app.focus({ preventScroll: true }); }
+}
+const A = {
+  settings: () => open(settingsHtml()),
+  invite: async () => { const u = Sync.inviteLink(); try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ title: 'Oman 2027', text: 'Plan mit uns die Oman-Reise', url: u }); else { await navigator.clipboard.writeText(u); toast('Link kopiert'); } } catch (e) { if (e.name !== 'AbortError') prompt('Diesen Link kopieren:', u); } },
+  home: () => {
+    // Der Code steht kurz in der Adresse, damit das Homescreen-Symbol die Gruppe kennt.
+    if (Sync.group()) history.replaceState(null, '', `${location.pathname}${location.search}#einladung/${Sync.group()}`);
+    open(`<h2 style="margin-top:0">Auf den Homescreen</h2><ol class="steps"><li>Tipp in Safari auf das Teilen-Symbol, das Quadrat mit dem Pfeil nach oben.</li><li>Wähl „Zum Home-Bildschirm“ und dann „Hinzufügen“.</li><li>Öffne Oman über das neue Symbol und tipp deinen Namen an.</li></ol><p class="small mute">Mach das jetzt, solange dieses Fenster offen ist.${Sync.group() ? ' So ist eure Gruppe gleich verbunden.' : ''}</p><div class="bar2"><span></span><button class="btn" data-a="homedone">Fertig</button></div>`);
+  },
+  homedone: () => { close(); },
+  switch: () => { close(); set('local/me', undefined); },
+  backup: () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([exportAll()], { type: 'application/json' })), download: `oman-2027-${today()}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e3); },
+  restore: () => $('#file').click(),
+  close, geo, filter: b => { ui[b.dataset.k] = ui[b.dataset.k] === b.dataset.v ? '' : b.dataset.v; draw(true); },
+  loved: () => { ui.loved = !ui.loved; draw(true); }, nofilter: () => { Object.assign(ui, { region: '', type: '', loved: false }); draw(); },
+  heart: b => { const p = `trip/hearts/${b.dataset.id}/${me()}`; set(p, get(p) ? undefined : 1); },
+  toplan: b => open(`<h2 style="margin-top:0">An welchem Tag?</h2><ul class="rows">${days().map((d, i) => `<li><button class="row" data-a="pick" data-day="${i}" data-id="${b.dataset.id}"><div><h3>Tag ${i + 1}</h3><p>${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}</p></div></button></li>`).join('')}</ul>`),
+  pick: b => { close(); plan(b.dataset.day, { p: b.dataset.id }); toast(`${place(b.dataset.id).name} steht an Tag ${+b.dataset.day + 1}`); },
+  add: b => addSheet(b.dataset.day), unplan: b => set(`trip/plan/${b.dataset.day}/${b.dataset.id}`, undefined),
+  clearplan: () => { if (confirm('Alle Einträge aus dem Tagesplan entfernen? Unterkünfte bleiben.')) set('trip/plan', undefined); },
+  route: b => {
+    const r = D.routes.find(x => x.id === b.dataset.id), n = days().length, p = {};
+    r.stops.forEach(s => { if (s.day > n) return; const l = [...(s.note ? [{ t: `${s.base}: ${s.note}` }] : []), ...s.places.map(q => ({ p: q }))]; p[s.day - 1] = Object.fromEntries(l.map((x, o) => [uid(), { o, ...x }])); });
+    set('trip/plan', p); toast(r.days > n ? `Eure Reise hat ${n} Tage. Die Route ist gekürzt.` : 'Route übernommen');
+  },
+  stay: b => staySheet(b.dataset.id), delstay: b => { if (confirm('Diese Unterkunft löschen?')) { close(); set(`trip/stays/${b.dataset.id}`, undefined); } },
+  open: b => { ui.open = !!b.dataset.v; draw(true); }, delcheck: b => set(`trip/checks/${b.dataset.id}`, undefined),
+  addcheck: () => open(`<form data-f="check"><h2 style="margin-top:0">Punkt hinzufügen</h2><label class="f">Was fehlt?<input name="text" required maxlength="120"></label><label class="f">Kategorie<select name="cat">${[...new Set(D.checklist.map(c => c.cat))].map(c => `<option>${esc(c)}</option>`).join('')}</select></label><label class="f">Für wen?<select name="scope"><option value="gruppe">Einmal für alle</option><option value="ich">Nur für mich</option></select></label><div class="bar2"><button type="button" class="txt" data-a="close">Abbrechen</button><button class="btn">Hinzufügen</button></div></form>`)
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-say],[data-l],[data-a]'); if (!b) return;
+  if (b.dataset.say) return L.say(b.dataset.say); if (b.dataset.l) return L.lessonClick(b);
+  if (b.closest('label')) e.preventDefault(); A[b.dataset.a]?.(b);
+});
+document.addEventListener('change', e => {
+  const t = e.target, c = t.dataset.c;
+  if (c === 'wplace') set('local/wplace', t.value);
+  if (c === 'check') t.dataset.scope === 'ich' ? setMine(`checks/${t.dataset.id}`, t.checked || undefined) : set(`trip/done/${t.dataset.id}`, t.checked ? me() : undefined);
+  if (c === 'move' && t.value) { const f = `trip/plan/${t.dataset.day}/${t.dataset.id}`, x = get(f); set(f, undefined, true); set(`trip/plan/${t.value}/${t.dataset.id}`, { ...x, o: Date.now() }); toast(`Verschoben auf Tag ${+t.value + 1}`); }
+  if (t.name === 'old') { t.form.elements.name.value = ''; const f = get(`people/${t.value}/flight/at`); if (f) { t.form.d.value = f.slice(0, 10); t.form.t.value = f.slice(11); } }
+  if (t.id === 'file' && t.files[0]) restore(t.files[0]);
+  if (t.name === 'url' && t.form?.dataset.f === 'stay') { // Datum steht oft im Link
+    try { const u = new URL(t.value), q = u.searchParams, i = q.get('check_in') || q.get('checkin'), o = q.get('check_out') || q.get('checkout'), ok = /^\d{4}-\d\d-\d\d$/; if (ok.test(i) && ok.test(o)) { t.form.in.value = i; t.form.out.value = o; toast('Daten aus dem Link übernommen'); } } catch {}
+  }
+});
+document.addEventListener('keydown', e => { if (e.target.id === 'q' && e.key === 'Enter') { e.preventDefault(); geo(); } });
+document.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f));
+  const bad = (n, m) => { f[n].setCustomValidity(m); f[n].reportValidity(); f[n].addEventListener('input', () => f[n].setCustomValidity(''), { once: true }); };
+  if (f.dataset.f === 'setup') {
+    const n = v.name.replace(/[.#$\[\]\/\x00-\x1f]/g, '').trim() || v.old;
+    if (!n) return bad('name', 'Bitte trag deinen Vornamen ein.');
+    if (v.b && v.b <= v.d) return bad('b', 'Der Rückflug muss nach dem Abflug liegen.');
+    set('local/me', n, true); setMine('flight', { at: `${v.d}T${v.t}` }, true);
+    if (v.b) { set('trip/start', v.d, true); set('trip/end', v.b, true); set('trip/size', +v.size, true); }
+    location.hash = 'start'; draw();
+  } else if (f.dataset.f === 'join') {
+    invited(v.link.trim().split('einladung/').pop()).then(() => draw());
+  } else if (f.dataset.f === 'settings') {
+    if (v.b <= v.a) return bad('b', 'Das Ende muss nach dem Anfang liegen.');
+    setMine('flight', { at: `${v.d}T${v.t}` }, true); set('trip/start', v.a, true); set('trip/end', v.b, true); close(); set('trip/size', +v.size); toast('Gespeichert');
+  } else if (f.dataset.f === 'stay') {
+    if (v.out <= v.in) return bad('out', 'Der Check-out muss nach dem Check-in liegen.');
+    if (v.url && !safeUrl(v.url)) return bad('url', 'Bitte einen vollständigen Link mit https:// einfügen.');
+    const s = { url: v.url, name: v.name.trim(), in: v.in, out: v.out, price: v.price, status: v.status, note: v.note };
+    if (v.lat) { s.lat = +v.lat; s.lon = +v.lon; } const id = f.dataset.id || uid(); close(); set(`trip/stays/${id}`, s); toast('Unterkunft gespeichert');
+  } else if (f.dataset.f === 'own') { close(); plan(f.dataset.day, { t: v.t.trim() }); }
+  else if (f.dataset.f === 'check') { close(); set(`trip/checks/${uid()}`, { text: v.text.trim(), cat: v.cat, scope: v.scope, by: me() }); }
+});
+addEventListener('hashchange', async () => { close(); if (location.hash.startsWith('#einladung')) await invited(); draw(); });
+async function restore(file) {
+  try {
+    const d = JSON.parse(await file.text()); if (!d.trip?.start || !d.people) throw 0;
+    if (!confirm('Aktuelle Daten durch diese Sicherung ersetzen?')) return;
+    set('trip', d.trip, true); Object.entries(d.people).forEach(([k, x]) => set(`people/${k}`, x, true)); if (d.me) set('local/me', d.me, true); close(); draw(); toast('Sicherung geladen');
+  } catch { toast('Diese Datei ist keine Sicherung der App.'); }
+}
+async function invited(code) {
+  if (!code) { const h = location.hash.slice(1).split('/'); if (h[0] !== 'einladung') return; code = h[1]; history.replaceState(null, '', location.pathname + location.search + '#start'); }
+  if (code === Sync.group()) return;
+  if (!Sync.available || !Sync.validCode(code)) return toast('Dieser Einladungslink funktioniert nicht.');
+  if (trip().a && !confirm('Dieser Gruppe beitreten? Dein bisheriger Plan auf diesem Gerät wird durch den gemeinsamen ersetzt. Deine Vokabeln bleiben.')) return;
+  close(); app.innerHTML = '<p class="lead" role="status" style="padding-top:30vh;text-align:center">Eure Reise wird geladen</p>';
+  const r = await Sync.join(code); if (r === true) fromSheet();
+  else toast(r === 'code' ? 'Der Gruppencode stimmt nicht.' : 'Keine Verbindung. Die Daten kommen, sobald du online bist.');
+}
+// Inhalte aus dem Sheet ergänzen oder überschreiben die Dateien aus dem Repository.
+async function fromSheet() {
+  const c = await Sync.contents(); if (!c) return;
+  const num = x => x === '' || isNaN(+x) ? undefined : +x, yes = x => x === true || /^(ja|true|wahr|x)$/i.test(x), txt = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '').map(([k, v]) => [k, typeof v === 'number' || typeof v === 'boolean' ? v : String(v)]));
+  const merge = (n, rows, fix) => { const old = new Map(D[n].map(x => [x.id, x])); const l = rows.map(r => ({ ...old.get(String(r.id)), ...fix(txt(r)) })).filter(Boolean); if (l.length) D[n] = l; };
+  if (c.orte) merge('places', c.orte, r => ({ ...r, lat: num(r.lat), lon: num(r.lon), fourwd: yes(r.fourwd), sources: String(r.sources || '').split(/\s+/).filter(Boolean) }));
+  if (c.checkliste) merge('checklist', c.checkliste, r => ({ ...r, dueDays: num(r.dueDays) ?? null, scope: r.scope === 'gruppe' ? 'gruppe' : 'ich' }));
+  if (c.vokabeln) L.override(c.vokabeln.map(txt));
+  if (!location.hash.startsWith('#lernen') && me() && !sheet.open) draw(true);
+}
+function winner() {
+  const { a } = trip(); if (!a || today() <= a || get('trip/winner') || (Sync.group() && !Sync.isLive())) return;
+  const s = L.standing(); if (!s[0]?.sure) return;
+  set('trip/winner', { n: s.filter(x => x.sure === s[0].sure && x.xp === s[0].xp).map(x => x.n).join(' und '), sure: s[0].sure }, true);
+}
+// Eine laufende Lektion nie durch fremde Änderungen unterbrechen.
+onChange(() => { if (!location.hash.startsWith('#lernen')) draw(true); });
+Sync.onStatus(v => { if (v) winner(); });
+const j = n => fetch(`data/${n}.json`).then(r => r.json()).then(x => D[n] = x).catch(() => {});
+await Promise.all([...Object.keys(D).map(j), L.loadCourse()]);
+if (location.hash.startsWith('#einladung')) await invited(); else if (Sync.group()) { Sync.run(); fromSheet(); }
+winner(); draw();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

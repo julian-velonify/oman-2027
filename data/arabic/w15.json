@@ -1,0 +1,236 @@
+{
+ "week": 15,
+ "title": "Natur und Wetter",
+ "items": [
+  {
+   "id": "w15-01",
+   "ar": "طَقْس",
+   "tr": "ṭaqs",
+   "de": "Wetter",
+   "type": "word",
+   "gulf": {
+    "ar": "الجَوّ",
+    "tr": "al-dschaww"
+   },
+   "ex": {
+    "ar": "كَيْف الطَّقْس؟",
+    "tr": "kaif aṭ-ṭaqs",
+    "de": "Wie ist das Wetter?"
+   }
+  },
+  {
+   "id": "w15-02",
+   "ar": "شَمْس",
+   "tr": "schams",
+   "de": "Sonne",
+   "type": "word",
+   "ex": {
+    "ar": "الشَّمْس حارَّة",
+    "tr": "asch-schams ḥārra",
+    "de": "Die Sonne ist heiß"
+   }
+  },
+  {
+   "id": "w15-03",
+   "ar": "حَرارَة",
+   "tr": "ḥarāra",
+   "de": "Hitze, Temperatur",
+   "type": "word",
+   "ex": {
+    "ar": "حَرارَة كَثيرَة",
+    "tr": "ḥarāra kathīra",
+    "de": "Viel Hitze"
+   }
+  },
+  {
+   "id": "w15-04",
+   "ar": "مَطَر",
+   "tr": "maṭar",
+   "de": "Regen",
+   "type": "word",
+   "ex": {
+    "ar": "لا مَطَر اليَوْم",
+    "tr": "lā maṭar al-yaum",
+    "de": "Heute kein Regen"
+   }
+  },
+  {
+   "id": "w15-05",
+   "ar": "رِيح",
+   "tr": "rīḥ",
+   "de": "Wind",
+   "type": "word",
+   "ex": {
+    "ar": "الرّيح بارِدَة",
+    "tr": "ar-rīḥ bārida",
+    "de": "Der Wind ist kalt"
+   }
+  },
+  {
+   "id": "w15-06",
+   "ar": "رَمْل",
+   "tr": "raml",
+   "de": "Sand",
+   "type": "word",
+   "ex": {
+    "ar": "الرَّمْل ساخِن",
+    "tr": "ar-raml sākhin",
+    "de": "Der Sand ist heiß"
+   }
+  },
+  {
+   "id": "w15-07",
+   "ar": "صَحْراء",
+   "tr": "ṣaḥrāʾ",
+   "de": "Wüste",
+   "type": "word",
+   "ex": {
+    "ar": "الصَّحْراء كَبيرَة",
+    "tr": "aṣ-ṣaḥrāʾ kabīra",
+    "de": "Die Wüste ist groß"
+   }
+  },
+  {
+   "id": "w15-08",
+   "ar": "جَبَل",
+   "tr": "dschabal",
+   "de": "Berg",
+   "type": "word",
+   "ex": {
+    "ar": "الجَبَل بَعيد",
+    "tr": "al-dschabal baʿīd",
+    "de": "Der Berg ist weit"
+   }
+  },
+  {
+   "id": "w15-09",
+   "ar": "وادي",
+   "tr": "wādī",
+   "de": "Wadi (Trockental)",
+   "type": "word",
+   "note": "Beliebt zum Baden, z. B. Wadi Schab",
+   "ex": {
+    "ar": "الوادي جَميل",
+    "tr": "al-wādī dschamīl",
+    "de": "Das Wadi ist schön"
+   }
+  },
+  {
+   "id": "w15-10",
+   "ar": "سَماء",
+   "tr": "samāʾ",
+   "de": "Himmel",
+   "type": "word",
+   "ex": {
+    "ar": "السَّماء جَميلَة",
+    "tr": "as-samāʾ dschamīla",
+    "de": "Der Himmel ist schön"
+   }
+  },
+  {
+   "id": "w15-11",
+   "ar": "نَجْم",
+   "tr": "nadschm",
+   "de": "Stern",
+   "type": "word",
+   "ex": {
+    "ar": "نُجوم كَثيرَة",
+    "tr": "nudschūm kathīra",
+    "de": "Viele Sterne"
+   }
+  },
+  {
+   "id": "w15-12",
+   "ar": "قَمَر",
+   "tr": "qamar",
+   "de": "Mond",
+   "type": "word",
+   "ex": {
+    "ar": "القَمَر كَبير",
+    "tr": "al-qamar kabīr",
+    "de": "Der Mond ist groß"
+   }
+  },
+  {
+   "id": "w15-13",
+   "ar": "سُلَحْفاة",
+   "tr": "sulaḥfāt",
+   "de": "Schildkröte",
+   "type": "word",
+   "ex": {
+    "ar": "سُلَحْفاة كَبيرَة",
+    "tr": "sulaḥfāt kabīra",
+    "de": "Eine große Schildkröte"
+   }
+  },
+  {
+   "id": "w15-14",
+   "ar": "دُلْفين",
+   "tr": "dulfīn",
+   "de": "Delfin",
+   "type": "word",
+   "ex": {
+    "ar": "دُلْفين فِي البَحْر",
+    "tr": "dulfīn fī l-baḥr",
+    "de": "Ein Delfin im Meer"
+   }
+  },
+  {
+   "id": "w15-15",
+   "ar": "جَمَل",
+   "tr": "dschamal",
+   "de": "Kamel",
+   "type": "word",
+   "ex": {
+    "ar": "الجَمَل فِي الصَّحْراء",
+    "tr": "al-dschamal fī ṣ-ṣaḥrāʾ",
+    "de": "Das Kamel ist in der Wüste"
+   }
+  },
+  {
+   "id": "w15-16",
+   "ar": "نَخْلَة",
+   "tr": "nakhla",
+   "de": "Palme",
+   "type": "word",
+   "ex": {
+    "ar": "نَخْلَة وَتَمْر",
+    "tr": "nakhla wa-tamr",
+    "de": "Palme und Datteln"
+   }
+  },
+  {
+   "id": "w15-17",
+   "ar": "الجَوّ حارّ",
+   "tr": "al-dschaww ḥārr",
+   "de": "Es ist heiß (Wetter)",
+   "type": "phrase"
+  },
+  {
+   "id": "w15-18",
+   "ar": "هَلْ سَيَكون هُناك مَطَر غَدًا؟",
+   "tr": "hal sayakūn hunāka maṭar ghadan",
+   "de": "Wird es morgen regnen?",
+   "type": "phrase"
+  },
+  {
+   "id": "w15-19",
+   "ar": "كَريم الشَّمْس",
+   "tr": "karīm asch-schams",
+   "de": "Sonnencreme",
+   "type": "phrase"
+  },
+  {
+   "id": "w15-20",
+   "ar": "ظِلّ",
+   "tr": "ẓill",
+   "de": "Schatten",
+   "type": "word",
+   "ex": {
+    "ar": "الظِّلّ هُناك",
+    "tr": "aẓ-ẓill hunāka",
+    "de": "Der Schatten ist dort"
+   }
+  }
+ ]
+}

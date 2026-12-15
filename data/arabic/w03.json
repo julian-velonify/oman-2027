@@ -1,0 +1,224 @@
+{
+ "week": 3,
+ "title": "Sich vorstellen",
+ "items": [
+  {
+   "id": "w03-01",
+   "ar": "اِسْمي …",
+   "tr": "ismī …",
+   "de": "Ich heiße …",
+   "type": "phrase"
+  },
+  {
+   "id": "w03-02",
+   "ar": "ما اسْمُك؟",
+   "tr": "mā ismuk",
+   "de": "Wie heißt du?",
+   "type": "phrase",
+   "gulf": {
+    "ar": "شِسْمَك؟",
+    "tr": "schismak"
+   },
+   "note": "Zu einer Frau: ismuki"
+  },
+  {
+   "id": "w03-03",
+   "ar": "تَشَرَّفْنا",
+   "tr": "tascharrafnā",
+   "de": "Freut mich",
+   "type": "phrase"
+  },
+  {
+   "id": "w03-04",
+   "ar": "أَنا",
+   "tr": "anā",
+   "de": "ich",
+   "type": "word",
+   "ex": {
+    "ar": "أَنا بِخَيْر",
+    "tr": "anā bi-khair",
+    "de": "Mir geht es gut"
+   }
+  },
+  {
+   "id": "w03-05",
+   "ar": "أَنْتَ",
+   "tr": "anta",
+   "de": "du (zu einem Mann)",
+   "type": "word",
+   "ex": {
+    "ar": "وَأَنْتَ بِخَيْر؟",
+    "tr": "wa-anta bi-khair",
+    "de": "Und bei dir, alles gut?"
+   }
+  },
+  {
+   "id": "w03-06",
+   "ar": "أَنْتِ",
+   "tr": "anti",
+   "de": "du (zu einer Frau)",
+   "type": "word",
+   "ex": {
+    "ar": "وَأَنْتِ بِخَيْر؟",
+    "tr": "wa-anti bi-khair",
+    "de": "Und bei dir (Frau), alles gut?"
+   }
+  },
+  {
+   "id": "w03-07",
+   "ar": "مِنْ",
+   "tr": "min",
+   "de": "aus, von",
+   "type": "word",
+   "ex": {
+    "ar": "أَنا مِنْ أَلْمانِيا",
+    "tr": "anā min almānyā",
+    "de": "Ich bin aus Deutschland"
+   }
+  },
+  {
+   "id": "w03-08",
+   "ar": "مِنْ أَيْنَ أَنْتَ؟",
+   "tr": "min aina anta",
+   "de": "Woher kommst du?",
+   "type": "phrase",
+   "gulf": {
+    "ar": "مِنْ وَيْن",
+    "tr": "min wēn"
+   },
+   "note": "Zu einer Frau: min aina anti"
+  },
+  {
+   "id": "w03-09",
+   "ar": "أَلْمانِيا",
+   "tr": "almānyā",
+   "de": "Deutschland",
+   "type": "word",
+   "ex": {
+    "ar": "أَهْلًا فِي أَلْمانِيا",
+    "tr": "ahlan fī almānyā",
+    "de": "Willkommen in Deutschland"
+   }
+  },
+  {
+   "id": "w03-10",
+   "ar": "فِي",
+   "tr": "fī",
+   "de": "in",
+   "type": "word",
+   "ex": {
+    "ar": "أَنا فِي عُمان",
+    "tr": "anā fī ʿumān",
+    "de": "Ich bin in Oman"
+   }
+  },
+  {
+   "id": "w03-11",
+   "ar": "عُمان",
+   "tr": "ʿumān",
+   "de": "Oman",
+   "type": "word",
+   "ex": {
+    "ar": "أَهْلًا بِك فِي عُمان",
+    "tr": "ahlan bik fī ʿumān",
+    "de": "Willkommen in Oman"
+   }
+  },
+  {
+   "id": "w03-12",
+   "ar": "سائِح",
+   "tr": "sāʾiḥ",
+   "de": "Tourist",
+   "type": "word",
+   "note": "Frau: sāʾiḥa",
+   "ex": {
+    "ar": "أَنا سائِح",
+    "tr": "anā sāʾiḥ",
+    "de": "Ich bin Tourist"
+   }
+  },
+  {
+   "id": "w03-13",
+   "ar": "نَحْنُ",
+   "tr": "naḥnu",
+   "de": "wir",
+   "type": "word",
+   "ex": {
+    "ar": "نَحْنُ مِنْ أَلْمانِيا",
+    "tr": "naḥnu min almānyā",
+    "de": "Wir sind aus Deutschland"
+   }
+  },
+  {
+   "id": "w03-14",
+   "ar": "لا أَفْهَم",
+   "tr": "lā afham",
+   "de": "Ich verstehe nicht",
+   "type": "phrase",
+   "gulf": {
+    "ar": "ما أَفْهَم",
+    "tr": "mā afham"
+   }
+  },
+  {
+   "id": "w03-15",
+   "ar": "هَلْ تَتَكَلَّمُ الإِنْجِلِيزِيَّة؟",
+   "tr": "hal tatakallamu l-inglīzīya",
+   "de": "Sprichst du Englisch?",
+   "type": "phrase",
+   "gulf": {
+    "ar": "تَتْكَلَّم إِنْجِلِيزِي؟",
+    "tr": "tatkallam inglīzī"
+   },
+   "note": "Zu einer Frau: tatakallamīn"
+  },
+  {
+   "id": "w03-16",
+   "ar": "أَتَكَلَّمُ قَليلًا",
+   "tr": "atakallamu qalīlan",
+   "de": "Ich spreche ein bisschen",
+   "type": "phrase"
+  },
+  {
+   "id": "w03-17",
+   "ar": "مَرَّة أُخْرى",
+   "tr": "marra ukhrā",
+   "de": "Noch einmal",
+   "type": "phrase"
+  },
+  {
+   "id": "w03-18",
+   "ar": "بِكَمْ هَذا؟",
+   "tr": "bikam hādhā",
+   "de": "Wie viel kostet das?",
+   "type": "phrase"
+  },
+  {
+   "id": "w03-19",
+   "ar": "أَيْنَ …؟",
+   "tr": "aina …",
+   "de": "Wo ist …?",
+   "type": "phrase",
+   "gulf": {
+    "ar": "وَيْن",
+    "tr": "wēn"
+   }
+  },
+  {
+   "id": "w03-20",
+   "ar": "ماء",
+   "tr": "māʾ",
+   "de": "Wasser",
+   "type": "word",
+   "gulf": {
+    "ar": "مَيّ",
+    "tr": "mayy"
+   },
+   "ex": {
+    "ar": "ماء، مِنْ فَضْلِك",
+    "tr": "māʾ, min faḍlik",
+    "de": "Wasser, bitte"
+   }
+  }
+ ]
+}

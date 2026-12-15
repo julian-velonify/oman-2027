@@ -1,0 +1,146 @@
+{
+ "week": 12,
+ "title": "Wiederholung und Schrift",
+ "items": [
+  {
+   "id": "w12-01",
+   "ar": "أُرِيد قَهْوَة بِدون سُكَّر",
+   "tr": "urīd qahwa bidūn sukkar",
+   "de": "Ich möchte Kaffee ohne Zucker",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-02",
+   "ar": "شاي مَعَ حَليب، لَوْ سَمَحْت",
+   "tr": "schāy maʿa ḥalīb, lau samaḥt",
+   "de": "Tee mit Milch, bitte",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-03",
+   "ar": "هَلِ المَطْعَم قَريب مِنْ هُنا؟",
+   "tr": "hali l-maṭʿam qarīb min hunā",
+   "de": "Ist das Restaurant nah von hier?",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-04",
+   "ar": "أَنا جائِع وَعَطْشان",
+   "tr": "anā dschāʾiʿ wa-ʿaṭschān",
+   "de": "Ich habe Hunger und Durst",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-05",
+   "ar": "الطَّعام لَذيذ جِدًّا",
+   "tr": "aṭ-ṭaʿām ladhīdh dschiddan",
+   "de": "Das Essen ist sehr lecker",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-06",
+   "ar": "أُرِيد خُبْز وَجُبْن",
+   "tr": "urīd khubz wa-dschubn",
+   "de": "Ich möchte Brot und Käse",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-07",
+   "ar": "أُرِيد رُزّ وَدَجاج، غَيْر حارّ",
+   "tr": "urīd ruzz wa-dadschādsch, ghair ḥārr",
+   "de": "Ich möchte Reis mit Huhn, nicht scharf",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-08",
+   "ar": "هَذا الخِنْجَر غالي جِدًّا",
+   "tr": "hādhā l-khandschar ghālī dschiddan",
+   "de": "Dieser Dolch ist sehr teuer",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-09",
+   "ar": "هَلْ عِنْدَك سِعْر أَقَلّ؟",
+   "tr": "hal ʿindak siʿr aqall",
+   "de": "Hast du einen niedrigeren Preis?",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-10",
+   "ar": "أُرِيد لُبان هَدِيَّة",
+   "tr": "urīd lubān hadiyya",
+   "de": "Ich möchte Weihrauch als Geschenk",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-11",
+   "ar": "أَيْنَ السُّوق، مِنْ فَضْلِك؟",
+   "tr": "aina s-sūq, min faḍlik",
+   "de": "Wo ist der Souq, bitte?",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-12",
+   "ar": "السُّوق بَعيد مِنْ هُنا",
+   "tr": "as-sūq baʿīd min hunā",
+   "de": "Der Souq ist weit von hier",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-13",
+   "ar": "عِنْد الدَّوّار إِلى اليَمين",
+   "tr": "ʿind ad-dawwār ilā l-yamīn",
+   "de": "Am Kreisverkehr nach rechts",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-14",
+   "ar": "أُرِيد سَيّارَة صَغيرَة",
+   "tr": "urīd sayyāra ṣaghīra",
+   "de": "Ich möchte ein kleines Auto",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-15",
+   "ar": "قِفْ عِنْد المَسْجِد",
+   "tr": "qif ʿind al-masdschid",
+   "de": "Halt an der Moschee",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-16",
+   "ar": "الطَّريق طَويل وَالسَّيّارَة بَطيئَة",
+   "tr": "aṭ-ṭarīq ṭawīl wa-s-sayyāra baṭīʾa",
+   "de": "Der Weg ist lang und das Auto langsam",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-17",
+   "ar": "هَلْ عِنْدَك خَريطَة؟",
+   "tr": "hal ʿindak kharīṭa",
+   "de": "Hast du eine Karte?",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-18",
+   "ar": "أَشْتَري هَدِيَّة صَغيرَة",
+   "tr": "aschtarī hadiyya ṣaghīra",
+   "de": "Ich kaufe ein kleines Geschenk",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-19",
+   "ar": "زُجاجَة ماء بارِد، مِنْ فَضْلِك",
+   "tr": "zudschādschat māʾ bārid, min faḍlik",
+   "de": "Eine Flasche kaltes Wasser, bitte",
+   "type": "phrase"
+  },
+  {
+   "id": "w12-20",
+   "ar": "المَطْعَم أَمام الشّاطِئ",
+   "tr": "al-maṭʿam amāma asch-schāṭiʾ",
+   "de": "Das Restaurant liegt gegenüber vom Strand",
+   "type": "phrase"
+  }
+ ]
+}

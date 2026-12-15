@@ -1,0 +1,146 @@
+{
+ "week": 6,
+ "title": "Wiederholung und Schrift",
+ "items": [
+  {
+   "id": "w06-01",
+   "ar": "أَنا سائِح مِنْ أَلْمانِيا",
+   "tr": "anā sāʾiḥ min almānyā",
+   "de": "Ich bin Tourist aus Deutschland",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-02",
+   "ar": "نَحْنُ أَرْبَعَة مِنْ أَلْمانِيا",
+   "tr": "naḥnu arbaʿa min almānyā",
+   "de": "Wir sind zu viert aus Deutschland",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-03",
+   "ar": "أَيْنَ الماء، مِنْ فَضْلِك؟",
+   "tr": "aina l-māʾ, min faḍlik",
+   "de": "Wo ist das Wasser, bitte?",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-04",
+   "ar": "ثَلاثَة ماء، مِنْ فَضْلِك",
+   "tr": "thalātha māʾ, min faḍlik",
+   "de": "Drei Wasser, bitte",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-05",
+   "ar": "بِكَمْ هَذا الماء؟",
+   "tr": "bikam hādhā l-māʾ",
+   "de": "Wie viel kostet dieses Wasser?",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-06",
+   "ar": "هَذا غالي جِدًّا",
+   "tr": "hādhā ghālī dschiddan",
+   "de": "Das ist sehr teuer",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-07",
+   "ar": "هَذا رَخيص، تَمام",
+   "tr": "hādhā rakhīṣ, tamām",
+   "de": "Das ist billig, passt",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-08",
+   "ar": "خَمْسون بَيْسَة، مِنْ فَضْلِك",
+   "tr": "khamsūn baisa, min faḍlik",
+   "de": "Fünfzig Baisa, bitte",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-09",
+   "ar": "لا أَفْهَم، مَرَّة أُخْرى",
+   "tr": "lā afham, marra ukhrā",
+   "de": "Ich verstehe nicht, noch einmal",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-10",
+   "ar": "هَلْ أَنْتَ مِنْ عُمان؟",
+   "tr": "hal anta min ʿumān",
+   "de": "Kommst du aus Oman?",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-11",
+   "ar": "نَعَم، أَنا مِنْ عُمان",
+   "tr": "naʿam, anā min ʿumān",
+   "de": "Ja, ich komme aus Oman",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-12",
+   "ar": "لا، أَنا سائِح فِي عُمان",
+   "tr": "lā, anā sāʾiḥ fī ʿumān",
+   "de": "Nein, ich bin Tourist in Oman",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-13",
+   "ar": "ما هَذا؟ هَذا ماء",
+   "tr": "mā hādhā? hādhā māʾ",
+   "de": "Was ist das? Das ist Wasser",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-14",
+   "ar": "هَلْ هَذا غالي؟",
+   "tr": "hal hādhā ghālī",
+   "de": "Ist das teuer?",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-15",
+   "ar": "كَمْ رِيالًا؟",
+   "tr": "kam riyālan",
+   "de": "Wie viele Rial?",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-16",
+   "ar": "عِشْرون رِيالًا، شُكْرًا",
+   "tr": "ʿischrūn riyālan, schukran",
+   "de": "Zwanzig Rial, danke",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-17",
+   "ar": "أَهْلًا، أَنا هُنا",
+   "tr": "ahlan, anā hunā",
+   "de": "Hallo, ich bin hier",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-18",
+   "ar": "شُكْرًا جَزيلًا، مَعَ السَّلامَة",
+   "tr": "schukran dschazīlan, maʿa s-salāma",
+   "de": "Vielen Dank, tschüss",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-19",
+   "ar": "مَتى أَنْتَ فِي عُمان؟",
+   "tr": "matā anta fī ʿumān",
+   "de": "Wann bist du in Oman?",
+   "type": "phrase"
+  },
+  {
+   "id": "w06-20",
+   "ar": "لِماذا هَذا غالي؟",
+   "tr": "limādhā hādhā ghālī",
+   "de": "Warum ist das teuer?",
+   "type": "phrase"
+  }
+ ]
+}

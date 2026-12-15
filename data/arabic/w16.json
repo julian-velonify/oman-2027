@@ -1,0 +1,230 @@
+{
+ "week": 16,
+ "title": "Notfall und Gesundheit",
+ "items": [
+  {
+   "id": "w16-01",
+   "ar": "النَّجْدَة",
+   "tr": "an-nadschda",
+   "de": "Hilfe! (Notruf)",
+   "type": "phrase"
+  },
+  {
+   "id": "w16-02",
+   "ar": "شُرْطَة",
+   "tr": "schurṭa",
+   "de": "Polizei",
+   "type": "word",
+   "ex": {
+    "ar": "أَيْنَ الشُّرْطَة؟",
+    "tr": "aina asch-schurṭa",
+    "de": "Wo ist die Polizei?"
+   }
+  },
+  {
+   "id": "w16-03",
+   "ar": "إِسْعاف",
+   "tr": "isʿāf",
+   "de": "Krankenwagen",
+   "type": "word",
+   "ex": {
+    "ar": "إِسْعاف، الآن!",
+    "tr": "isʿāf, al-ān",
+    "de": "Krankenwagen, jetzt!"
+   }
+  },
+  {
+   "id": "w16-04",
+   "ar": "أَحْتاج",
+   "tr": "aḥtādsch",
+   "de": "ich brauche",
+   "type": "word",
+   "ex": {
+    "ar": "أَحْتاج إِلى ماء",
+    "tr": "aḥtādsch ilā māʾ",
+    "de": "Ich brauche Wasser"
+   }
+  },
+  {
+   "id": "w16-05",
+   "ar": "مُسْتَشْفى",
+   "tr": "mustaschfā",
+   "de": "Krankenhaus",
+   "type": "word",
+   "ex": {
+    "ar": "أَيْنَ المُسْتَشْفى؟",
+    "tr": "aina l-mustaschfā",
+    "de": "Wo ist das Krankenhaus?"
+   }
+  },
+  {
+   "id": "w16-06",
+   "ar": "طَبيب",
+   "tr": "ṭabīb",
+   "de": "Arzt",
+   "type": "word",
+   "ex": {
+    "ar": "أَحْتاج إِلى طَبيب",
+    "tr": "aḥtādsch ilā ṭabīb",
+    "de": "Ich brauche einen Arzt"
+   }
+  },
+  {
+   "id": "w16-07",
+   "ar": "صَيْدَلِيَّة",
+   "tr": "ṣaidaliyya",
+   "de": "Apotheke",
+   "type": "word",
+   "ex": {
+    "ar": "أَيْنَ الصَّيْدَلِيَّة؟",
+    "tr": "aina aṣ-ṣaidaliyya",
+    "de": "Wo ist die Apotheke?"
+   }
+  },
+  {
+   "id": "w16-08",
+   "ar": "دَواء",
+   "tr": "dawāʾ",
+   "de": "Medikament",
+   "type": "word",
+   "ex": {
+    "ar": "أُرِيد دَواء",
+    "tr": "urīd dawāʾ",
+    "de": "Ich möchte ein Medikament"
+   }
+  },
+  {
+   "id": "w16-09",
+   "ar": "أَلَم",
+   "tr": "alam",
+   "de": "Schmerz",
+   "type": "word",
+   "gulf": {
+    "ar": "وَجَع",
+    "tr": "wadschaʿ"
+   },
+   "ex": {
+    "ar": "عِنْدي أَلَم",
+    "tr": "ʿindī alam",
+    "de": "Ich habe Schmerzen"
+   }
+  },
+  {
+   "id": "w16-10",
+   "ar": "رَأْس",
+   "tr": "raʾs",
+   "de": "Kopf",
+   "type": "word",
+   "ex": {
+    "ar": "أَلَم فِي الرَّأْس",
+    "tr": "alam fī r-raʾs",
+    "de": "Kopfschmerzen"
+   }
+  },
+  {
+   "id": "w16-11",
+   "ar": "بَطْن",
+   "tr": "baṭn",
+   "de": "Bauch",
+   "type": "word",
+   "ex": {
+    "ar": "أَلَم فِي البَطْن",
+    "tr": "alam fī l-baṭn",
+    "de": "Bauchschmerzen"
+   }
+  },
+  {
+   "id": "w16-12",
+   "ar": "مَريض",
+   "tr": "marīḍ",
+   "de": "krank",
+   "type": "word",
+   "note": "Frau: marīḍa",
+   "ex": {
+    "ar": "أَنا مَريض",
+    "tr": "anā marīḍ",
+    "de": "Ich bin krank"
+   }
+  },
+  {
+   "id": "w16-13",
+   "ar": "حُمّى",
+   "tr": "ḥummā",
+   "de": "Fieber",
+   "type": "word",
+   "ex": {
+    "ar": "عِنْدي حُمّى",
+    "tr": "ʿindī ḥummā",
+    "de": "Ich habe Fieber"
+   }
+  },
+  {
+   "id": "w16-14",
+   "ar": "حَساسِيَّة",
+   "tr": "ḥassāsiyya",
+   "de": "Allergie",
+   "type": "word",
+   "ex": {
+    "ar": "عِنْدي حَساسِيَّة",
+    "tr": "ʿindī ḥassāsiyya",
+    "de": "Ich habe eine Allergie"
+   }
+  },
+  {
+   "id": "w16-15",
+   "ar": "تَعْبان",
+   "tr": "taʿbān",
+   "de": "müde, erschöpft",
+   "type": "word",
+   "note": "Frau: taʿbāna",
+   "ex": {
+    "ar": "أَنا تَعْبان",
+    "tr": "anā taʿbān",
+    "de": "Ich bin erschöpft"
+   }
+  },
+  {
+   "id": "w16-16",
+   "ar": "دَوْخَة",
+   "tr": "daukha",
+   "de": "Schwindel",
+   "type": "word",
+   "note": "Umgangssprachlich, wird überall verstanden",
+   "ex": {
+    "ar": "عِنْدي دَوْخَة",
+    "tr": "ʿindī daukha",
+    "de": "Mir ist schwindelig"
+   }
+  },
+  {
+   "id": "w16-17",
+   "ar": "ضَرْبَة شَمْس",
+   "tr": "ḍarbat schams",
+   "de": "Sonnenstich",
+   "type": "phrase"
+  },
+  {
+   "id": "w16-18",
+   "ar": "أَضَعْتُ جَواز سَفَري",
+   "tr": "aḍaʿtu dschawāz safarī",
+   "de": "Ich habe meinen Reisepass verloren",
+   "type": "phrase"
+  },
+  {
+   "id": "w16-19",
+   "ar": "اِتَّصِلْ بِالشُّرْطَة",
+   "tr": "ittaṣil bi-sch-schurṭa",
+   "de": "Ruf die Polizei",
+   "type": "phrase",
+   "note": "Zu einer Frau: ittaṣilī"
+  },
+  {
+   "id": "w16-20",
+   "ar": "ساعِدْني",
+   "tr": "sāʿidnī",
+   "de": "Hilf mir",
+   "type": "phrase",
+   "note": "Zu mehreren: sāʿidūnī"
+  }
+ ]
+}

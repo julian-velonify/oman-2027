@@ -1,0 +1,258 @@
+{
+ "week": 7,
+ "title": "Essen",
+ "items": [
+  {
+   "id": "w07-01",
+   "ar": "أُرِيد",
+   "tr": "urīd",
+   "de": "ich möchte",
+   "type": "word",
+   "gulf": {
+    "ar": "أَبْغى",
+    "tr": "abghā"
+   },
+   "note": "Für Mann und Frau gleich",
+   "ex": {
+    "ar": "أُرِيد ماء، مِنْ فَضْلِك",
+    "tr": "urīd māʾ, min faḍlik",
+    "de": "Ich möchte Wasser, bitte"
+   }
+  },
+  {
+   "id": "w07-02",
+   "ar": "طَعام",
+   "tr": "ṭaʿām",
+   "de": "Essen",
+   "type": "word",
+   "ex": {
+    "ar": "أُرِيد طَعام",
+    "tr": "urīd ṭaʿām",
+    "de": "Ich möchte Essen"
+   }
+  },
+  {
+   "id": "w07-03",
+   "ar": "خُبْز",
+   "tr": "khubz",
+   "de": "Brot",
+   "type": "word",
+   "ex": {
+    "ar": "خُبْز وَماء",
+    "tr": "khubz wa-māʾ",
+    "de": "Brot und Wasser"
+   }
+  },
+  {
+   "id": "w07-04",
+   "ar": "رُزّ",
+   "tr": "ruzz",
+   "de": "Reis",
+   "type": "word",
+   "ex": {
+    "ar": "رُزّ، مِنْ فَضْلِك",
+    "tr": "ruzz, min faḍlik",
+    "de": "Reis, bitte"
+   }
+  },
+  {
+   "id": "w07-05",
+   "ar": "دَجاج",
+   "tr": "dadschādsch",
+   "de": "Huhn",
+   "type": "word",
+   "ex": {
+    "ar": "رُزّ وَدَجاج",
+    "tr": "ruzz wa-dadschādsch",
+    "de": "Reis und Huhn"
+   }
+  },
+  {
+   "id": "w07-06",
+   "ar": "سَمَك",
+   "tr": "samak",
+   "de": "Fisch",
+   "type": "word",
+   "ex": {
+    "ar": "سَمَك وَرُزّ",
+    "tr": "samak wa-ruzz",
+    "de": "Fisch und Reis"
+   }
+  },
+  {
+   "id": "w07-07",
+   "ar": "لَحْم",
+   "tr": "laḥm",
+   "de": "Fleisch",
+   "type": "word",
+   "ex": {
+    "ar": "لَحْم وَخُبْز",
+    "tr": "laḥm wa-khubz",
+    "de": "Fleisch und Brot"
+   }
+  },
+  {
+   "id": "w07-08",
+   "ar": "خُضار",
+   "tr": "khuḍār",
+   "de": "Gemüse",
+   "type": "word",
+   "ex": {
+    "ar": "خُضار وَرُزّ",
+    "tr": "khuḍār wa-ruzz",
+    "de": "Gemüse und Reis"
+   }
+  },
+  {
+   "id": "w07-09",
+   "ar": "فاكِهَة",
+   "tr": "fākiha",
+   "de": "Obst, Früchte",
+   "type": "word",
+   "ex": {
+    "ar": "فاكِهَة، مِنْ فَضْلِك",
+    "tr": "fākiha, min faḍlik",
+    "de": "Obst, bitte"
+   }
+  },
+  {
+   "id": "w07-10",
+   "ar": "تَمْر",
+   "tr": "tamr",
+   "de": "Datteln",
+   "type": "word",
+   "ex": {
+    "ar": "تَمْر كَثير",
+    "tr": "tamr kathīr",
+    "de": "Viele Datteln"
+   }
+  },
+  {
+   "id": "w07-11",
+   "ar": "حَلْوى",
+   "tr": "ḥalwā",
+   "de": "Süßes, Nachtisch",
+   "type": "word",
+   "note": "Omanische Halwa ist berühmt",
+   "ex": {
+    "ar": "حَلْوى عُمانِيَّة",
+    "tr": "ḥalwā ʿumāniyya",
+    "de": "Omanische Halwa"
+   }
+  },
+  {
+   "id": "w07-12",
+   "ar": "جُبْن",
+   "tr": "dschubn",
+   "de": "Käse",
+   "type": "word",
+   "ex": {
+    "ar": "خُبْز وَجُبْن",
+    "tr": "khubz wa-dschubn",
+    "de": "Brot und Käse"
+   }
+  },
+  {
+   "id": "w07-13",
+   "ar": "بَيْض",
+   "tr": "baiḍ",
+   "de": "Ei, Eier",
+   "type": "word",
+   "ex": {
+    "ar": "بَيْض وَخُبْز",
+    "tr": "baiḍ wa-khubz",
+    "de": "Ei und Brot"
+   }
+  },
+  {
+   "id": "w07-14",
+   "ar": "فُطور",
+   "tr": "fuṭūr",
+   "de": "Frühstück",
+   "type": "word",
+   "ex": {
+    "ar": "أُرِيد فُطور",
+    "tr": "urīd fuṭūr",
+    "de": "Ich möchte Frühstück"
+   }
+  },
+  {
+   "id": "w07-15",
+   "ar": "غَداء",
+   "tr": "ghadāʾ",
+   "de": "Mittagessen",
+   "type": "word",
+   "ex": {
+    "ar": "غَداء، تَمام",
+    "tr": "ghadāʾ, tamām",
+    "de": "Mittagessen, passt"
+   }
+  },
+  {
+   "id": "w07-16",
+   "ar": "عَشاء",
+   "tr": "ʿaschāʾ",
+   "de": "Abendessen",
+   "type": "word",
+   "ex": {
+    "ar": "عَشاء جَميل",
+    "tr": "ʿaschāʾ dschamīl",
+    "de": "Schönes Abendessen"
+   }
+  },
+  {
+   "id": "w07-17",
+   "ar": "لَذيذ",
+   "tr": "ladhīdh",
+   "de": "lecker",
+   "type": "word",
+   "ex": {
+    "ar": "الطَّعام لَذيذ",
+    "tr": "aṭ-ṭaʿām ladhīdh",
+    "de": "Das Essen ist lecker"
+   }
+  },
+  {
+   "id": "w07-18",
+   "ar": "جائِع",
+   "tr": "dschāʾiʿ",
+   "de": "hungrig",
+   "type": "word",
+   "gulf": {
+    "ar": "جَوْعان",
+    "tr": "dschauʿān"
+   },
+   "note": "Frau: dschāʾiʿa",
+   "ex": {
+    "ar": "أَنا جائِع",
+    "tr": "anā dschāʾiʿ",
+    "de": "Ich habe Hunger"
+   }
+  },
+  {
+   "id": "w07-19",
+   "ar": "شَبْعان",
+   "tr": "schabʿān",
+   "de": "satt",
+   "type": "word",
+   "note": "Frau: schabʿāna",
+   "ex": {
+    "ar": "أَنا شَبْعان، شُكْرًا",
+    "tr": "anā schabʿān, schukran",
+    "de": "Ich bin satt, danke"
+   }
+  },
+  {
+   "id": "w07-20",
+   "ar": "نَباتي",
+   "tr": "nabātī",
+   "de": "vegetarisch",
+   "type": "word",
+   "ex": {
+    "ar": "أَنا نَباتي",
+    "tr": "anā nabātī",
+    "de": "Ich bin Vegetarier"
+   }
+  }
+ ]
+}

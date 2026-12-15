@@ -1,0 +1,324 @@
+[
+ {
+  "id": "c01",
+  "cat": "Dokumente",
+  "text": "Reisepass prüfen: bei Einreise noch mindestens 6 Monate gültig",
+  "scope": "ich",
+  "dueDays": 120
+ },
+ {
+  "id": "c02",
+  "cat": "Dokumente",
+  "text": "E-Visum der Royal Oman Police beantragen oder Visabedingungen prüfen",
+  "scope": "ich",
+  "dueDays": 30
+ },
+ {
+  "id": "c03",
+  "cat": "Dokumente",
+  "text": "Internationalen Führerschein beantragen und mit deutschem Führerschein einpacken",
+  "scope": "ich",
+  "dueDays": 45
+ },
+ {
+  "id": "c04",
+  "cat": "Dokumente",
+  "text": "Kopien von Pass, Visum, Führerschein und Versicherung digital und auf Papier sichern",
+  "scope": "ich",
+  "dueDays": 14
+ },
+ {
+  "id": "c05",
+  "cat": "Dokumente",
+  "text": "Reisekrankenversicherung mit Rückholung abschließen und Police speichern",
+  "scope": "ich",
+  "dueDays": 60
+ },
+ {
+  "id": "c06",
+  "cat": "Dokumente",
+  "text": "In die Krisenvorsorgeliste des Auswärtigen Amts eintragen",
+  "scope": "ich",
+  "dueDays": 14
+ },
+ {
+  "id": "c07",
+  "cat": "Dokumente",
+  "text": "App Sicher Reisen installieren und Reisehinweise lesen",
+  "scope": "ich",
+  "dueDays": 14
+ },
+ {
+  "id": "c08",
+  "cat": "Dokumente",
+  "text": "Notfallkontakte und Botschaftsnummer im Handy speichern",
+  "scope": "ich",
+  "dueDays": 7
+ },
+ {
+  "id": "c09",
+  "cat": "Buchungen",
+  "text": "Flüge buchen und möglichst flexibel oder erstattbar wählen",
+  "scope": "gruppe",
+  "dueDays": 150
+ },
+ {
+  "id": "c10",
+  "cat": "Buchungen",
+  "text": "Rückerstattbare Unterkünfte buchen, wegen Lage und Eid al-Adha",
+  "scope": "gruppe",
+  "dueDays": 120
+ },
+ {
+  "id": "c11",
+  "cat": "Buchungen",
+  "text": "Mietwagen mit Vollkasko und Insassenschutz buchen, Allrad für Jebel Akhdar prüfen",
+  "scope": "gruppe",
+  "dueDays": 90
+ },
+ {
+  "id": "c12",
+  "cat": "Buchungen",
+  "text": "Eid al-Adha Datum beobachten und Buchungen daran anpassen",
+  "scope": "gruppe",
+  "dueDays": 30
+ },
+ {
+  "id": "c13",
+  "cat": "Buchungen",
+  "text": "Ras al-Jinz Schildkrötentour vorab buchen",
+  "scope": "gruppe",
+  "dueDays": 45
+ },
+ {
+  "id": "c14",
+  "cat": "Buchungen",
+  "text": "Wüstencamp in Wahiba Sands mit erfahrenem Anbieter buchen",
+  "scope": "gruppe",
+  "dueDays": 60
+ },
+ {
+  "id": "c15",
+  "cat": "Buchungen",
+  "text": "Daymaniyat-Bootstour buchen, Mai-Regeln beim Anbieter erfragen",
+  "scope": "gruppe",
+  "dueDays": 45
+ },
+ {
+  "id": "c16",
+  "cat": "Buchungen",
+  "text": "Al Hoota Cave Termin prüfen und reservieren",
+  "scope": "gruppe",
+  "dueDays": 21
+ },
+ {
+  "id": "c17",
+  "cat": "Buchungen",
+  "text": "Jebel Akhdar Unterkunft mit 4x4 Transfer oder Allrad planen",
+  "scope": "gruppe",
+  "dueDays": 60
+ },
+ {
+  "id": "c18",
+  "cat": "Buchungen",
+  "text": "Inlandsflug nach Salalah buchen, falls 14-Tage-Route",
+  "scope": "gruppe",
+  "dueDays": 90
+ },
+ {
+  "id": "c19",
+  "cat": "Buchungen",
+  "text": "Fahrten so planen, dass ihr außerhalb Maskats nicht im Dunkeln fahrt",
+  "scope": "gruppe",
+  "dueDays": 14
+ },
+ {
+  "id": "c20",
+  "cat": "Gesundheit",
+  "text": "Ärztliches Attest (mehrsprachig) für Schmerzmittel und Psychopharmaka besorgen",
+  "scope": "ich",
+  "dueDays": 45
+ },
+ {
+  "id": "c21",
+  "cat": "Gesundheit",
+  "text": "Medikamente im Original mit Beipackzettel und Attest einpacken",
+  "scope": "ich",
+  "dueDays": 7
+ },
+ {
+  "id": "c22",
+  "cat": "Gesundheit",
+  "text": "Reiseapotheke packen: Elektrolyte, Durchfallmittel, Sonnenbrand, Pflaster",
+  "scope": "ich",
+  "dueDays": 14
+ },
+ {
+  "id": "c23",
+  "cat": "Gesundheit",
+  "text": "Impfungen prüfen lassen, Standard und Hepatitis A",
+  "scope": "ich",
+  "dueDays": 60
+ },
+ {
+  "id": "c24",
+  "cat": "Gesundheit",
+  "text": "Mückenschutz besorgen, Dengue ist selten, aber möglich",
+  "scope": "ich",
+  "dueDays": 14
+ },
+ {
+  "id": "c25",
+  "cat": "Gesundheit",
+  "text": "Hitzeplan besprechen: früh starten, mittags Pause, viel trinken",
+  "scope": "gruppe",
+  "dueDays": 14
+ },
+ {
+  "id": "c26",
+  "cat": "Geld",
+  "text": "Kreditkarte mit PIN prüfen, Girocard funktioniert nicht",
+  "scope": "ich",
+  "dueDays": 30
+ },
+ {
+  "id": "c27",
+  "cat": "Geld",
+  "text": "Reisebudget und Aufteilung in der Gruppe festlegen",
+  "scope": "gruppe",
+  "dueDays": 30
+ },
+ {
+  "id": "c28",
+  "cat": "Geld",
+  "text": "Etwas Bargeld OMR in kleinen Scheinen für Boote und Märkte einplanen",
+  "scope": "ich",
+  "dueDays": 7
+ },
+ {
+  "id": "c29",
+  "cat": "Geld",
+  "text": "Kartensperrnummer notieren",
+  "scope": "ich",
+  "dueDays": 14
+ },
+ {
+  "id": "c30",
+  "cat": "Kleidung",
+  "text": "Leichte lange Hosen und Shirts aus Baumwolle oder Leinen packen",
+  "scope": "ich",
+  "dueDays": 21
+ },
+ {
+  "id": "c31",
+  "cat": "Kleidung",
+  "text": "Kopftuch und Moschee-taugliche Kleidung einpacken",
+  "scope": "ich",
+  "dueDays": 21
+ },
+ {
+  "id": "c32",
+  "cat": "Kleidung",
+  "text": "Badekleidung, dezent, und Wasserschuhe für Wadis",
+  "scope": "ich",
+  "dueDays": 21
+ },
+ {
+  "id": "c33",
+  "cat": "Kleidung",
+  "text": "Hut, Sonnenbrille und Sonnencreme mit hohem Schutzfaktor",
+  "scope": "ich",
+  "dueDays": 14
+ },
+ {
+  "id": "c34",
+  "cat": "Kleidung",
+  "text": "Fleecejacke für kühle Berge und Wüstennächte",
+  "scope": "ich",
+  "dueDays": 14
+ },
+ {
+  "id": "c35",
+  "cat": "Kleidung",
+  "text": "Feste Schuhe für Forts und Wanderungen",
+  "scope": "ich",
+  "dueDays": 14
+ },
+ {
+  "id": "c36",
+  "cat": "Technik",
+  "text": "Offline-Karten für Oman laden",
+  "scope": "ich",
+  "dueDays": 7
+ },
+ {
+  "id": "c37",
+  "cat": "Technik",
+  "text": "SIM oder eSIM planen, Omantel hat die beste Abdeckung",
+  "scope": "ich",
+  "dueDays": 14
+ },
+ {
+  "id": "c38",
+  "cat": "Technik",
+  "text": "Powerbank, Adapter Typ G und Ladekabel einpacken",
+  "scope": "ich",
+  "dueDays": 14
+ },
+ {
+  "id": "c39",
+  "cat": "Technik",
+  "text": "Drohne nicht mitnehmen, ohne Genehmigung verboten",
+  "scope": "gruppe",
+  "dueDays": 30
+ },
+ {
+  "id": "c40",
+  "cat": "Technik",
+  "text": "Wasserdichte Handyhülle für Wadi Shab",
+  "scope": "ich",
+  "dueDays": 14
+ },
+ {
+  "id": "c41",
+  "cat": "Wüste & Wadi",
+  "text": "Vor Wadi-Tour Wetter und Unwetterwarnungen prüfen",
+  "scope": "gruppe",
+  "dueDays": 1
+ },
+ {
+  "id": "c42",
+  "cat": "Wüste & Wadi",
+  "text": "3-4 Liter Wasser pro Person und Tag einplanen",
+  "scope": "gruppe",
+  "dueDays": 7
+ },
+ {
+  "id": "c43",
+  "cat": "Wüste & Wadi",
+  "text": "Route und Rückkehrzeit im Hotel hinterlegen",
+  "scope": "gruppe",
+  "dueDays": 1
+ },
+ {
+  "id": "c44",
+  "cat": "Wüste & Wadi",
+  "text": "Nur mit Allrad und erfahrenem Anbieter in die Dünen",
+  "scope": "gruppe",
+  "dueDays": 60
+ },
+ {
+  "id": "c45",
+  "cat": "Wüste & Wadi",
+  "text": "Tank voll halten, Tankstellen sind auf dem Land selten",
+  "scope": "gruppe",
+  "dueDays": 1
+ },
+ {
+  "id": "c46",
+  "cat": "Wüste & Wadi",
+  "text": "Erste-Hilfe-Set und Notfallnummer 9999 im Auto",
+  "scope": "gruppe",
+  "dueDays": 7
+ }
+]

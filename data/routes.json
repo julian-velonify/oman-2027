@@ -1,0 +1,366 @@
+[
+ {
+  "id": "r7",
+  "days": 7,
+  "title": "Maskat, Ostküste und Nizwa",
+  "summary": "Eine Woche mit Stadt, Wadi, Schildkröten, Wüstennacht und Festung.",
+  "stops": [
+   {
+    "day": 1,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "mutrah-souq"
+    ],
+    "note": "Ankommen, abends Corniche und Souq."
+   },
+   {
+    "day": 2,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "grand-mosque",
+     "royal-opera-house",
+     "old-muscat"
+    ],
+    "note": "Moschee früh, mittags Pause, Opernhaus am Nachmittag."
+   },
+   {
+    "day": 3,
+    "base": "Sur",
+    "lat": 22.5667,
+    "lon": 59.5289,
+    "places": [
+     "bimmah",
+     "wadi-shab"
+    ],
+    "note": "Früh starten, Wadi Shab vor der Hitze, nachmittags nach Sur."
+   },
+   {
+    "day": 4,
+    "base": "Sur",
+    "lat": 22.5667,
+    "lon": 59.5289,
+    "places": [
+     "sur",
+     "ras-al-jinz"
+    ],
+    "note": "Mittags ruhen, Abendtour zu den Schildkröten, bei Sur schlafen."
+   },
+   {
+    "day": 5,
+    "base": "Wahiba Sands",
+    "lat": 22.44,
+    "lon": 58.76,
+    "places": [
+     "wadi-bani-khalid",
+     "wahiba-sands"
+    ],
+    "note": "Vormittag Wadi, Mittag im Camp, Sonnenuntergang in den Dünen."
+   },
+   {
+    "day": 6,
+    "base": "Nizwa",
+    "lat": 22.9333,
+    "lon": 57.53,
+    "places": [
+     "nizwa",
+     "kahwa-dates"
+    ],
+    "note": "Früh Nizwa Fort und Souq, mittags Pause, Fahrt vor Dunkelheit."
+   },
+   {
+    "day": 7,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "nakhal"
+    ],
+    "note": "Rückfahrt über Nakhal nach Maskat, Abflug oder Abschied."
+   }
+  ]
+ },
+ {
+  "id": "r10",
+  "days": 10,
+  "title": "Küste, Wüste und Berge",
+  "summary": "Zehn Tage mit Ostküste, Wüste, Festungen und kühlem Gebirge.",
+  "stops": [
+   {
+    "day": 1,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "mutrah-souq"
+    ],
+    "note": "Ankommen und Eingewöhnen."
+   },
+   {
+    "day": 2,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "grand-mosque",
+     "royal-opera-house",
+     "qurum"
+    ],
+    "note": "Moschee früh, mittags klimatisiert, abends Strand."
+   },
+   {
+    "day": 3,
+    "base": "Sur",
+    "lat": 22.5667,
+    "lon": 59.5289,
+    "places": [
+     "bimmah",
+     "wadi-shab"
+    ],
+    "note": "Früh Wadi Shab, am Nachmittag Fahrt nach Sur."
+   },
+   {
+    "day": 4,
+    "base": "Sur",
+    "lat": 22.5667,
+    "lon": 59.5289,
+    "places": [
+     "sur",
+     "ras-al-jinz"
+    ],
+    "note": "Ruhiger Tag, abends Schildkrötentour."
+   },
+   {
+    "day": 5,
+    "base": "Wahiba Sands",
+    "lat": 22.44,
+    "lon": 58.76,
+    "places": [
+     "wadi-bani-khalid",
+     "wahiba-sands"
+    ],
+    "note": "Wadi am Vormittag, Nacht im Wüstencamp."
+   },
+   {
+    "day": 6,
+    "base": "Wahiba Sands",
+    "lat": 22.44,
+    "lon": 58.76,
+    "places": [
+     "wahiba-sands"
+    ],
+    "note": "Sonnenaufgang, dann ruhiger Vormittag, Nachmittag weiter Richtung Nizwa."
+   },
+   {
+    "day": 7,
+    "base": "Nizwa",
+    "lat": 22.9333,
+    "lon": 57.53,
+    "places": [
+     "nizwa",
+     "shuwa",
+     "halwa"
+    ],
+    "note": "Fort und Souq früh, Shuwa zu Mittag."
+   },
+   {
+    "day": 8,
+    "base": "Nizwa",
+    "lat": 22.9333,
+    "lon": 57.53,
+    "places": [
+     "bahla",
+     "jabrin",
+     "misfat"
+    ],
+    "note": "Früh Forts, mittags Pause, spätnachmittags Misfat."
+   },
+   {
+    "day": 9,
+    "base": "Jebel Akhdar",
+    "lat": 23.0683,
+    "lon": 57.6425,
+    "places": [
+     "jebel-akhdar"
+    ],
+    "note": "Mit 4x4 auf das Plateau, Nacht in der Höhe, kühl."
+   },
+   {
+    "day": 10,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "al-hoota"
+    ],
+    "note": "Abstieg, Höhle als Mittagsprogramm, Abend in Maskat."
+   }
+  ]
+ },
+ {
+  "id": "r14",
+  "days": 14,
+  "title": "Oman Komplett mit Salalah",
+  "summary": "Zwei Wochen mit Küste, Wüste, Bergen und drei Tagen Salalah per Flug.",
+  "stops": [
+   {
+    "day": 1,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "mutrah-souq"
+    ],
+    "note": "Ankommen, abends Corniche."
+   },
+   {
+    "day": 2,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "grand-mosque",
+     "royal-opera-house",
+     "old-muscat"
+    ],
+    "note": "Kultur am Vormittag, mittags Pause."
+   },
+   {
+    "day": 3,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "daymaniyat",
+     "qurum"
+    ],
+    "note": "Bootstour früh, Nachmittag frei."
+   },
+   {
+    "day": 4,
+    "base": "Sur",
+    "lat": 22.5667,
+    "lon": 59.5289,
+    "places": [
+     "bimmah",
+     "wadi-shab",
+     "wadi-tiwi"
+    ],
+    "note": "Früh Wadi Shab, am Nachmittag nach Sur."
+   },
+   {
+    "day": 5,
+    "base": "Sur",
+    "lat": 22.5667,
+    "lon": 59.5289,
+    "places": [
+     "sur",
+     "ras-al-jinz"
+    ],
+    "note": "Ruhiger Tag, abends Schildkröten."
+   },
+   {
+    "day": 6,
+    "base": "Wahiba Sands",
+    "lat": 22.44,
+    "lon": 58.76,
+    "places": [
+     "wadi-bani-khalid",
+     "wahiba-sands"
+    ],
+    "note": "Wadi und Wüstencamp."
+   },
+   {
+    "day": 7,
+    "base": "Nizwa",
+    "lat": 22.9333,
+    "lon": 57.53,
+    "places": [
+     "nizwa",
+     "shuwa",
+     "kahwa-dates"
+    ],
+    "note": "Fort und Souq früh, Fahrt vor Dunkelheit."
+   },
+   {
+    "day": 8,
+    "base": "Nizwa",
+    "lat": 22.9333,
+    "lon": 57.53,
+    "places": [
+     "bahla",
+     "jabrin",
+     "misfat"
+    ],
+    "note": "Forts am Morgen, mittags Pause."
+   },
+   {
+    "day": 9,
+    "base": "Jebel Shams",
+    "lat": 23.2083,
+    "lon": 57.1973,
+    "places": [
+     "al-hamra",
+     "jebel-shams"
+    ],
+    "note": "Kühle Höhe, früh Aussicht und Balcony Walk."
+   },
+   {
+    "day": 10,
+    "base": "Jebel Akhdar",
+    "lat": 23.0683,
+    "lon": 57.6425,
+    "places": [
+     "jebel-akhdar"
+    ],
+    "note": "Mit 4x4 aufs Plateau, Nacht in der Höhe."
+   },
+   {
+    "day": 11,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "al-hoota",
+     "nakhal"
+    ],
+    "note": "Höhle als Mittagsprogramm, Abend in Maskat."
+   },
+   {
+    "day": 12,
+    "base": "Salalah",
+    "lat": 17.0151,
+    "lon": 54.0924,
+    "places": [
+     "salalah",
+     "al-baleed"
+    ],
+    "note": "Flug nach Salalah, Mietwagen vor Ort, Nachmittag ruhig."
+   },
+   {
+    "day": 13,
+    "base": "Salalah",
+    "lat": 17.0151,
+    "lon": 54.0924,
+    "places": [
+     "mughsail",
+     "wadi-darbat"
+    ],
+    "note": "Küstenfahrt früh, Heimfahrt vor Dunkelheit."
+   },
+   {
+    "day": 14,
+    "base": "Salalah",
+    "lat": 17.0151,
+    "lon": 54.0924,
+    "places": [
+     "salalah"
+    ],
+    "note": "Weihrauchsouq, Abreise über Maskat."
+   }
+  ]
+ }
+]

@@ -1,0 +1,229 @@
+{
+ "week": 11,
+ "title": "Auto und Straße",
+ "items": [
+  {
+   "id": "w11-01",
+   "ar": "سَيّارَة",
+   "tr": "sayyāra",
+   "de": "Auto",
+   "type": "word",
+   "ex": {
+    "ar": "أُرِيد سَيّارَة",
+    "tr": "urīd sayyāra",
+    "de": "Ich möchte ein Auto"
+   }
+  },
+  {
+   "id": "w11-02",
+   "ar": "تاكْسي",
+   "tr": "tāksī",
+   "de": "Taxi",
+   "type": "word",
+   "ex": {
+    "ar": "أَيْنَ التّاكْسي؟",
+    "tr": "aina t-tāksī",
+    "de": "Wo ist das Taxi?"
+   }
+  },
+  {
+   "id": "w11-03",
+   "ar": "سائِق",
+   "tr": "sāʾiq",
+   "de": "Fahrer",
+   "type": "word",
+   "ex": {
+    "ar": "السّائِق مِنْ عُمان",
+    "tr": "as-sāʾiq min ʿumān",
+    "de": "Der Fahrer ist aus Oman"
+   }
+  },
+  {
+   "id": "w11-04",
+   "ar": "مَحَطَّة بَنْزين",
+   "tr": "maḥaṭṭat banzīn",
+   "de": "Tankstelle",
+   "type": "phrase"
+  },
+  {
+   "id": "w11-05",
+   "ar": "بَنْزين",
+   "tr": "banzīn",
+   "de": "Benzin",
+   "type": "word",
+   "ex": {
+    "ar": "بَنْزين، مِنْ فَضْلِك",
+    "tr": "banzīn, min faḍlik",
+    "de": "Benzin, bitte"
+   }
+  },
+  {
+   "id": "w11-06",
+   "ar": "مَوْقِف",
+   "tr": "mauqif",
+   "de": "Parkplatz, Haltestelle",
+   "type": "word",
+   "ex": {
+    "ar": "أَيْنَ المَوْقِف؟",
+    "tr": "aina l-mauqif",
+    "de": "Wo ist der Parkplatz?"
+   }
+  },
+  {
+   "id": "w11-07",
+   "ar": "طَريق",
+   "tr": "ṭarīq",
+   "de": "Weg, Fernstraße",
+   "type": "word",
+   "ex": {
+    "ar": "الطَّريق طَويل",
+    "tr": "aṭ-ṭarīq ṭawīl",
+    "de": "Der Weg ist lang"
+   }
+  },
+  {
+   "id": "w11-08",
+   "ar": "طَويل",
+   "tr": "ṭawīl",
+   "de": "lang",
+   "type": "word",
+   "ex": {
+    "ar": "طَويل جِدًّا",
+    "tr": "ṭawīl dschiddan",
+    "de": "Sehr lang"
+   }
+  },
+  {
+   "id": "w11-09",
+   "ar": "سَريع",
+   "tr": "sarīʿ",
+   "de": "schnell",
+   "type": "word",
+   "ex": {
+    "ar": "سَيّارَة سَريعَة",
+    "tr": "sayyāra sarīʿa",
+    "de": "Ein schnelles Auto"
+   }
+  },
+  {
+   "id": "w11-10",
+   "ar": "بَطيء",
+   "tr": "baṭīʾ",
+   "de": "langsam",
+   "type": "word",
+   "ex": {
+    "ar": "الطَّريق بَطيء",
+    "tr": "aṭ-ṭarīq baṭīʾ",
+    "de": "Der Verkehr ist langsam"
+   }
+  },
+  {
+   "id": "w11-11",
+   "ar": "قِفْ هُنا مِنْ فَضْلِك",
+   "tr": "qif hunā min faḍlik",
+   "de": "Halt hier, bitte",
+   "type": "phrase",
+   "gulf": {
+    "ar": "وَقِّف هُنا",
+    "tr": "waqqif hunā"
+   },
+   "note": "Zu einer Frau: qifī"
+  },
+  {
+   "id": "w11-12",
+   "ar": "اِنْتَظِرْني هُنا",
+   "tr": "intaẓirnī hunā",
+   "de": "Warte hier auf mich",
+   "type": "phrase"
+  },
+  {
+   "id": "w11-13",
+   "ar": "رُخْصَة القِيادَة",
+   "tr": "rukhṣat al-qiyāda",
+   "de": "Führerschein",
+   "type": "phrase"
+  },
+  {
+   "id": "w11-14",
+   "ar": "تَأْمين",
+   "tr": "taʾmīn",
+   "de": "Versicherung",
+   "type": "word",
+   "ex": {
+    "ar": "هَلْ عِنْدَك تَأْمين؟",
+    "tr": "hal ʿindak taʾmīn",
+    "de": "Hast du eine Versicherung?"
+   }
+  },
+  {
+   "id": "w11-15",
+   "ar": "إيجار",
+   "tr": "īdschār",
+   "de": "Miete, Vermietung",
+   "type": "word",
+   "ex": {
+    "ar": "سَيّارَة لِلإيجار",
+    "tr": "sayyāra li-l-īdschār",
+    "de": "Mietwagen"
+   }
+  },
+  {
+   "id": "w11-16",
+   "ar": "مُشْكِلَة",
+   "tr": "muschkila",
+   "de": "Problem",
+   "type": "word",
+   "gulf": {
+    "ar": "ما في مُشْكِلَة",
+    "tr": "mā fī muschkila"
+   },
+   "ex": {
+    "ar": "لا مُشْكِلَة",
+    "tr": "lā muschkila",
+    "de": "Kein Problem"
+   }
+  },
+  {
+   "id": "w11-17",
+   "ar": "إِطار",
+   "tr": "iṭār",
+   "de": "Reifen",
+   "type": "word",
+   "ex": {
+    "ar": "الإِطار مُشْكِلَة",
+    "tr": "al-iṭār muschkila",
+    "de": "Der Reifen ist ein Problem"
+   }
+  },
+  {
+   "id": "w11-18",
+   "ar": "السَّيّارَة لا تَعْمَل",
+   "tr": "as-sayyāra lā taʿmal",
+   "de": "Das Auto funktioniert nicht",
+   "type": "phrase",
+   "gulf": {
+    "ar": "السَّيّارَة خَرْبانَة",
+    "tr": "as-sayyāra kharbāna"
+   }
+  },
+  {
+   "id": "w11-19",
+   "ar": "رادار",
+   "tr": "rādār",
+   "de": "Blitzer, Radar",
+   "type": "word",
+   "ex": {
+    "ar": "هُناك رادار",
+    "tr": "hunāka rādār",
+    "de": "Dort ist ein Blitzer"
+   }
+  },
+  {
+   "id": "w11-20",
+   "ar": "اِمْلَأ الخَزّان",
+   "tr": "imlaʾ al-khazzān",
+   "de": "Voll tanken, bitte",
+   "type": "phrase"
+  }
+ ]
+}

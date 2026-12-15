@@ -1,0 +1,20 @@
+# Oman 2027
+
+Reiseseite mit Guide, Tagesplaner, Route mit Unterkünften, Arabisch-Kurs, Wetter und Checkliste. Reines HTML, CSS und JavaScript ohne Build-Schritt.
+
+## Gemeinsame Daten über ein Google Sheet
+
+1. Im Google Sheet **Erweiterungen > Apps Script** öffnen und den Inhalt von `sheet/Code.gs` einfügen.
+2. Im Tab „Start“ je Person eine Zeile anlegen: `Name | Vorname`.
+3. Die Funktion `einrichten` einmal ausführen und den Zugriff erlauben. Der Gruppencode steht danach im Tab „Start“.
+4. **Bereitstellen > Neue Bereitstellung > Web-App**, ausführen als „Ich“, Zugriff „Jeder“.
+5. Die Adresse (endet auf `/exec`) in `js/config.js` eintragen.
+6. Einladungslink: `<Adresse der Seite>#einladung/<Gruppencode>`.
+
+Der Gruppencode gehört nicht in dieses Repository. Wer ihn hat, kann mitlesen und mitschreiben.
+
+Die Tabs „Orte“, „Vokabeln“ und „Checkliste“ überschreiben die Inhalte aus `data/`. „Daten“, „Unterkünfte“ und „Vokabelstand“ schreibt das Skript selbst.
+
+## Dienste
+
+Open-Meteo (Wetter, Ortssuche), OpenStreetMap (Karte), OSRM (Fahrstrecken), jsDelivr und unpkg (Schriften, Leaflet).

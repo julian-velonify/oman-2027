@@ -1,0 +1,169 @@
+[
+ {
+  "id": "einreise",
+  "title": "Einreise",
+  "items": [
+   "Du brauchst einen Reisepass. Er muss bei Einreise noch mindestens 6 Monate gültig sein. Der Personalausweis reicht nicht.",
+   "Deutsche brauchen ein Visum. Das E-Visum der Royal Oman Police wird empfohlen.",
+   "Laut Auswärtigem Amt ist für bis zu 14 Tage ein kostenloses Visum bei Einreise möglich, bis 30 Tage gegen Gebühr. Dafür brauchst du Hotelbuchung, Rück- oder Weiterflug und genug Geld. Stand Anfang Dezember 2026, vor der Reise prüfen.",
+   "Bei verspäteter Ausreise werden 10 OMR pro Tag fällig.",
+   "Wer aus den VAE einreist, braucht ein eigenes Visum.",
+   "Verboten bei der Einfuhr: Waffen, frische Lebensmittel, mehr als 2 Flaschen Alkohol (max. 2 Liter), freizügige Medien. Drohnen nur mit vorheriger Genehmigung.",
+   "Keine Pflichtimpfungen bei Einreise aus Deutschland. Empfohlen: Standardimpfungen, Hepatitis A."
+  ],
+  "sources": [
+   "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
+  ]
+ },
+ {
+  "id": "sicherheit",
+  "title": "Sicherheit",
+  "items": [
+   "Das Auswärtige Amt rät von Reisen nach Musandam und in die Grenzregion zu Jemen ab. Plant dort nichts.",
+   "Die Lage in der Region gilt als volatil. Im Frühjahr 2026 gab es Flugeinschränkungen und Luftraumsperrungen. Verfolgt die Hinweise bis zur Abreise.",
+   "Meidet Militäranlagen, Öl- und Gasanlagen, Entsalzungsanlagen und US-Einrichtungen.",
+   "Die Kriminalität ist sehr niedrig. An touristischen Orten gibt es trotzdem Diebstahl. Wertsachen sichern und Kopien der Papiere digital speichern.",
+   "Auf Überlandstrecken gibt es oft Polizeikontrollen. Pass, Führerschein und Mietwagenpapiere bereithalten.",
+   "Wadis können nach Regen in Minuten fluten. Bei Unwetterwarnung sofort raus aus dem Wadi und nicht durch Trockenflüsse fahren.",
+   "Wanderwege in Wadis und Bergen sind meist ungesichert. In Wadi Shab und Wadi Bani Khalid gab es schon Unfälle.",
+   "An Stränden gibt es gefährliche Strömungen. Nur an bewachten oder ruhigen Stellen baden.",
+   "Sonne und Hitze nicht unterschätzen. Bei 34-38 Grad viel trinken und mittags Pause machen.",
+   "Tipp: Reisekrankenversicherung mit Rückholung abschließen. Kliniken verlangen oft vorab eine hohe Anzahlung."
+  ],
+  "sources": [
+   "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
+  ]
+ },
+ {
+  "id": "gesetze",
+  "title": "Gesetze & Verhalten",
+  "items": [
+   "Das Strafrecht ist islamisch geprägt. Verhaltet euch respektvoll.",
+   "Alkohol in der Öffentlichkeit ist auch für Nichtmuslime streng verboten, zum Beispiel am Strand.",
+   "Drogen werden streng bestraft, auf Drogenhandel steht die Todesstrafe.",
+   "Manche Schmerzmittel, Psychopharmaka und andere Medikamente gelten als illegale Drogen. Nimm ein mehrsprachiges ärztliches Attest mit.",
+   "Fotografiere keine Menschen ohne Erlaubnis. Fotografiere keine Polizei, Militär, Grenzstationen, Soldaten und Moscheen beim Gebet.",
+   "Drohnen sind ohne Genehmigung verboten.",
+   "VPN wird kontrolliert und kann strafbar sein.",
+   "Außerehelicher Sex und gleichgeschlechtliche Handlungen sind strafbar. Zeigt in der Öffentlichkeit keine Zärtlichkeiten.",
+   "Kulturgüter, Fossilien und Muscheln dürfen nicht ausgeführt werden.",
+   "Im Ramadan darfst du tagsüber öffentlich nicht essen, trinken oder rauchen. Der Ramadan 2027 liegt im Februar und März, also vor eurer Reise."
+  ],
+  "sources": [
+   "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
+  ]
+ },
+ {
+  "id": "kleidung",
+  "title": "Kleidung",
+  "items": [
+   "Schultern und Knie bedecken, in Städten und Dörfern für Frauen und Männer. Kurze Hosen und Trägertops meiden.",
+   "Leichte, lange Stoffe aus Baumwolle oder Leinen sind in der Hitze besser als kurze Sachen.",
+   "Für Moscheen: Frauen brauchen Kopftuch, Arme und Beine bedeckt. Männer lange Hosen. Abayas sind teils vor Ort ausleihbar.",
+   "Baden: Badeanzug oder Shorts mit Shirt, an öffentlichen Orten nicht zu freizügig.",
+   "Hut oder Cap, Sonnenbrille und Sonnencreme mit hohem Schutzfaktor.",
+   "Feste Schuhe für Forts und Wanderungen, Wasserschuhe für Wadis, Fleecejacke für kühle Nächte in den Bergen."
+  ],
+  "sources": [
+   "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160",
+   "https://experienceoman.om/destinations/muscat/sultan-qaboos-grand-mosque"
+  ]
+ },
+ {
+  "id": "geld",
+  "title": "Geld & Trinkgeld",
+  "items": [
+   "Die Währung ist der Omanische Rial (OMR). 1 OMR hat 1000 Baisa.",
+   "Kreditkarten und Geldautomaten funktionieren vielerorts. Die Girocard funktioniert nicht, dafür eine Kreditkarte mit PIN mitnehmen.",
+   "Im Wadi, auf Märkten, bei Bootsfahrten und in kleinen Läden zahlst du oft nur bar. Etwas OMR in kleinen Scheinen mitnehmen.",
+   "Trinkgeld ist nicht Pflicht, aber üblich. Im Restaurant sind 10 Prozent sinnvoll, wenn kein Service enthalten ist. Fahrer und Guides freuen sich über einen Betrag.",
+   "Auf Souqs ist Handeln üblich, freundlich bleiben."
+  ],
+  "sources": [
+   "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
+  ]
+ },
+ {
+  "id": "autofahren",
+  "title": "Autofahren",
+  "items": [
+   "Rechtsverkehr. Die Straßen sind meist gut, die Unfallrate ist trotzdem hoch.",
+   "Fahrt außerhalb von Maskat nicht im Dunkeln. Kamele und Ziegen laufen frei über die Straße.",
+   "Du brauchst den deutschen Führerschein. Der internationale Führerschein wird zusätzlich empfohlen.",
+   "Bei Unfall mit Personenschaden gibt es immer eine Festnahme, der Pass wird einbehalten. Die Versicherung im Mietwagen vorher genau prüfen, vor allem Insassenschutz.",
+   "Handy am Steuer, Rasen und Fahren durch Wadis bei Hochwasser werden hart bestraft.",
+   "Auf den Jebel Akhdar kommst du nur mit Allrad. An einem Polizeikontrollpunkt werden Fahrzeuge ohne Allrad zurückgeschickt.",
+   "Maskat nach Salalah sind ca. 1.000 km. Besser fliegen.",
+   "Wüste, Wadi und Berge: mit Anbieter, mehreren Personen, genug Benzin und Wasser. Route und Rückkehrzeit im Hotel hinterlegen."
+  ],
+  "sources": [
+   "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160",
+   "https://roughguides.com/oman/western-hajar/jebel-akhdar-saiq-plateau"
+  ]
+ },
+ {
+  "id": "internet",
+  "title": "Internet & SIM",
+  "items": [
+   "Omantel, Ooredoo und Vodafone verkaufen Touristen-SIM und eSIM. Am Flughafen Maskat gibt es Verkaufsstände in der Ankunftshalle. Für die SIM brauchst du den Pass.",
+   "Preise laut Reiseseiten: Omantel ca. 5 OMR für 8 GB und 14 Tage, Ooredoo Tourist ca. 10 OMR für 18 GB und 15 Tage, Vodafone ca. 4 OMR für 8 GB und 7 Tage. Preise vor Ort prüfen.",
+   "Omantel gilt als Netz mit der besten Abdeckung auf dem Land. Vodafone ist schwächer.",
+   "In Wüste, Wadis und Bergen ist das Netz teils weg. Offline-Karten laden.",
+   "VPN wird kontrolliert, nutze es nicht.",
+   "Powerbank mitnehmen und Handy vor Fahrten voll laden."
+  ],
+  "sources": [
+   "https://www.esim.net/guides/oman-sim-card-guide",
+   "https://toomanyadapters.com/buying-sim-card-oman/",
+   "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
+  ]
+ },
+ {
+  "id": "eid",
+  "title": "Eid al-Adha & Feiertage",
+  "items": [
+   "Eid al-Adha wird um den 16. bis 20. Mai 2027 erwartet. Das genaue Datum hängt von der Mondsichtung ab und wird erst kurz vorher bekannt gegeben.",
+   "Oman gibt für Eid meist mehrere freie Tage. Behörden, Banken und viele Läden sind dann geschlossen.",
+   "Rund um Eid sind Hotels, Flüge und Mietwagen stark ausgebucht und teurer. Früh buchen und stornierbar halten.",
+   "Viele Einheimische reisen dann in die Natur, Wadis und Strände sind voll.",
+   "Souqs und manche Restaurants haben Sonderzeiten. Vorher anrufen.",
+   "Nutze die Zeit für Familienkultur: Shuwa gibt es oft zum Fest. Grüße mit Eid Mubarak.",
+   "Plane die Fahrten vor und nach dem Fest mit Puffer, das Straßennetz ist dann voll."
+  ],
+  "sources": [
+   "https://calendarific.com/holidays/2027/OM",
+   "https://www.officeholidays.com/countries/oman/2027"
+  ]
+ },
+ {
+  "id": "notruf",
+  "title": "Notruf",
+  "items": [
+   "Polizei und Rettung in Oman: 9999 (laut gängigen Reiseinformationen, bitte vor der Reise noch einmal prüfen).",
+   "Botschaft Maskat: Adresse und Notfallnummer vor der Reise im Handy speichern. Quelle ist die Seite des Auswärtigen Amts.",
+   "Bei Reisepassverlust: Polizeianzeige machen und Botschaft kontaktieren.",
+   "Trage eine Liste mit Reiseversicherung, Hotel, Mietwagen und Notfallkontakten bei dir.",
+   "Registriere dich in der Krisenvorsorgeliste ELEFAND des Auswärtigen Amts und nutze die App Sicher Reisen.",
+   "Hinterlege Route und Rückkehrzeit bei Wüsten- und Wadi-Touren im Hotel."
+  ],
+  "sources": [
+   "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
+  ]
+ },
+ {
+  "id": "essen",
+  "title": "Essen",
+  "items": [
+   "Probiere Shuwa, Fleisch aus dem Erdofen, das Festgericht in Oman.",
+   "Maqbus ist Reis mit Fleisch oder Fisch, Mashuai ist gegrillter Königsfisch mit Reis.",
+   "Omanische Halwa gibt es im Souq in Mutrah und Nizwa, serviert mit Kahwa, Kaffee mit Kardamom, und Datteln.",
+   "Alkohol gibt es nur in lizenzierten Hotels und Restaurants. In der Öffentlichkeit ist er verboten.",
+   "Trinke nur Wasser sicheren Ursprungs, auch zum Zähneputzen. Obst schälen und auf Straßenessen bei Hitze achten.",
+   "Kühle Getränke und Früchte als Snack gegen die Hitze, viel trinken.",
+   "Während des Ramadan ist Essen in der Öffentlichkeit tagsüber verboten. Der Ramadan 2027 liegt vor eurer Reise."
+  ],
+  "sources": [
+   "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
+  ]
+ }
+]

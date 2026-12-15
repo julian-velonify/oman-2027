@@ -1,0 +1,366 @@
+[
+ {
+  "ar": "ا",
+  "name": "Alif",
+  "sound": "ā",
+  "hint": "ā / Stütze für Vokale",
+  "forms": [
+   "ا",
+   "ا",
+   "ـا",
+   "ـا"
+  ],
+  "week": 1
+ },
+ {
+  "ar": "ب",
+  "name": "Bāʾ",
+  "sound": "b",
+  "hint": "b",
+  "forms": [
+   "ب",
+   "بـ",
+   "ـبـ",
+   "ـب"
+  ],
+  "week": 1
+ },
+ {
+  "ar": "ت",
+  "name": "Tāʾ",
+  "sound": "t",
+  "hint": "t",
+  "forms": [
+   "ت",
+   "تـ",
+   "ـتـ",
+   "ـت"
+  ],
+  "week": 2
+ },
+ {
+  "ar": "ث",
+  "name": "Thāʾ",
+  "sound": "th",
+  "hint": "stimmloses englisches th (wie in „think“), oft s",
+  "forms": [
+   "ث",
+   "ثـ",
+   "ـثـ",
+   "ـث"
+  ],
+  "week": 2
+ },
+ {
+  "ar": "ج",
+  "name": "Dschīm",
+  "sound": "dsch",
+  "hint": "dsch (wie in „Dschungel“)",
+  "forms": [
+   "ج",
+   "جـ",
+   "ـجـ",
+   "ـج"
+  ],
+  "week": 3
+ },
+ {
+  "ar": "ح",
+  "name": "Ḥāʾ",
+  "sound": "ḥ",
+  "hint": "scharfes, gehauchtes h aus dem Rachen",
+  "forms": [
+   "ح",
+   "حـ",
+   "ـحـ",
+   "ـح"
+  ],
+  "week": 3
+ },
+ {
+  "ar": "خ",
+  "name": "Khāʾ",
+  "sound": "kh",
+  "hint": "ch wie in „Bach“",
+  "forms": [
+   "خ",
+   "خـ",
+   "ـخـ",
+   "ـخ"
+  ],
+  "week": 4
+ },
+ {
+  "ar": "د",
+  "name": "Dāl",
+  "sound": "d",
+  "hint": "d",
+  "forms": [
+   "د",
+   "د",
+   "ـد",
+   "ـد"
+  ],
+  "week": 4
+ },
+ {
+  "ar": "ذ",
+  "name": "Dhāl",
+  "sound": "dh",
+  "hint": "weiches englisches th (wie in „this“), oft z",
+  "forms": [
+   "ذ",
+   "ذ",
+   "ـذ",
+   "ـذ"
+  ],
+  "week": 5
+ },
+ {
+  "ar": "ر",
+  "name": "Rāʾ",
+  "sound": "r",
+  "hint": "gerolltes r",
+  "forms": [
+   "ر",
+   "ر",
+   "ـر",
+   "ـر"
+  ],
+  "week": 5
+ },
+ {
+  "ar": "ز",
+  "name": "Zāy",
+  "sound": "z",
+  "hint": "stimmhaftes s wie in „Sonne“",
+  "forms": [
+   "ز",
+   "ز",
+   "ـز",
+   "ـز"
+  ],
+  "week": 6
+ },
+ {
+  "ar": "س",
+  "name": "Sīn",
+  "sound": "s",
+  "hint": "scharfes s wie in „Wasser“",
+  "forms": [
+   "س",
+   "سـ",
+   "ـسـ",
+   "ـس"
+  ],
+  "week": 6
+ },
+ {
+  "ar": "ش",
+  "name": "Schīn",
+  "sound": "sch",
+  "hint": "sch",
+  "forms": [
+   "ش",
+   "شـ",
+   "ـشـ",
+   "ـش"
+  ],
+  "week": 7
+ },
+ {
+  "ar": "ص",
+  "name": "Ṣād",
+  "sound": "ṣ",
+  "hint": "dumpfes, kräftiges s",
+  "forms": [
+   "ص",
+   "صـ",
+   "ـصـ",
+   "ـص"
+  ],
+  "week": 7
+ },
+ {
+  "ar": "ض",
+  "name": "Ḍād",
+  "sound": "ḍ",
+  "hint": "dumpfes, kräftiges d",
+  "forms": [
+   "ض",
+   "ضـ",
+   "ـضـ",
+   "ـض"
+  ],
+  "week": 8
+ },
+ {
+  "ar": "ط",
+  "name": "Ṭāʾ",
+  "sound": "ṭ",
+  "hint": "dumpfes, kräftiges t",
+  "forms": [
+   "ط",
+   "طـ",
+   "ـطـ",
+   "ـط"
+  ],
+  "week": 8
+ },
+ {
+  "ar": "ظ",
+  "name": "Ẓāʾ",
+  "sound": "ẓ",
+  "hint": "dumpfes, weiches th/z",
+  "forms": [
+   "ظ",
+   "ظـ",
+   "ـظـ",
+   "ـظ"
+  ],
+  "week": 9
+ },
+ {
+  "ar": "ع",
+  "name": "ʿAin",
+  "sound": "ʿ",
+  "hint": "Presslaut tief aus der Kehle, kein deutscher Laut",
+  "forms": [
+   "ع",
+   "عـ",
+   "ـعـ",
+   "ـع"
+  ],
+  "week": 9
+ },
+ {
+  "ar": "غ",
+  "name": "Ghain",
+  "sound": "gh",
+  "hint": "Gaumen-r, wie französisches r",
+  "forms": [
+   "غ",
+   "غـ",
+   "ـغـ",
+   "ـغ"
+  ],
+  "week": 10
+ },
+ {
+  "ar": "ف",
+  "name": "Fāʾ",
+  "sound": "f",
+  "hint": "f",
+  "forms": [
+   "ف",
+   "فـ",
+   "ـفـ",
+   "ـف"
+  ],
+  "week": 10
+ },
+ {
+  "ar": "ق",
+  "name": "Qāf",
+  "sound": "q",
+  "hint": "k tief hinten im Hals; im Golf oft g",
+  "forms": [
+   "ق",
+   "قـ",
+   "ـقـ",
+   "ـق"
+  ],
+  "week": 11
+ },
+ {
+  "ar": "ك",
+  "name": "Kāf",
+  "sound": "k",
+  "hint": "k",
+  "forms": [
+   "ك",
+   "كـ",
+   "ـكـ",
+   "ـك"
+  ],
+  "week": 11
+ },
+ {
+  "ar": "ل",
+  "name": "Lām",
+  "sound": "l",
+  "hint": "l",
+  "forms": [
+   "ل",
+   "لـ",
+   "ـلـ",
+   "ـل"
+  ],
+  "week": 12
+ },
+ {
+  "ar": "م",
+  "name": "Mīm",
+  "sound": "m",
+  "hint": "m",
+  "forms": [
+   "م",
+   "مـ",
+   "ـمـ",
+   "ـم"
+  ],
+  "week": 12
+ },
+ {
+  "ar": "ن",
+  "name": "Nūn",
+  "sound": "n",
+  "hint": "n",
+  "forms": [
+   "ن",
+   "نـ",
+   "ـنـ",
+   "ـن"
+  ],
+  "week": 13
+ },
+ {
+  "ar": "ه",
+  "name": "Hāʾ",
+  "sound": "h",
+  "hint": "gehauchtes h wie in „Haus“",
+  "forms": [
+   "ه",
+   "هـ",
+   "ـهـ",
+   "ـه"
+  ],
+  "week": 13
+ },
+ {
+  "ar": "و",
+  "name": "Wāw",
+  "sound": "w",
+  "hint": "w (englisch) oder langes ū",
+  "forms": [
+   "و",
+   "و",
+   "ـو",
+   "ـو"
+  ],
+  "week": 14
+ },
+ {
+  "ar": "ي",
+  "name": "Yāʾ",
+  "sound": "j / ī",
+  "hint": "j wie in „Jahr“ oder langes ī",
+  "forms": [
+   "ي",
+   "يـ",
+   "ـيـ",
+   "ـي"
+  ],
+  "week": 14
+ }
+]

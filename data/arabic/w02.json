@@ -1,0 +1,185 @@
+{
+ "week": 2,
+ "title": "Höflichkeit",
+ "items": [
+  {
+   "id": "w02-01",
+   "ar": "مِنْ فَضْلِك",
+   "tr": "min faḍlik",
+   "de": "Bitte (wenn du etwas möchtest)",
+   "type": "phrase",
+   "note": "Zu einer Frau: min faḍliki"
+  },
+  {
+   "id": "w02-02",
+   "ar": "لَوْ سَمَحْت",
+   "tr": "lau samaḥt",
+   "de": "Entschuldigung (um Aufmerksamkeit)",
+   "type": "phrase",
+   "note": "Zu einer Frau: lau samaḥti"
+  },
+  {
+   "id": "w02-03",
+   "ar": "عَفْوًا",
+   "tr": "ʿafwan",
+   "de": "Gern geschehen",
+   "type": "phrase"
+  },
+  {
+   "id": "w02-04",
+   "ar": "آسِف",
+   "tr": "āsif",
+   "de": "Es tut mir leid",
+   "type": "phrase",
+   "note": "Frau sagt: āsifa"
+  },
+  {
+   "id": "w02-05",
+   "ar": "مَعْذِرَة",
+   "tr": "maʿdhira",
+   "de": "Verzeihung",
+   "type": "phrase"
+  },
+  {
+   "id": "w02-06",
+   "ar": "لا بَأْس",
+   "tr": "lā baʾs",
+   "de": "Schon in Ordnung",
+   "type": "phrase"
+  },
+  {
+   "id": "w02-07",
+   "ar": "مَعْلِيش",
+   "tr": "maʿlīsch",
+   "de": "Macht nichts",
+   "type": "phrase"
+  },
+  {
+   "id": "w02-08",
+   "ar": "شُكْرًا جَزيلًا",
+   "tr": "schukran dschazīlan",
+   "de": "Vielen Dank",
+   "type": "phrase"
+  },
+  {
+   "id": "w02-09",
+   "ar": "جَزاكَ اللّٰه خَيْرًا",
+   "tr": "dschazāka llāhu khairan",
+   "de": "Gott vergelte es dir (herzlicher Dank)",
+   "type": "phrase"
+  },
+  {
+   "id": "w02-10",
+   "ar": "يُعْطيكَ العافِيَة",
+   "tr": "yuʿṭīka l-ʿāfiya",
+   "de": "Danke für deine Mühe",
+   "type": "phrase",
+   "note": "Typisch Golf, sehr höflich"
+  },
+  {
+   "id": "w02-11",
+   "ar": "إِنْ شاءَ اللّٰه",
+   "tr": "in schāʾa llāh",
+   "de": "So Gott will (hoffentlich)",
+   "type": "phrase",
+   "note": "Sehr häufig, auch für Zukünftiges"
+  },
+  {
+   "id": "w02-12",
+   "ar": "ما شاءَ اللّٰه",
+   "tr": "mā schāʾa llāh",
+   "de": "Wie schön, wunderbar (Lob)",
+   "type": "phrase"
+  },
+  {
+   "id": "w02-13",
+   "ar": "بِسْمِ اللّٰه",
+   "tr": "bismi llāh",
+   "de": "Im Namen Gottes (vor dem Essen)",
+   "type": "phrase"
+  },
+  {
+   "id": "w02-14",
+   "ar": "تَفَضَّل",
+   "tr": "tafaḍḍal",
+   "de": "Bitte sehr, greif zu",
+   "type": "phrase",
+   "note": "Frau: tafaḍḍalī, mehrere: tafaḍḍalū"
+  },
+  {
+   "id": "w02-15",
+   "ar": "طَيِّب",
+   "tr": "ṭaiyib",
+   "de": "Okay, gut",
+   "type": "word",
+   "gulf": {
+    "ar": "زَيْن",
+    "tr": "zain"
+   },
+   "ex": {
+    "ar": "طَيِّب، شُكْرًا",
+    "tr": "ṭaiyib, schukran",
+    "de": "Okay, danke"
+   }
+  },
+  {
+   "id": "w02-16",
+   "ar": "تَمام",
+   "tr": "tamām",
+   "de": "Alles klar, passt",
+   "type": "word",
+   "ex": {
+    "ar": "نَعَم، تَمام",
+    "tr": "naʿam, tamām",
+    "de": "Ja, alles klar"
+   }
+  },
+  {
+   "id": "w02-17",
+   "ar": "جَميل",
+   "tr": "dschamīl",
+   "de": "Schön",
+   "type": "word",
+   "gulf": {
+    "ar": "حِلْو",
+    "tr": "ḥilw"
+   },
+   "ex": {
+    "ar": "جَميل، شُكْرًا",
+    "tr": "dschamīl, schukran",
+    "de": "Schön, danke"
+   }
+  },
+  {
+   "id": "w02-18",
+   "ar": "مُمْتاز",
+   "tr": "mumtāz",
+   "de": "Ausgezeichnet",
+   "type": "word",
+   "ex": {
+    "ar": "شُكْرًا، مُمْتاز",
+    "tr": "schukran, mumtāz",
+    "de": "Danke, ausgezeichnet"
+   }
+  },
+  {
+   "id": "w02-19",
+   "ar": "مَبْروك",
+   "tr": "mabrūk",
+   "de": "Glückwunsch",
+   "type": "word",
+   "ex": {
+    "ar": "مَبْروك، مُمْتاز!",
+    "tr": "mabrūk, mumtāz",
+    "de": "Glückwunsch, ausgezeichnet!"
+   }
+  },
+  {
+   "id": "w02-20",
+   "ar": "بِالتَّوْفيق",
+   "tr": "bi-t-taufīq",
+   "de": "Viel Erfolg, alles Gute",
+   "type": "phrase"
+  }
+ ]
+}
