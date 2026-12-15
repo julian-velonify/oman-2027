@@ -1,4 +1,4 @@
-import { get, set, onChange, me, mine, setMine, members, exportAll } from './store.js';
+import { get, set, onChange, me, mine, setMine, members } from './store.js';
 import * as Sync from './sync.js';
 import { esc, uid, iso, day, addDays, diff, today, fmt, arDigits, safeUrl, icon } from './util.js';
 import { WPLACES, forecast, seasonAverage, sky, warnings } from './weather.js';
@@ -60,8 +60,7 @@ function settingsHtml() {
     : `<p class="mute">Füg den Einladungslink eurer Gruppe ein. Dann seht ihr alle denselben Plan und den Stand der Essens-Wette.</p>${joinForm()}`}
   <h3 style="margin-top:26px">Eure Flüge</h3><ul class="plain">${flightGroups().map(([at, n]) => `<li>${flightLine(at, n)}</li>`).join('')}${trip().b ? `<li>Rückflug: ${fmt(t.b, { weekday: 'short', day: 'numeric', month: 'long' })}${mine('flight/back') ? `, ${esc(mine('flight/back').slice(11))} Uhr` : ''} ab Maskat</li>` : ''}</ul>
   <h3 style="margin-top:26px">Dieses Gerät</h3><p class="mute">Du bist ${esc(me())}.</p>${standalone() ? '' : '<button class="btn sec wide" style="margin-top:12px" data-a="home">Auf den Homescreen legen</button>'}
-  <div class="bar2" style="flex-wrap:wrap;justify-content:flex-start;margin-top:4px"><button class="txt" data-a="switch">Person wechseln</button><button class="txt" data-a="backup">Sicherung speichern</button><button class="txt" data-a="restore">Sicherung laden</button></div>
-  <input type="file" id="file" accept="application/json,.json" hidden><div class="bar2"><span></span><button class="txt" data-a="close">Schließen</button></div>`;
+  <div class="bar2"><span></span><button class="txt" data-a="close">Schließen</button></div>`;
 }
 
 /* ---------- Start ---------- */
@@ -333,9 +332,6 @@ const A = {
     open(`<h2 style="margin-top:0">Auf den Homescreen</h2><ol class="steps"><li>Tipp in Safari auf das Teilen-Symbol, das Quadrat mit dem Pfeil nach oben.</li><li>Wähl „Zum Home-Bildschirm“ und dann „Hinzufügen“.</li><li>Öffne Oman über das neue Symbol und tipp deinen Namen an.</li></ol><p class="small mute">Mach das jetzt, solange dieses Fenster offen ist.${Sync.group() ? ' So ist eure Gruppe gleich verbunden.' : ''}</p><div class="bar2"><span></span><button class="btn" data-a="homedone">Fertig</button></div>`);
   },
   homedone: () => { close(); },
-  switch: () => { close(); set('local/me', undefined); },
-  backup: () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([exportAll()], { type: 'application/json' })), download: `oman-2027-${today()}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e3); },
-  restore: () => $('#file').click(),
   close, geo, filter: b => { ui[b.dataset.k] = ui[b.dataset.k] === b.dataset.v ? '' : b.dataset.v; draw(true); },
   loved: () => { ui.loved = !ui.loved; draw(true); }, nofilter: () => { Object.assign(ui, { region: '', type: '', loved: false }); draw(); },
   heart: b => { const p = `trip/hearts/${b.dataset.id}/${me()}`; set(p, get(p) ? undefined : 1); },
@@ -363,7 +359,6 @@ document.addEventListener('change', e => {
   if (c === 'check' && t.checked) cheer(checks().find(x => x.id === t.dataset.id)?.text.split(':')[0]);
   if (c === 'check') t.dataset.scope === 'ich' ? setMine(`checks/${t.dataset.id}`, t.checked || undefined) : set(`trip/done/${t.dataset.id}`, t.checked ? me() : undefined);
   if (c === 'move' && t.value) { const f = `trip/plan/${t.dataset.day}/${t.dataset.id}`, x = get(f); set(f, undefined, true); set(`trip/plan/${t.value}/${t.dataset.id}`, { ...x, o: Date.now() }); toast(`Verschoben auf Tag ${+t.value + 1}`); }
-  if (t.id === 'file' && t.files[0]) restore(t.files[0]);
   if (t.name === 'url' && t.form?.dataset.f === 'stay') { // Datum steht oft im Link
     try { const u = new URL(t.value), q = u.searchParams, i = q.get('check_in') || q.get('checkin'), o = q.get('check_out') || q.get('checkout'), ok = /^\d{4}-\d\d-\d\d$/; if (ok.test(i) && ok.test(o)) { t.form.in.value = i; t.form.out.value = o; toast('Daten aus dem Link übernommen'); } } catch {}
   }
@@ -389,13 +384,6 @@ document.addEventListener('submit', e => {
   else if (f.dataset.f === 'check') { close(); set(`trip/checks/${uid()}`, { text: v.text.trim(), cat: v.cat, scope: v.scope, by: me() }); }
 });
 addEventListener('hashchange', async () => { close(); if (location.hash.startsWith('#einladung')) await invited(); draw(); });
-async function restore(file) {
-  try {
-    const d = JSON.parse(await file.text()); if (!d.trip?.start || !d.people) throw 0;
-    if (!confirm('Aktuelle Daten durch diese Sicherung ersetzen?')) return;
-    set('trip', d.trip, true); Object.entries(d.people).forEach(([k, x]) => set(`people/${k}`, x, true)); if (d.me) set('local/me', d.me, true); close(); draw(); toast('Sicherung geladen');
-  } catch { toast('Diese Datei ist keine Sicherung der App.'); }
-}
 async function invited(code) {
   if (!code) { const h = location.hash.slice(1).split('/'); if (h[0] !== 'einladung') return; code = h[1]; history.replaceState(null, '', location.pathname + location.search + '#start'); }
   if (code === Sync.group()) { Sync.run(); fromSheet(); return; }

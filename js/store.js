@@ -45,7 +45,6 @@ export function applyRemote(changes, pending) {
   save(); if (sort(before) !== sort(JSON.stringify([db.trip, db.people]))) emit('remote');
 }
 export const onChange = f => listeners.add(f);
-export const exportAll = () => JSON.stringify({ trip: db.trip, people: db.people, me: db.local?.me }, null, 1);
 export const members = () => Object.keys(get('people', {}));
 export const me = () => get('local/me');
 export const mine = (p, d) => get(`people/${me()}/${p}`, d);
