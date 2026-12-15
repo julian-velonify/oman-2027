@@ -21,6 +21,9 @@ export const currentWeek = () => { const o = Array.from({ length: WEEKS }, (_, i
 const box = id => mine(`words/${id}`, { b: 0 }).b;
 export const weekDone = w => COURSE[w] ? COURSE[w].items.filter(i => box(i.id) > 0).length : 0;
 export const doneWeeks = () => Object.keys(COURSE).map(Number).filter(w => weekDone(w) === COURSE[w].items.length);
+// Ein Feld der Karte sind fünf Wörter. Geht für jede Person der Gruppe.
+export const blockItems = (w, k) => COURSE[w]?.items.slice(k * 5, k * 5 + 5) || [];
+export const blockDone = (w, k, n) => { const i = blockItems(w, k), x = get(`people/${n}/words`, {}); return i.length > 0 && i.every(o => x[o.id]?.b > 0); };
 const all = () => Object.values(COURSE).flatMap(w => w.items);
 export const due = () => { const t = today(); return all().filter(i => { const s = mine(`words/${i.id}`); return s && s.b > 0 && s.d <= t; }); };
 export const standing = () => members().map(n => {
@@ -47,15 +50,16 @@ const snd = (t, c = '') => hasVoice() ? `<button class="snd ${c}" data-say="${es
 let S = null, root, leave, onFinish;
 export const whenDone = f => { onFinish = f; };
 const clean = t => t.replace(/[؟?!.…،,]/g, '').trim();
-export function startLesson(el, { week, review }, onLeave) {
+export function startLesson(el, { week, part, review }, onLeave) {
   root = el; leave = onLeave;
   let items, letters = [];
   if (review) items = shuffle(due()).slice(0, 12);
   else {
     const c = COURSE[week].items, fresh = c.filter(i => !box(i.id));
-    items = fresh.length ? fresh.slice(0, 5) : shuffle(c).slice(0, 8);
+    const own = part == null ? null : blockItems(week, part), left = own?.filter(i => !box(i.id));
+    items = own ? (left.length ? left : own) : fresh.length ? fresh.slice(0, 5) : shuffle(c).slice(0, 8);
     if (fresh.length === c.length) letters = LETTERS.filter(l => l.week === week);
-    S = { isNew: fresh.length > 0 };
+    S = { isNew: own ? left.length > 0 : fresh.length > 0 };
   }
   if (!items.length) return onLeave();
   const isNew = !review && S.isNew, q = [];
@@ -67,7 +71,7 @@ export function startLesson(el, { week, review }, onLeave) {
   if (items.length >= 4) q.push({ k: 'pairs', set: shuffle(items).slice(0, 5) });
   shuffle(items).forEach((i, n) => q.push({ k: hasVoice() && n % 3 === 1 ? 'hear' : 'mean', i }));
   shuffle(items).forEach(i => q.push({ k: clean(i.ar).split(/\s+/).length > 1 ? 'build' : 'write', i }));
-  S = { q, at: 0, miss: new Set(), items, xp: 0, week, review, right: 0, asked: 0 };
+  S = { q, at: 0, miss: new Set(), items, xp: 0, combo: 0, week, part, review, right: 0, asked: 0 };
   show();
 }
 const options = (i, n = 3) => {
@@ -116,18 +120,18 @@ function show() {
     const b = (i, side) => `<button class="opt ${s.sel?.id === i.id && s.sel.side === side ? 'sel' : ''}" data-l="pair" data-id="${i.id}" data-side="${side}" ${s.ok.includes(i.id) ? 'disabled' : ''}>${side === 'a' ? ar(i.ar) : esc(i.de)}</button>`;
     h = `<h1>Finde die Paare</h1><div class="pairs"><div>${s.r.map(i => b(i, 'd')).join('')}</div><div>${s.l.map(i => b(i, 'a')).join('')}</div></div>`;
   }
-  root.innerHTML = `<div class="lesson"><header><button class="ib" data-l="quit" aria-label="Lektion beenden">${icon('x')}</button><progress max="100" value="${pct}" aria-label="Fortschritt"></progress></header><section>${h}</section>
+  root.innerHTML = `<div class="lesson"><header><button class="ib" data-l="quit" aria-label="Lektion beenden">${icon('x')}</button><progress max="100" value="${pct}" aria-label="Fortschritt"></progress><span class="combo ${S.combo >= 3 ? 'hot' : ''}">${S.combo >= 3 ? icon('flame', 's') + S.combo : `${S.xp}`}</span></header><section>${h}</section>
     <footer id="lf">${next ? `<button class="btn" data-l="next">${next}</button>` : ''}</footer></div>`;
 }
 const opts = o => `<div class="opts">${o.map(([t, ok], n) => `<button class="opt" data-l="opt" data-ok="${+ok}">${t}</button>`).join('')}</div>`;
 function grade(ok) {
   const s = S.q[S.at]; S.asked++;
-  if (ok) { S.right++; S.xp += s.again ? 5 : 10; }
-  else { if (s.i) S.miss.add(s.i.id); S.q.push({ k: s.k, i: s.i, l: s.k === 'letterq' ? s.l : undefined, again: 1 }); }
+  if (ok) { S.right++; S.combo++; S.xp += (s.again ? 5 : 10) + (S.combo >= 3 ? Math.min(10, S.combo) : 0); }
+  else { S.combo = 0; if (s.i) S.miss.add(s.i.id); S.q.push({ k: s.k, i: s.i, l: s.k === 'letterq' ? s.l : undefined, again: 1 }); }
   const sol = s.i ? `${ar(s.i.ar)} <span class="tr">${esc(s.i.tr)}</span><br>${esc(s.i.de)}` : s.l ? `${ar(s.l.ar)} ist ${esc(s.l.name)}` : '';
   const f = root.querySelector('#lf');
   f.className = ok ? 'good' : 'bad';
-  f.innerHTML = `<div role="status"><strong>${ok ? 'Richtig' : 'Noch nicht. Das kommt gleich noch mal.'}</strong><p>${sol}</p></div><button class="btn" data-l="go">Weiter</button>`;
+  f.innerHTML = `<div role="status"><strong>${ok ? S.combo >= 3 ? `${S.combo} in Folge, plus ${Math.min(10, S.combo)} Bonuspunkte` : 'Richtig' : 'Noch nicht. Das kommt gleich noch mal.'}</strong><p>${sol}</p></div><button class="btn" data-l="go">Weiter</button>`;
   f.querySelector('button').focus({ preventScroll: true });
   if (s.i) say(s.i.ar);
 }
@@ -169,10 +173,13 @@ function finish() {
   const st = mine('streak', { n: 0, d: '' });
   if (st.d !== t) setMine('streak', { n: st.d && diff(st.d, t) === 1 ? st.n + 1 : 1, d: t }, true);
   setMine('xp', mine('xp', 0) + S.xp, true);
+  const wrong = S.asked - S.right, stars = wrong === 0 ? 3 : wrong <= 2 ? 2 : 1, key = S.part == null ? '' : `stars/${S.week}-${S.part}`;
+  if (key && stars > mine(key, 0)) setMine(key, stars, true);
   const opened = doneWeeks().length > before, n = S.week ? weekDone(S.week) : 0;
-  root.innerHTML = `<div class="lesson done"><section><h1>${opened ? `Thema ${S.week} geschafft` : 'Lektion geschafft'}</h1>
-    <p class="lead">${opened ? 'Ein neuer Stern leuchtet auf eurem Bogen.' : S.week ? `${n} von 20 Einträgen aus Thema ${S.week} kennst du jetzt.` : 'Die Wörter wandern weiter ins Langzeitgedächtnis.'}</p>
+  const fld = S.part == null ? 0 : (S.week - 1) * 4 + S.part + 1;
+  root.innerHTML = `<div class="lesson done"><section><div class="stars" role="img" aria-label="${stars} von 3 Sternen">${[1, 2, 3].map(x => `<svg viewBox="-12 -12 24 24" class="${x <= stars ? 'on' : ''}"><path d="M0-10.500l3 6.600 7.200.8-5.400 4.900 1.500 7.100L0 5.300l-6.300 3.600 1.500-7.100-5.400-4.900 7.200-.8z"/></svg>`).join('')}</div><h1>${opened ? `Thema ${S.week} geschafft` : fld ? `Feld ${fld} geschafft` : 'Aufgefrischt'}</h1>
+    <p class="lead">${opened ? 'Ein neuer Stern leuchtet auf deinem Bogen.' : fld ? `${n} von 20 Einträgen aus Thema ${S.week} kennst du jetzt.` : 'Die Wörter wandern weiter ins Langzeitgedächtnis.'}</p>
     <ul class="sum"><li><b>${S.xp}</b> Punkte</li><li><b>${S.right} von ${S.asked}</b> richtig</li><li><b>${mine('streak').n}</b> ${mine('streak').n === 1 ? 'Tag' : 'Tage'} in Folge</li></ul></section>
-    <footer>${opened ? '<a class="btn" href="#start">Stern ansehen</a>' : '<button class="btn" data-l="leave">Fertig</button>'}</footer></div>`;
+    <footer><button class="btn" data-l="leave">Weiter auf der Karte</button></footer></div>`;
   S.at = 1e9; onFinish?.(opened ? `Thema ${S.week}` : '');
 }

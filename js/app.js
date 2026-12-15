@@ -6,6 +6,7 @@ import { makeMap, pin, drive, geocode, AIRPORT } from './map.js';
 import { hero, band } from './scene.js';
 import { gate, cheer, music, playing, duck } from './fx.js';
 import * as L from './learn.js';
+import * as Race from './race.js';
 
 const app = document.getElementById('app'), nav = document.getElementById('nav'), sheet = document.getElementById('sheet');
 const $ = (s, r = document) => r.querySelector(s);
@@ -100,7 +101,7 @@ function vStart() {
     <p class="small mute" style="text-align:center;margin-top:12px">${done.length ? `${done.length} von 18 Sternen leuchten auf deinem Bogen.` : 'Jedes geschaffte Arabisch-Thema lässt einen Stern auf dem Bogen leuchten.'}</p></div>
   <div>${togetherHtml()}<div class="weather" id="w"></div><div id="ww"></div>
   <ul class="rows" style="margin-top:20px">
-    <li><a class="row" href="#arabisch/${due ? 'wiederholen' : w}">${icon('arabisch')}<div><h3>${due ? `${due} ${due === 1 ? 'Wort' : 'Wörter'} wiederholen` : `Thema ${w}: ${esc(L.COURSE[w]?.title || '')}`}</h3><p>${due ? 'Heute fällig' : n >= 20 ? 'Geschafft' : `${n} von 20 gelernt`}</p></div>${icon('next')}</a></li>
+    <li><a class="row" href="#${due ? 'arabisch/wiederholen' : 'arabisch'}">${icon('arabisch')}<div><h3>${due ? `${due} ${due === 1 ? 'Wort' : 'Wörter'} wiederholen` : `Thema ${w}: ${esc(L.COURSE[w]?.title || '')}`}</h3><p>${due ? 'Heute fällig' : (() => { const r = Race.ranking(), i = r.findIndex(x => x.n === me()); return `Du stehst auf Feld ${Math.min(72, r[i].f + 1)}, Platz ${i + 1} von ${r.length}`; })()}</p></div>${icon('next')}</a></li>
     <li><a class="row" href="#liste">${icon('liste')}<div><h3>${next ? esc(next.text) : 'Alles erledigt'}</h3><p class="${late.length ? 'late' : ''}">${late.length ? `${late.length} ${late.length === 1 ? 'Punkt ist' : 'Punkte sind'} fällig` : `${cl.length} Punkte offen`}</p></div>${icon('next')}</a></li>
     <li><a class="row" href="#reise/route">${icon('bed')}<div><h3>Unterkünfte</h3><p>${stays().length ? `${stays().length} gesammelt, ${gaps().n} ${gaps().n === 1 ? 'Nacht' : 'Nächte'} offen` : 'Noch keine eingetragen'}</p></div>${icon('next')}</a></li>
   </ul>${dreamHtml()}${betHtml()}</div></div>`;
@@ -233,20 +234,19 @@ async function geo() {
 }
 
 /* ---------- Arabisch ---------- */
+const offline = () => `${head('Arabisch', '', 'arabisch')}<div class="empty"><h3>Die Lektionen laden nicht</h3><p>Prüfe deine Verbindung und lade die Seite neu.</p></div>`;
+const vRace = () => Object.keys(L.COURSE).length ? Race.board(tools()) : offline();
 function vArabic() {
-  const due = L.due().length, w = L.currentWeek(), n = L.weekDone(w), st = L.streak(), any = Object.keys(L.COURSE).length;
-  if (!any) return `${head('Arabisch', '', 'arabisch')}<div class="empty"><h3>Die Lektionen laden nicht</h3><p>Prüfe deine Verbindung und lade die Seite neu.</p></div>`;
-  return `${head('Arabisch', '', 'arabisch')}<p class="lead">${mine('xp', 0)} Punkte${st ? `, ${st} ${st === 1 ? 'Tag' : 'Tage'} in Folge` : ''}</p>
-  <div class="empty"><h3>${due ? `${due} ${due === 1 ? 'Wort wartet' : 'Wörter warten'} auf dich` : `Thema ${w}: ${esc(L.COURSE[w].title)}`}</h3><p>${due ? 'Wiederholen bringt Wörter in Richtung sicher. Das zählt für die Essens-Wette.' : n < 20 ? `${n} von 20 gelernt. Fünf neue Einträge pro Lektion.` : `Alle offenen Themen sind geschafft. ${w < 18 ? `Thema ${w + 1} startet am ${fmt(L.weekStart(w + 1), { day: "numeric", month: "long" })}.` : ''}`}</p><a class="btn" href="#lernen/${due ? 'wiederholen' : w}">${due ? 'Wiederholen' : n < 20 ? 'Lektion starten' : 'Noch mal üben'}</a></div>
-  ${L.hasVoice() ? '' : '<p class="small mute">Auf diesem Gerät ist keine arabische Stimme installiert. Auf dem iPhone findest du sie unter Einstellungen, Bedienungshilfen, Gesprochene Inhalte, Stimmen.</p>'}
-  <h2>Alle Themen</h2><ul class="rows weeks">${Array.from({ length: 18 }, (_, i) => { const k = i + 1, c = L.COURSE[k], o = L.isOpen(k), d = L.weekDone(k); if (!c) return ''; const b = `<span class="n">${k}</span><div><h3>${esc(c.title)}</h3><p class="small mute">${o ? `${d} von 20` : `Ab ${fmt(L.weekStart(k), { day: 'numeric', month: 'long' })}`}</p></div>`; return `<li class="${d >= 20 ? 'done' : o ? '' : 'lock'}">${o ? `<a href="#arabisch/${k}">${b}${icon('next')}</a>` : `<div>${b}</div>`}</li>`; }).join('')}</ul>
+  if (!Object.keys(L.COURSE).length) return offline();
+  return `${head('Themen', '#arabisch')}${L.hasVoice() ? '' : '<p class="small mute">Auf diesem Gerät ist keine arabische Stimme installiert. Auf dem iPhone findest du sie unter Einstellungen, Bedienungshilfen, Gesprochene Inhalte, Stimmen.</p>'}
+  <ul class="rows weeks">${Array.from({ length: 18 }, (_, i) => { const k = i + 1, c = L.COURSE[k], o = L.isOpen(k), d = L.weekDone(k); if (!c) return ''; const b = `<span class="n">${k}</span><div><h3>${esc(c.title)}</h3><p class="small mute">${o ? `${d} von 20` : `Ab ${fmt(L.weekStart(k), { day: 'numeric', month: 'long' })}`}</p></div>`; return `<li class="${d >= 20 ? 'done' : o ? '' : 'lock'}">${o ? `<a href="#arabisch/${k}">${b}${icon('next')}</a>` : `<div>${b}</div>`}</li>`; }).join('')}</ul>
   <h2>Die Schrift</h2><p class="mute" style="margin-bottom:12px">28 Buchstaben, gelesen von rechts nach links.</p><div class="letters">${L.LETTERS.map(l => `<div><span class="ar" lang="ar">${esc(l.ar)}</span>${esc(l.name)}</div>`).join('')}</div>${betHtml()}`;
 }
 function vWeek(w) {
   const c = L.COURSE[w]; if (!c) return vArabic();
-  if (!L.isOpen(w)) return `${head(`Thema ${w}`, '#arabisch')}<div class="empty"><h3>${esc(c.title)}</h3><p>Dieses Thema öffnet am ${fmt(L.weekStart(w), { day: 'numeric', month: 'long' })}.</p><a class="btn sec" href="#arabisch">Zum aktuellen Thema</a></div>`;
+  if (!L.isOpen(w)) return `${head(`Thema ${w}`, '#arabisch/liste')}<div class="empty"><h3>${esc(c.title)}</h3><p>Dieses Thema öffnet am ${fmt(L.weekStart(w), { day: 'numeric', month: 'long' })}.</p><a class="btn sec" href="#arabisch">Zum aktuellen Thema</a></div>`;
   const n = L.weekDone(w);
-  return `${head(`Thema ${w}: ${esc(c.title)}`, '#arabisch')}<a class="btn wide" style="max-width:420px;margin-left:0" href="#lernen/${w}">${n === 0 ? 'Erste Lektion starten' : n < 20 ? 'Nächste Lektion starten' : 'Noch mal üben'}</a>
+  return `${head(`Thema ${w}: ${esc(c.title)}`, '#arabisch/liste')}<a class="btn wide" style="max-width:420px;margin-left:0" href="${n < 20 ? '#arabisch' : `#lernen/${w}`}">${n < 20 ? 'Auf der Karte weiterspielen' : 'Noch mal üben'}</a>
   <p class="small mute" style="margin-top:14px">Die Balken zeigen, wie sicher du bist. Ab vier Balken zählt das Wort für die Wette.</p>
   <ul class="rows vocab" style="margin-top:10px">${c.items.map(i => { const b = mine(`words/${i.id}/b`, 0); return `<li>${sayBtn(i.ar)}<div><span class="ar" lang="ar" dir="rtl" style="text-align:left">${esc(i.ar)}</span><span class="tr">${esc(i.tr)}</span><br>${esc(i.de)}</div><span class="boxes" role="img" aria-label="Stufe ${b} von 5">${[1, 2, 3, 4, 5].map(x => `<i class="${x <= b ? 'on' : ''}"></i>`).join('')}</span></li>`; }).join('')}</ul>`;
 }
@@ -280,16 +280,16 @@ function draw(keep) {
   const id = ++drawId, y = scrollY; map?.remove(); map = null; clearInterval(tick);
   const [tab, sub] = (location.hash.slice(1) || 'start').split('/');
   const ready = me() && mine('flight/at') && trip().a && trip().b;
-  nav.hidden = !ready; document.body.classList.toggle('learning', !ready || tab === 'lernen');
+  nav.hidden = !ready; document.body.classList.toggle('racing', !!ready && tab === 'arabisch' && !sub); document.body.classList.toggle('learning', !ready || tab === 'lernen');
   if (!ready) { app.innerHTML = vSetup(); return; }
   nav.innerHTML = TABS.map(([k, t]) => `<a href="#${k}" ${k === tab || (tab === 'lernen' && k === 'arabisch') ? 'aria-current="page"' : ''}>${icon(k)}${t}</a>`).join('');
   if (tab === 'lernen') {
-    const w = +sub; if (sub !== 'wiederholen' && !(L.COURSE[w] && L.isOpen(w))) { location.hash = 'arabisch'; return; }
-    L.startLesson(app, sub === 'wiederholen' ? { review: true } : { week: w }, () => { location.hash = sub === 'wiederholen' ? 'arabisch' : `arabisch/${w}`; }); scrollTo(0, 0); return;
+    const [w, part] = String(sub).split('-').map(Number), ok = part == null || (part >= 0 && part < 4 && (part + (w - 1) * 4) <= Race.field(me())); if (!ok) { location.hash = 'arabisch'; return; } if (sub !== 'wiederholen' && !(L.COURSE[w] && L.isOpen(w))) { location.hash = 'arabisch'; return; }
+    L.startLesson(app, sub === 'wiederholen' ? { review: true } : { week: w, part }, () => { location.hash = 'arabisch'; }); scrollTo(0, 0); return;
   }
   if (tab === 'guide') { const p = sub && place(sub); app.innerHTML = p ? vPlace(p) : sub === 'infos' ? vInfo() : vGuide(); if (p) fillPlace(p, id); }
   else if (tab === 'reise') { app.innerHTML = sub === 'route' ? vRoute() : vDays(); sub === 'route' ? fillRoute(id) : fillDays(id); }
-  else if (tab === 'arabisch') { if (sub === 'wiederholen') { location.replace('#lernen/wiederholen'); return; } app.innerHTML = sub ? vWeek(+sub) : vArabic(); }
+  else if (tab === 'arabisch') { if (sub === 'wiederholen') { location.replace('#lernen/wiederholen'); return; } app.innerHTML = sub === 'liste' ? vArabic() : sub ? vWeek(+sub) : vRace(); if (!sub) { if (keep !== true) { Race.show(me()); Race.arrive(toast); app.focus({ preventScroll: true }); return; } } }
   else if (tab === 'liste') app.innerHTML = vList();
   else { app.innerHTML = vStart(); fillStart(id); tick = setInterval(() => { const c = countText(), n = $('.d-num'); if (!n) return; n.textContent = c.big; $('.d-unit').textContent = c.unit; $('.d-ar').textContent = c.sub; }, 2e4); }
   if (keep === true) scrollTo(0, y); else { scrollTo(0, 0); app.focus({ preventScroll: true }); }
@@ -297,6 +297,7 @@ function draw(keep) {
 const A = {
   iam: b => { set('local/me', b.dataset.n, true); location.hash = 'start'; draw(); },
   settings: () => open(settingsHtml()),
+  goto: b => Race.show(b.dataset.n, true), tile: b => toast(Race.tileInfo(+b.dataset.i)),
   music: async () => { const on = !playing(); if (!await music(on)) toast('Die Musik lädt gerade nicht. Prüfe deine Verbindung.'); },
   invite: async () => { const u = Sync.inviteLink(); try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ title: 'Oman 2027', text: 'Plan mit uns die Oman-Reise', url: u }); else { await navigator.clipboard.writeText(u); toast('Link kopiert'); } } catch (e) { if (e.name !== 'AbortError') prompt('Diesen Link kopieren:', u); } },
   home: () => {

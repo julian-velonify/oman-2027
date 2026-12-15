@@ -217,3 +217,26 @@ body.gated{overflow:hidden}
 .on .burst g{animation:bu 2.6s var(--ease) both}@keyframes bu{from{transform:translate(0,0) scale(0) rotate(-90deg)}40%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(1) rotate(45deg);opacity:0}}
 @media(min-width:600px){.tiles{grid-template-columns:repeat(3,1fr)}.tiles .heart{top:8px;right:8px}}
 @media(min-width:960px){#nav{border-top:0;border-right:2px solid var(--safran)}.hero{width:100%;margin:0}body:not(.learning) #app{padding-top:0}.band{max-width:none!important;margin:0 -48px 24px!important;height:260px}.bt{max-width:1080px;margin:0 auto;padding-top:26px}.bt h1{font-size:3.500rem}.tiles{grid-template-columns:repeat(4,1fr);gap:32px 22px}.startgrid{padding-top:24px}.startgrid .crew{margin-top:0}#app>.top{padding-top:24px}#app>.seg{margin-left:max(0px,calc((100% - 1080px)/2))}}
+
+/* Wettrennen */
+.racing #app{padding:0;max-width:none;margin:0 auto}
+.race{max-width:560px!important;margin:0 auto;position:relative}
+.race-top{position:sticky;top:0;z-index:20;background:#17134A;border-bottom:3px solid var(--safran);padding:calc(6px + env(safe-area-inset-top)) 0 10px}
+.race-top .bt{padding:4px 10px 4px 18px}.race-top h1{font-size:2.125rem}
+.runners{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;margin:4px 10px 0;padding:0}
+.runners button{width:100%;min-height:46px;display:grid;grid-template-columns:auto 1fr;gap:0 6px;align-items:center;text-align:left;padding:4px 5px;border-radius:12px;background:var(--sheet);border:2px solid transparent}
+.runners .me{border-color:var(--c)}.runners b{grid-row:span 2;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--on);font-size:.813rem}
+.runners span{font-size:.813rem;font-weight:600;line-height:1.15;overflow:hidden;text-overflow:ellipsis}.runners li{min-width:0}.runners small{font-size:.75rem;color:var(--mute);line-height:1.2;white-space:nowrap}
+.board{display:block;width:100%;height:auto;margin-bottom:-2px}
+.board a:focus-visible{outline:3px solid #fff;outline-offset:-4px;border-radius:20px}.board a:hover>g,.board a:active>g{filter:brightness(1.08)}
+.t-n{font:400 25px var(--disp);text-anchor:middle;fill:#fff;stroke:#2A1247;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+.t-b{font:600 12.500px var(--text);text-anchor:middle}.t-s{font:600 12.500px var(--text);text-anchor:middle}.t-l{font:400 22px var(--disp);opacity:.85}.t-z{font:400 34px var(--disp);text-anchor:middle;fill:#FFDF9A;stroke:#1B1140;stroke-width:5px;paint-order:stroke}
+.fig{pointer-events:none}.fig .hop{animation:idle 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}.fig:nth-child(2n) .hop{animation-delay:-1.3s}@keyframes idle{from{transform:scaleY(1)}to{transform:scaleY(1.045)}}
+.flick{animation:flick .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}@keyframes flick{to{transform:scale(.9,1.12)}}
+.race-bar{position:sticky;bottom:calc(var(--nav) + env(safe-area-inset-bottom));z-index:20;background:#17134A;border-top:3px solid var(--safran);padding:10px 14px 12px}
+.rb-top{display:flex;gap:14px;align-items:center;font-size:.875rem;color:var(--mute);margin-bottom:6px}.rb-top b{font:400 1.375rem/1 var(--disp);color:var(--ink)}.rb-t{margin-left:auto}.flame{display:inline-flex;gap:3px;align-items:center;color:#FFB070;font-weight:600}
+.race-bar progress{display:block;width:100%;height:10px}.rb-go{display:flex;gap:8px;margin-top:10px}.rb-go .btn{flex:1;padding-inline:12px;min-height:52px;border-radius:16px;box-shadow:0 4px 0 #B77F23}.rb-go .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #B77F23}.rb-go .btn.sec{background:#3A3392;box-shadow:0 4px 0 #262065}.rb-go .sq{flex:none;width:54px;padding:0}.race-bar p{margin-top:8px;text-align:center}
+.racing #toast{bottom:calc(var(--nav) + 150px)}
+.combo{min-width:44px;text-align:center;font-weight:600;color:var(--mute);display:inline-flex;align-items:center;justify-content:center;gap:2px}.combo.hot{color:#FFB070}
+.stars{display:flex;gap:8px}.stars svg{width:64px;height:64px;fill:var(--line);stroke:#1B1140;stroke-width:1}.stars .on{fill:var(--safran);animation:pop .6s var(--ease) both}.stars .on:nth-child(2){animation-delay:.2s;width:80px;height:80px;margin-top:-16px}.stars .on:nth-child(3){animation-delay:.4s}
+@media(min-width:960px){.racing:not(.learning) #app{padding:0;margin-left:104px}.race-bar{bottom:0}}

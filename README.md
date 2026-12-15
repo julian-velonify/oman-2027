@@ -25,3 +25,7 @@ Open-Meteo (Wetter, Ortssuche), OpenStreetMap (Karte), OSRM (Fahrstrecken), jsDe
 
 - Fotos in `photos/` stammen von Wikimedia Commons. Urheber und Lizenz stehen in `data/photos.json` und auf jeder Ortsseite.
 - `audio/oman.m4a` ist ein eigens für diese Seite erzeugtes Stück mit Oud, Ney und Trommeln. Zum Austauschen einfach eine andere Datei mit diesem Namen hochladen, für die ihr die Rechte habt.
+
+## Das Wettrennen
+
+Die Karte hat 72 Felder, ein Feld sind fünf Wörter, vier Felder ein Thema. Die Tore öffnen weiter montags. Die Position jeder Person ergibt sich aus ihren gelernten Wörtern (`js/race.js`). Die Essens-Wette zählt weiterhin die sicheren Wörter.
