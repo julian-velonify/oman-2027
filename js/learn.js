@@ -13,9 +13,11 @@ export function override(rows) {
   const m = new Map(all().map(i => [i.id, i]));
   for (const r of rows) { const i = m.get(r.id); if (i) for (const k of ['ar', 'tr', 'de', 'note']) if (r[k]) i[k] = r[k]; }
 }
-export const weekStart = w => addDays(START, (w - 1) * 7);
+// 18 Themen auf 13 Montage bis zum ersten Abflug verteilt, an manchen Montagen öffnen zwei
+const MONDAYS = 13;
+export const weekStart = w => addDays(START, Math.floor((w - 1) * MONDAYS / WEEKS) * 7);
 export const isOpen = w => w === 1 || today() >= weekStart(w);
-export const currentWeek = () => Math.min(WEEKS, Math.max(1, Math.floor(diff(START, today()) / 7) + 1));
+export const currentWeek = () => { const o = Array.from({ length: WEEKS }, (_, i) => i + 1).filter(isOpen); return o.find(w => weekDone(w) < 20) || o.at(-1); };
 const box = id => mine(`words/${id}`, { b: 0 }).b;
 export const weekDone = w => COURSE[w] ? COURSE[w].items.filter(i => box(i.id) > 0).length : 0;
 export const doneWeeks = () => Object.keys(COURSE).map(Number).filter(w => weekDone(w) === COURSE[w].items.length);
@@ -166,8 +168,8 @@ function finish() {
   if (st.d !== t) setMine('streak', { n: st.d && diff(st.d, t) === 1 ? st.n + 1 : 1, d: t }, true);
   setMine('xp', mine('xp', 0) + S.xp, true);
   const opened = doneWeeks().length > before, n = S.week ? weekDone(S.week) : 0;
-  root.innerHTML = `<div class="lesson done"><section><h1>${opened ? `Woche ${S.week} geschafft` : 'Lektion geschafft'}</h1>
-    <p class="lead">${opened ? 'Ein neues Feld deiner Tür geht auf.' : S.week ? `${n} von 20 Einträgen aus Woche ${S.week} kennst du jetzt.` : 'Die Wörter wandern weiter ins Langzeitgedächtnis.'}</p>
+  root.innerHTML = `<div class="lesson done"><section><h1>${opened ? `Thema ${S.week} geschafft` : 'Lektion geschafft'}</h1>
+    <p class="lead">${opened ? 'Ein neues Feld deiner Tür geht auf.' : S.week ? `${n} von 20 Einträgen aus Thema ${S.week} kennst du jetzt.` : 'Die Wörter wandern weiter ins Langzeitgedächtnis.'}</p>
     <ul class="sum"><li><b>${S.xp}</b> Punkte</li><li><b>${S.right} von ${S.asked}</b> richtig</li><li><b>${mine('streak').n}</b> ${mine('streak').n === 1 ? 'Tag' : 'Tage'} in Folge</li></ul></section>
     <footer>${opened ? '<a class="btn" href="#start">Tür ansehen</a>' : '<button class="btn" data-l="leave">Fertig</button>'}</footer></div>`;
   S.at = 1e9;

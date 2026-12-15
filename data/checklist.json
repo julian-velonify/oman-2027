@@ -4,12 +4,12 @@
   "cat": "Dokumente",
   "text": "Reisepass prüfen: bei Einreise noch mindestens 6 Monate gültig",
   "scope": "ich",
-  "dueDays": 120
+  "dueDays": 80
  },
  {
   "id": "c02",
   "cat": "Dokumente",
-  "text": "E-Visum der Royal Oman Police beantragen oder Visabedingungen prüfen",
+  "text": "Visum klären: Kostenlos geht es laut Auswärtigem Amt nur bis 14 Tage, für längere Aufenthalte E-Visum für 30 Tage beantragen",
   "scope": "ich",
   "dueDays": 30
  },
@@ -65,9 +65,9 @@
  {
   "id": "c10",
   "cat": "Buchungen",
-  "text": "Rückerstattbare Unterkünfte buchen, wegen Lage und Eid al-Adha",
+  "text": "Rückerstattbare Unterkünfte buchen, über Ostern früh dran sein",
   "scope": "gruppe",
-  "dueDays": 120
+  "dueDays": 80
  },
  {
   "id": "c11",
@@ -79,7 +79,7 @@
  {
   "id": "c12",
   "cat": "Buchungen",
-  "text": "Eid al-Adha Datum beobachten und Buchungen daran anpassen",
+  "text": "Öffnungszeiten nach dem Ramadan prüfen, er endet um den 9. März",
   "scope": "gruppe",
   "dueDays": 30
  },
@@ -100,7 +100,7 @@
  {
   "id": "c15",
   "cat": "Buchungen",
-  "text": "Daymaniyat-Bootstour buchen, Mai-Regeln beim Anbieter erfragen",
+  "text": "Daymaniyat-Bootstour bei einem Anbieter mit Erlaubnis buchen",
   "scope": "gruppe",
   "dueDays": 45
  },
@@ -121,7 +121,7 @@
  {
   "id": "c18",
   "cat": "Buchungen",
-  "text": "Inlandsflug nach Salalah buchen, falls 14-Tage-Route",
+  "text": "Inlandsflug nach Salalah buchen, falls ihr dorthin wollt",
   "scope": "gruppe",
   "dueDays": 90
  },
@@ -170,7 +170,7 @@
  {
   "id": "c25",
   "cat": "Gesundheit",
-  "text": "Hitzeplan besprechen: früh starten, mittags Pause, viel trinken",
+  "text": "Plan für Regentage überlegen, zum Beispiel Opernhaus, Höhle oder Souq",
   "scope": "gruppe",
   "dueDays": 14
  },

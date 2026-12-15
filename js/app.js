@@ -1,7 +1,7 @@
 import { get, set, onChange, me, mine, setMine, members, exportAll } from './store.js';
 import * as Sync from './sync.js';
 import { esc, uid, iso, day, addDays, diff, today, fmt, arDigits, safeUrl, icon } from './util.js';
-import { WPLACES, forecast, mayAverage, sky, warnings } from './weather.js';
+import { WPLACES, forecast, seasonAverage, sky, warnings } from './weather.js';
 import { makeMap, pin, drive, geocode, AIRPORT } from './map.js';
 import { door } from './door.js';
 import * as L from './learn.js';
@@ -29,18 +29,17 @@ const sayBtn = t => L.hasVoice() ? `<button class="snd" data-say="${esc(t)}" ari
 const head = (t, back) => `<div class="top">${back ? `<a class="ib" href="${back}" aria-label="Zurück">${icon('back')}</a>` : ''}<h1 style="flex:1">${t}</h1><button class="ib" data-a="settings" aria-label="Einstellungen">${icon('gear')}</button></div>`;
 
 /* ---------- Einrichtung ---------- */
-const flightFields = () => { const at = mine('flight/at') || ''; return `<div class="two"><label class="f">Dein Abflug<input type="date" name="d" required min="2026-12-01" max="2027-12-31" value="${esc(at.slice(0, 10) || get('trip/start', ''))}"></label><label class="f">Uhrzeit<input type="time" name="t" required value="${esc(at.slice(11) || '10:00')}"></label></div>`; };
+const flight = n => get(`people/${n}/flight`) || {};
+const list = a => a.length > 1 ? `${a.slice(0, -1).join(', ')} und ${a.at(-1)}` : a[0] || '';
+// Wer ist an diesem Tag schon im Land?
+const present = d => members().filter(n => (flight(n).arr || '').slice(0, 10) <= d);
+const firstFlight = () => members().map(n => flight(n).at).filter(Boolean).sort()[0];
+const flightGroups = () => { const g = {}; members().forEach(n => { const f = flight(n); if (f.at) (g[f.at] ??= []).push(n); }); return Object.entries(g).sort(([x], [y]) => x < y ? -1 : 1); };
+const flightLine = (at, n) => { const f = flight(n[0]); return `${esc(list(n))}: ${fmt(at.slice(0, 10), { weekday: 'short', day: 'numeric', month: 'long' })}, ${at.slice(11)} Uhr${f.from ? ` ab ${esc(f.from)}` : ''}${f.arr ? `, Landung ${fmt(f.arr.slice(0, 10), { day: 'numeric', month: 'long' })}, ${f.arr.slice(11)} Uhr` : ''}`; };
 function vSetup() {
-  const m = members(), known = !!trip().a;
-  return `<div class="narrow" style="padding-top:4vh"><p lang="ar" dir="rtl" class="ar" style="font-size:2.5rem;color:var(--wadi);text-align:left">أهلًا</p><h1 style="font-size:2.125rem;margin:4px 0 10px">Oman 2027</h1><p class="lead" style="margin-bottom:24px">${known ? 'Ahlan heißt willkommen. Eure Reise ist schon angelegt, es fehlt nur noch du.' : 'Ahlan heißt willkommen. Damit hast du schon dein erstes Wort. Jetzt noch kurz die Reisedaten.'}</p></div>
-  ${Sync.available && !Sync.group() ? `<div class="narrow" style="margin-bottom:26px"><p style="font-weight:500">Hast du einen Einladungslink?</p>${joinForm()}<p class="small mute" style="margin-top:8px">Ohne Link planst du nur für dich auf diesem Gerät.</p></div>` : ''}
-  <form data-f="setup" class="narrow">
-    ${m.length ? `<fieldset style="border:0;padding:0;margin:0 0 6px"><legend style="font-weight:500;padding:0">Wer bist du?</legend><div class="people">${m.map(p => `<label><input type="radio" name="old" value="${esc(p)}"><span>${esc(p)}</span></label>`).join('')}</div></fieldset>` : ''}
-    <label class="f">${m.length ? 'Oder neu dazukommen' : 'Wie heißt du?'}<input name="name" maxlength="20" autocomplete="given-name" placeholder="Dein Vorname" ${m.length ? '' : 'required'}></label>
-    ${flightFields()}
-    ${known ? '' : '<div class="two"><label class="f">Rückflug<input type="date" name="b" required min="2026-12-01" max="2027-12-31"></label><label class="f">Wie viele seid ihr?<input type="number" name="size" min="1" max="12" value="4" required></label></div>'}
-    <p class="small mute" style="margin:10px 0 20px">Steht noch nichts fest? Trag eine Schätzung ein. Du kannst alles später ändern.</p>
-    <button class="btn wide">Los geht’s</button></form>`;
+  const m = members(), known = !!trip().a && m.length;
+  return `<div class="narrow" style="padding-top:4vh"><p lang="ar" dir="rtl" class="ar" style="font-size:2.5rem;color:var(--wadi);text-align:left">أهلًا</p><h1 style="font-size:2.125rem;margin:4px 0 10px">Oman 2027</h1><p class="lead" style="margin-bottom:24px">${known ? 'Ahlan heißt willkommen. Wer bist du?' : 'Ahlan heißt willkommen. Öffne den Link eurer Gruppe oder füg ihn hier ein, dann ist eure Reise da.'}</p>
+  ${known ? `<div class="people">${m.map(p => `<button class="btn sec" data-a="iam" data-n="${esc(p)}">${esc(p)}</button>`).join('')}</div>` : joinForm()}</div>`;
 }
 const standalone = () => navigator.standalone || matchMedia('(display-mode: standalone)').matches;
 const joinForm = () => '<form data-f="join" class="inl" style="margin-top:12px"><input name="link" required autocomplete="off" placeholder="Einladungslink einfügen" aria-label="Einladungslink"><button class="btn sec">Verbinden</button></form>';
@@ -51,9 +50,7 @@ function settingsHtml() {
   ${!Sync.available ? '<p class="mute">Das gemeinsame Google Sheet ist noch nicht verbunden. Bis dahin speichert jedes Gerät nur für sich.</p>'
     : g ? `<p class="mute">${Sync.isLive() ? 'Verbunden.' : 'Gerade offline. Änderungen werden später übertragen.'} Dabei: ${members().map(esc).join(', ')}. Wer den Link hat, kann mitplanen, also nur an eure Gruppe schicken.</p><button class="btn wide" style="margin-top:12px" data-a="invite">Einladungslink teilen</button>`
     : `<p class="mute">Füg den Einladungslink eurer Gruppe ein. Dann seht ihr alle denselben Plan und den Stand der Essens-Wette.</p>${joinForm()}`}
-  <form data-f="settings"><h3 style="margin-top:26px">Reisedaten</h3>${flightFields()}
-  <div class="two"><label class="f">Reise von<input type="date" name="a" required value="${esc(t.a)}"></label><label class="f">bis<input type="date" name="b" required value="${esc(t.b)}"></label></div>
-  <label class="f">Personen<input type="number" name="size" min="1" max="12" required value="${size()}"></label><p class="small mute" style="margin:6px 0 14px">Zeitraum und Personenzahl gelten für alle.</p><button class="btn wide">Speichern</button></form>
+  <h3 style="margin-top:26px">Eure Flüge</h3><ul class="plain">${flightGroups().map(([at, n]) => `<li>${flightLine(at, n)}</li>`).join('')}${trip().b ? `<li>Rückflug: ${fmt(t.b, { weekday: 'short', day: 'numeric', month: 'long' })}${mine('flight/back') ? `, ${esc(mine('flight/back').slice(11))} Uhr` : ''} ab Maskat</li>` : ''}</ul>
   <h3 style="margin-top:26px">Dieses Gerät</h3><p class="mute">Du bist ${esc(me())}.</p>${standalone() ? '' : '<button class="btn sec wide" style="margin-top:12px" data-a="home">Auf den Homescreen legen</button>'}
   <div class="bar2" style="flex-wrap:wrap;justify-content:flex-start;margin-top:4px"><button class="txt" data-a="switch">Person wechseln</button><button class="txt" data-a="backup">Sicherung speichern</button><button class="txt" data-a="restore">Sicherung laden</button></div>
   <input type="file" id="file" accept="application/json,.json" hidden><div class="bar2"><span></span><button class="txt" data-a="close">Schließen</button></div>`;
@@ -70,12 +67,16 @@ function countText() {
   if (!c || c.ms <= 0) return { big: 'Los!', unit: 'Gute Reise', sub: 'رحلة سعيدة' };
   return { big: c.d, unit: `${c.d === 1 ? 'Tag' : 'Tage'}, ${c.h} Std. und ${c.m} Min. bis Oman`, sub: arDigits(c.d) };
 }
+function togetherHtml() {
+  const g = flightGroups(), my = mine('flight/at'), mates = (g.find(([at]) => at === my)?.[1] || []).filter(n => n !== me()), late = g.at(-1), f = late && flight(late[1][0]);
+  return `<p class="lead trip">Du fliegst am ${fmt(my.slice(0, 10), { weekday: 'long', day: 'numeric', month: 'long' })} um ${esc(my.slice(11))} Uhr${mates.length ? ` mit ${esc(list(mates))}` : ''}.${g.length > 1 && f.arr ? ` Ab ${fmt(f.arr.slice(0, 10), { day: 'numeric', month: 'long' })} seid ihr alle zusammen in Oman.` : ''}</p>`;
+}
 function betHtml() {
   const win = get('trip/winner');
   if (win) return `<h2>Das Essen geht an ${esc(win.n)}</h2><p class="mute">${win.sure} sichere Vokabeln beim Abflug. Die anderen zahlen.</p>`;
   const s = L.standing(), max = Math.max(1, ...s.map(x => x.sure)), act = s.filter(x => x.active), lead = s[0];
   const tie = act.length > 1 && s[0].sure === s[1].sure && s[0].xp === s[1].xp;
-  return `<h2>Wer bekommt das Essen?</h2><p class="mute">Wer beim Abflug die meisten Vokabeln sicher kann, wird in Oman von den anderen eingeladen.</p>
+  return `<h2>Wer bekommt das Essen?</h2><p class="mute">${firstFlight() ? `Stichtag ist der erste Abflug am ${fmt(firstFlight().slice(0, 10), { day: 'numeric', month: 'long' })}. ` : ''}Wer dann die meisten Vokabeln sicher kann, wird in Oman von den anderen eingeladen.</p>
   <ul class="bet">${s.map((x, i) => `<li class="${x.n === me() ? 'me' : ''}"><span>${i + 1}.</span><span class="nm">${esc(x.n)}</span><span class="bar"><i style="width:${x.sure / max * 100}%"></i></span><b>${x.sure}</b></li>`).join('')}</ul>
   <p class="small mute">${lead.sure === 0 ? 'Noch hat niemand ein sicheres Wort. Sicher ist ein Wort, wenn du es über gut zwei Wochen immer wieder richtig hattest.' : tie ? 'Gleichstand.' : `${esc(lead.n)} führt.`} ${s.length < size() ? (Sync.group() ? 'Es fehlen noch Leute.' : 'Verbinde dich mit der Gruppe, damit ihr euch vergleichen könnt.') : ''}</p>${s.length < size() && Sync.available ? `<button class="txt" data-a="${Sync.group() ? 'invite' : 'settings'}">${Sync.group() ? 'Einladungslink teilen' : 'Mit der Gruppe verbinden'}</button>` : ''}`;
 }
@@ -84,10 +85,10 @@ function vStart() {
   if (fresh.length) setTimeout(() => setMine('doorSeen', done, true), 600);
   const cl = checks().filter(c => !c.done), late = cl.filter(c => c.date && c.date <= today()), next = [...cl].sort((a, b) => (a.date || '9').localeCompare(b.date || '9'))[0], c = countText();
   return `${head(`Hallo ${esc(me())}`)}<div class="startgrid"><div>${door({ open: done, fresh, ...c, label: `${c.big} ${c.unit}. ${done.length} von 18 Feldern offen.` })}
-    <p class="small mute" style="text-align:center;margin-top:12px">${done.length ? `${done.length} von 18 Feldern sind offen.` : 'Jede geschaffte Arabisch-Woche öffnet ein Feld.'}</p></div>
-  <div><div class="weather" id="w"></div><div id="ww"></div>
+    <p class="small mute" style="text-align:center;margin-top:12px">${done.length ? `${done.length} von 18 Feldern sind offen.` : 'Jedes geschaffte Arabisch-Thema öffnet ein Feld.'}</p></div>
+  <div>${togetherHtml()}<div class="weather" id="w"></div><div id="ww"></div>
   <ul class="rows" style="margin-top:20px">
-    <li><a class="row" href="#arabisch/${due ? 'wiederholen' : w}">${icon('arabisch')}<div><h3>${due ? `${due} ${due === 1 ? 'Wort' : 'Wörter'} wiederholen` : `Woche ${w}: ${esc(L.COURSE[w]?.title || '')}`}</h3><p>${due ? 'Heute fällig' : n >= 20 ? 'Geschafft' : `${n} von 20 gelernt`}</p></div>${icon('next')}</a></li>
+    <li><a class="row" href="#arabisch/${due ? 'wiederholen' : w}">${icon('arabisch')}<div><h3>${due ? `${due} ${due === 1 ? 'Wort' : 'Wörter'} wiederholen` : `Thema ${w}: ${esc(L.COURSE[w]?.title || '')}`}</h3><p>${due ? 'Heute fällig' : n >= 20 ? 'Geschafft' : `${n} von 20 gelernt`}</p></div>${icon('next')}</a></li>
     <li><a class="row" href="#liste">${icon('liste')}<div><h3>${next ? esc(next.text) : 'Alles erledigt'}</h3><p class="${late.length ? 'late' : ''}">${late.length ? `${late.length} ${late.length === 1 ? 'Punkt ist' : 'Punkte sind'} fällig` : `${cl.length} Punkte offen`}</p></div>${icon('next')}</a></li>
     <li><a class="row" href="#reise/route">${icon('bed')}<div><h3>Unterkünfte</h3><p>${stays().length ? `${stays().length} gesammelt, ${gaps().n} ${gaps().n === 1 ? 'Nacht' : 'Nächte'} offen` : 'Noch keine eingetragen'}</p></div>${icon('next')}</a></li>
   </ul>${betHtml()}</div></div>`;
@@ -105,29 +106,29 @@ async function fillStart(id) {
 
 /* ---------- Guide ---------- */
 const heart = id => { const h = hearts(id), on = h.includes(me()); return `<button class="heart" data-a="heart" data-id="${id}" aria-pressed="${on}" aria-label="${on ? 'Nicht mehr merken' : 'Will ich sehen'}${h.length ? `, bisher ${esc(h.join(', '))}` : ''}">${icon('heart')}${h.length || ''}</button>`; };
-const may = p => `<span class="tag ${esc(p.may)}">${{ gut: 'Gut im Mai', okay: 'Okay im Mai', schwierig: 'Schwierig im Mai' }[p.may] || ''}</span>`;
+const season = p => `<span class="tag ${esc(p.season)}">${{ gut: 'Gute Reisezeit', okay: 'Nicht die beste Zeit', schwierig: 'Schwierig' }[p.season] || ''}</span>`;
 function vGuide() {
   const l = D.places.filter(p => (!ui.region || p.region === ui.region) && (!ui.type || p.type === ui.type) && (!ui.loved || hearts(p.id).length));
   const chip = (k, v, t) => `<button class="chip" data-a="filter" data-k="${k}" data-v="${esc(v)}" aria-pressed="${ui[k] === v}">${esc(t)}</button>`;
   return `${head('Guide')}<nav class="seg" aria-label="Guide"><a href="#guide" aria-current="page">Orte</a><a href="#guide/infos">Gut zu wissen</a></nav>
   <div class="chips"><button class="chip" data-a="loved" aria-pressed="${ui.loved}">Unsere Herzen</button>${[...new Set(D.places.map(p => p.region))].map(r => chip('region', r, r)).join('')}</div>
   <div class="chips">${Object.entries(TYPES).filter(([k]) => D.places.some(p => p.type === k)).map(([k, t]) => chip('type', k, t)).join('')}</div>
-  ${l.length ? `<ul class="rows">${l.map(p => `<li class="place"><a class="row" href="#guide/${p.id}">${icon(p.type)}<div><h3>${esc(p.name)}</h3><p>${esc(p.duration)}${p.fourwd ? ', nur mit 4x4' : ''}</p><p>${may(p)}</p></div></a>${heart(p.id)}</li>`).join('')}</ul>`
+  ${l.length ? `<ul class="rows">${l.map(p => `<li class="place"><a class="row" href="#guide/${p.id}">${icon(p.type)}<div><h3>${esc(p.name)}</h3><p>${esc(p.duration)}${p.fourwd ? ', nur mit 4x4' : ''}</p><p>${season(p)}</p></div></a>${heart(p.id)}</li>`).join('')}</ul>`
     : `<div class="empty"><h3>Hier ist noch nichts</h3><p>${ui.loved ? 'Tippt bei Orten auf das Herz. Dann seht ihr hier, was ihr alle wollt.' : 'Zu diesem Filter gibt es keinen Ort.'}</p><button class="btn sec" data-a="nofilter">Filter zurücksetzen</button></div>`}`;
 }
 function vPlace(p) {
   const h = hearts(p.id), g = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
   return `${head(esc(p.name), '#guide')}<div class="narrow"><p class="ar" lang="ar" dir="rtl" style="text-align:left;color:var(--wadi);font-size:1.75rem">${esc(p.ar)}</p><p class="lead" style="margin:10px 0 16px">${esc(p.text)}</p>
   ${p.tip ? `<p class="warn">${esc(p.tip)}</p>` : ''}
-  <dl class="facts"><div><dt>Im Mai</dt><dd>${may(p)} ${esc(p.mayNote)}</dd></div><div><dt>Beste Zeit</dt><dd>${esc(p.best)}</dd></div><div><dt>Dauer</dt><dd>${esc(p.duration)}</dd></div><div><dt>Anfahrt</dt><dd>${esc(p.drive)}</dd></div><div><dt>Auto</dt><dd>${p.fourwd ? '4x4 nötig' : 'Normaler Mietwagen reicht'}</dd></div><div><dt>Kosten</dt><dd>${esc(p.cost)}</dd></div><div><dt>Wetter</dt><dd id="pw">Lädt</dd></div></dl>
+  <dl class="facts"><div><dt>Ende März</dt><dd>${season(p)} ${esc(p.seasonNote)}</dd></div><div><dt>Beste Zeit</dt><dd>${esc(p.best)}</dd></div><div><dt>Dauer</dt><dd>${esc(p.duration)}</dd></div><div><dt>Anfahrt</dt><dd>${esc(p.drive)}</dd></div><div><dt>Auto</dt><dd>${p.fourwd ? '4x4 nötig' : 'Normaler Mietwagen reicht'}</dd></div><div><dt>Kosten</dt><dd>${esc(p.cost)}</dd></div><div><dt>Wetter</dt><dd id="pw">Lädt</dd></div></dl>
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" data-a="toplan" data-id="${p.id}">${icon('plus')}In den Plan</button>${heart(p.id)}<span class="small mute">${h.length ? `${esc(h.join(', '))} ${h.length > 1 ? 'wollen' : 'will'} hin` : ''}</span></div>
   <p style="margin-top:18px"><a href="${g}" target="_blank" rel="noopener">In Google Maps öffnen</a></p>
   <p class="small mute" style="margin-top:22px">Geprüft ${esc(p.checked)}. Quellen: ${(p.sources || []).map(safeUrl).filter(Boolean).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join(', ')}</p></div>`;
 }
 async function fillPlace(p, id) {
-  const [r, m] = await Promise.all([forecast(p), mayAverage(p)]); if (id !== drawId) return;
+  const [r, m] = await Promise.all([forecast(p), seasonAverage(p)]); if (id !== drawId) return;
   const c = r?.d.current;
-  $('#pw').textContent = [c ? `Jetzt ${Math.round(c.temperature_2m)} °C, ${sky(c.weather_code).t}.` : '', m ? `Im Mai 2026 waren es im Schnitt ${m.min} bis ${m.max} °C.` : ''].filter(Boolean).join(' ') || 'Gerade nicht verfügbar';
+  $('#pw').textContent = [c ? `Jetzt ${Math.round(c.temperature_2m)} °C, ${sky(c.weather_code).t}.` : '', m ? `Vom 21. März bis 5. April 2026 waren es im Schnitt ${m.min} bis ${m.max} °C, an ${m.wet} von ${m.n} Tagen gab es Regen.` : ''].filter(Boolean).join(' ') || 'Gerade nicht verfügbar';
 }
 const vInfo = () => `${head('Guide')}<nav class="seg" aria-label="Guide"><a href="#guide">Orte</a><a href="#guide/infos" aria-current="page">Gut zu wissen</a></nav>
   <p class="warn" style="margin:0 auto 14px">Die Sicherheitslage in der Region kann sich schnell ändern. <a href="https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160" target="_blank" rel="noopener">Aktuelle Hinweise des Auswärtigen Amts</a></p>
@@ -140,11 +141,18 @@ function gaps() {
   n.forEach(d => { const l = r.at(-1); if (l && addDays(l[1], 1) === d) l[1] = d; else r.push([d, d]); });
   return { n: n.length, t: r.map(([a, b]) => `${fmt(a)} bis ${fmt(addDays(b, 1))}`).join(', ') };
 }
+function who(d, i, ds) {
+  const p = present(d), all = members().length, neu = members().filter(n => (flight(n).arr || '').slice(0, 10) === d), back = d === ds.at(-1) && mine('flight/back');
+  const t = [neu.length ? `${esc(list(neu))} ${neu.length > 1 ? 'landen' : 'landet'} um ${flight(neu[0]).arr.slice(11)} Uhr.` : '', p.length < all ? (neu.length ? '' : `Noch zu ${['', 'allein', 'zweit', 'dritt'][p.length] || p.length}: ${esc(list(p))}.`) : neu.length && i ? 'Ab heute seid ihr vollzählig.' : '', i ? '' : 'Das erste Zimmer am besten schon ab der Nacht davor buchen.', back ? `Rückflug um ${esc(back.slice(11))} Uhr, also nachts zum Flughafen.` : ''].filter(Boolean).join(' ');
+  return t ? `<p class="small who">${t}</p>` : '';
+}
+// Kosten je Nacht nur auf die verteilen, die dann schon da sind
+const share = n => routeStays().reduce((sum, s) => { const k = diff(s.in, s.out); let x = 0; for (let i = 0; i < k; i++) { const p = present(addDays(s.in, i)), q = p.length ? p : present(trip().a); if (q.includes(n)) x += (+s.price || 0) / k / q.length; } return sum + x; }, 0);
 function vDays() {
   const ds = days(), any = ds.some((_, i) => items(i).length);
   return `${head('Reise')}${seg(0)}${any ? '' : `<div class="empty"><h3>Mit einer Route starten</h3><p>Nimm einen Vorschlag und passt ihn an, oder füllt die Tage selbst.</p><div style="display:flex;flex-wrap:wrap;gap:10px">${D.routes.map(r => `<button class="btn sec" data-a="route" data-id="${r.id}">${r.days} Tage</button>`).join('')}</div></div>`}
   <div>${ds.map((d, i) => { const n = nightAt(d), l = items(i);
-    return `<section class="day"><h3>Tag ${i + 1}, ${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}</h3><p class="small mute" data-w="${i}"></p>
+    return `<section class="day"><h3>Tag ${i + 1}, ${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}</h3>${who(d, i, ds)}<p class="small mute" data-w="${i}"></p>
     ${i < ds.length - 1 ? `<p class="night">${icon('bed', 's')}${n ? esc(n.name) : '<a href="#reise/route">Unterkunft fehlt</a>'}</p>` : ''}
     <ul>${l.map(x => { const p = x.p && place(x.p); return `<li>${p ? `<a href="#guide/${p.id}">${esc(p.name)}</a>` : `<span>${esc(x.t || 'Eintrag')}</span>`}<select data-c="move" data-day="${i}" data-id="${x.id}" aria-label="Verschieben"><option value="">Tag ${i + 1}</option>${ds.map((_, j) => j === i ? '' : `<option value="${j}">Tag ${j + 1}</option>`).join('')}</select><button class="ib" data-a="unplan" data-day="${i}" data-id="${x.id}" aria-label="Entfernen">${icon('x', 's')}</button></li>`; }).join('')}</ul>
     <button class="txt" data-a="add" data-day="${i}">Etwas hinzufügen</button></section>`; }).join('')}</div>${any ? '<p style="margin-top:20px"><button class="txt del" data-a="clearplan">Plan leeren</button></p>' : ''}`;
@@ -154,7 +162,7 @@ async function fillDays(id) {
     const n = nightAt(d), p = n?.lat ? n : items(i).map(x => place(x.p)).find(Boolean) || WPLACES[0];
     const ahead = diff(today(), d); let t = '';
     if (ahead >= 0 && ahead < 15) { const r = await forecast(p), k = r?.d.daily.time.indexOf(d); if (k >= 0) t = `${sky(r.d.daily.weather_code[k]).t}, ${Math.round(r.d.daily.temperature_2m_min[k])} bis ${Math.round(r.d.daily.temperature_2m_max[k])} °C`; }
-    else if (day(d).getMonth() === 4) { const m = await mayAverage(p); if (m) t = `Mai-Schnitt 2026: ${m.min} bis ${m.max} °C`; }
+    else { const m = await seasonAverage(p); if (m) t = `Schnitt um diese Zeit: ${m.min} bis ${m.max} °C`; }
     if (id === drawId) { const e = $(`[data-w="${i}"]`); if (e) e.textContent = t; }
   });
 }
@@ -165,7 +173,7 @@ function vRoute() {
   return `${head('Reise')}${seg(1)}<div class="routegrid"><div class="map" id="map"></div><div>
   <button class="btn wide" data-a="stay">${icon('plus')}Unterkunft eintragen</button>
   ${s.length ? '' : `<div class="empty"><h3>Eure Route entsteht hier</h3><p>Kopier den Link aus Airbnb oder Booking, trag den Ort ein und die Karte verbindet alle Stationen ab Flughafen Maskat.</p></div>`}
-  ${r.length ? `<p class="mute" style="margin:16px 0 4px" id="sum">${r.length} ${r.length === 1 ? 'Station' : 'Stationen'}${sum ? `, zusammen ${sum.toLocaleString('de-DE')} €, pro Person ${Math.ceil(sum / size()).toLocaleString('de-DE')} €` : ''}</p>` : ''}
+  ${r.length ? `<p class="mute" style="margin:16px 0 4px" id="sum">${r.length} ${r.length === 1 ? 'Station' : 'Stationen'}${sum ? `, zusammen ${sum.toLocaleString('de-DE')} €, dein Anteil ${Math.ceil(share(me())).toLocaleString('de-DE')} €` : ''}</p>` : ''}
   ${r.length && g.n ? `<p class="warn">Noch ohne Unterkunft: ${g.t}</p>` : ''}
   <ul>${r.map((x, i) => `<li class="leg" data-leg="${x.id}">${i ? 'Weiterfahrt' : 'Ab Flughafen Maskat'}</li>${item(x, i + 1)}`).join('')}${r.length ? '<li class="leg" data-leg="end">Zurück zum Flughafen</li>' : ''}</ul>
   ${ideas.length ? `<h2>Ideen</h2><ul>${ideas.map(x => item(x)).join('')}</ul>` : ''}</div></div>`;
@@ -217,16 +225,16 @@ function vArabic() {
   const due = L.due().length, w = L.currentWeek(), n = L.weekDone(w), st = L.streak(), any = Object.keys(L.COURSE).length;
   if (!any) return `${head('Arabisch')}<div class="empty"><h3>Die Lektionen laden nicht</h3><p>Prüfe deine Verbindung und lade die Seite neu.</p></div>`;
   return `${head('Arabisch')}<p class="lead">${mine('xp', 0)} Punkte${st ? `, ${st} ${st === 1 ? 'Tag' : 'Tage'} in Folge` : ''}</p>
-  <div class="empty"><h3>${due ? `${due} ${due === 1 ? 'Wort wartet' : 'Wörter warten'} auf dich` : `Woche ${w}: ${esc(L.COURSE[w].title)}`}</h3><p>${due ? 'Wiederholen bringt Wörter in Richtung sicher. Das zählt für die Essens-Wette.' : n < 20 ? `${n} von 20 gelernt. Fünf neue Einträge pro Lektion.` : `Diese Woche ist geschafft. ${w < 18 ? `Woche ${w + 1} startet am ${fmt(L.weekStart(w + 1))}.` : ''}`}</p><a class="btn" href="#lernen/${due ? 'wiederholen' : w}">${due ? 'Wiederholen' : n < 20 ? 'Lektion starten' : 'Noch mal üben'}</a></div>
+  <div class="empty"><h3>${due ? `${due} ${due === 1 ? 'Wort wartet' : 'Wörter warten'} auf dich` : `Thema ${w}: ${esc(L.COURSE[w].title)}`}</h3><p>${due ? 'Wiederholen bringt Wörter in Richtung sicher. Das zählt für die Essens-Wette.' : n < 20 ? `${n} von 20 gelernt. Fünf neue Einträge pro Lektion.` : `Alle offenen Themen sind geschafft. ${w < 18 ? `Thema ${w + 1} startet am ${fmt(L.weekStart(w + 1))}.` : ''}`}</p><a class="btn" href="#lernen/${due ? 'wiederholen' : w}">${due ? 'Wiederholen' : n < 20 ? 'Lektion starten' : 'Noch mal üben'}</a></div>
   ${L.hasVoice() ? '' : '<p class="small mute">Auf diesem Gerät ist keine arabische Stimme installiert. Auf dem iPhone findest du sie unter Einstellungen, Bedienungshilfen, Gesprochene Inhalte, Stimmen.</p>'}
-  <h2>Alle Wochen</h2><ul class="rows weeks">${Array.from({ length: 18 }, (_, i) => { const k = i + 1, c = L.COURSE[k], o = L.isOpen(k), d = L.weekDone(k); if (!c) return ''; const b = `<span class="n">${k}</span><div><h3>${esc(c.title)}</h3><p class="small mute">${o ? `${d} von 20` : `Ab ${fmt(L.weekStart(k), { day: 'numeric', month: 'long' })}`}</p></div>`; return `<li class="${d >= 20 ? 'done' : o ? '' : 'lock'}">${o ? `<a href="#arabisch/${k}">${b}${icon('next')}</a>` : `<div>${b}</div>`}</li>`; }).join('')}</ul>
+  <h2>Alle Themen</h2><ul class="rows weeks">${Array.from({ length: 18 }, (_, i) => { const k = i + 1, c = L.COURSE[k], o = L.isOpen(k), d = L.weekDone(k); if (!c) return ''; const b = `<span class="n">${k}</span><div><h3>${esc(c.title)}</h3><p class="small mute">${o ? `${d} von 20` : `Ab ${fmt(L.weekStart(k), { day: 'numeric', month: 'long' })}`}</p></div>`; return `<li class="${d >= 20 ? 'done' : o ? '' : 'lock'}">${o ? `<a href="#arabisch/${k}">${b}${icon('next')}</a>` : `<div>${b}</div>`}</li>`; }).join('')}</ul>
   <h2>Die Schrift</h2><p class="mute" style="margin-bottom:12px">28 Buchstaben, gelesen von rechts nach links.</p><div class="letters">${L.LETTERS.map(l => `<div><span class="ar" lang="ar">${esc(l.ar)}</span>${esc(l.name)}</div>`).join('')}</div>${betHtml()}`;
 }
 function vWeek(w) {
   const c = L.COURSE[w]; if (!c) return vArabic();
-  if (!L.isOpen(w)) return `${head(`Woche ${w}`, '#arabisch')}<div class="empty"><h3>${esc(c.title)}</h3><p>Diese Woche öffnet am ${fmt(L.weekStart(w), { day: 'numeric', month: 'long' })}.</p><a class="btn sec" href="#arabisch">Zur aktuellen Woche</a></div>`;
+  if (!L.isOpen(w)) return `${head(`Thema ${w}`, '#arabisch')}<div class="empty"><h3>${esc(c.title)}</h3><p>Dieses Thema öffnet am ${fmt(L.weekStart(w), { day: 'numeric', month: 'long' })}.</p><a class="btn sec" href="#arabisch">Zum aktuellen Thema</a></div>`;
   const n = L.weekDone(w);
-  return `${head(`Woche ${w}: ${esc(c.title)}`, '#arabisch')}<a class="btn wide" style="max-width:420px;margin-left:0" href="#lernen/${w}">${n === 0 ? 'Erste Lektion starten' : n < 20 ? 'Nächste Lektion starten' : 'Noch mal üben'}</a>
+  return `${head(`Thema ${w}: ${esc(c.title)}`, '#arabisch')}<a class="btn wide" style="max-width:420px;margin-left:0" href="#lernen/${w}">${n === 0 ? 'Erste Lektion starten' : n < 20 ? 'Nächste Lektion starten' : 'Noch mal üben'}</a>
   <p class="small mute" style="margin-top:14px">Die Balken zeigen, wie sicher du bist. Ab vier Balken zählt das Wort für die Wette.</p>
   <ul class="rows vocab" style="margin-top:10px">${c.items.map(i => { const b = mine(`words/${i.id}/b`, 0); return `<li>${sayBtn(i.ar)}<div><span class="ar" lang="ar" dir="rtl" style="text-align:left">${esc(i.ar)}</span><span class="tr">${esc(i.tr)}</span><br>${esc(i.de)}</div><span class="boxes" role="img" aria-label="Stufe ${b} von 5">${[1, 2, 3, 4, 5].map(x => `<i class="${x <= b ? 'on' : ''}"></i>`).join('')}</span></li>`; }).join('')}</ul>`;
 }
@@ -275,6 +283,7 @@ function draw(keep) {
   if (keep === true) scrollTo(0, y); else { scrollTo(0, 0); app.focus({ preventScroll: true }); }
 }
 const A = {
+  iam: b => { set('local/me', b.dataset.n, true); location.hash = 'start'; draw(); },
   settings: () => open(settingsHtml()),
   invite: async () => { const u = Sync.inviteLink(); try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ title: 'Oman 2027', text: 'Plan mit uns die Oman-Reise', url: u }); else { await navigator.clipboard.writeText(u); toast('Link kopiert'); } } catch (e) { if (e.name !== 'AbortError') prompt('Diesen Link kopieren:', u); } },
   home: () => {
@@ -312,7 +321,6 @@ document.addEventListener('change', e => {
   if (c === 'wplace') set('local/wplace', t.value);
   if (c === 'check') t.dataset.scope === 'ich' ? setMine(`checks/${t.dataset.id}`, t.checked || undefined) : set(`trip/done/${t.dataset.id}`, t.checked ? me() : undefined);
   if (c === 'move' && t.value) { const f = `trip/plan/${t.dataset.day}/${t.dataset.id}`, x = get(f); set(f, undefined, true); set(`trip/plan/${t.value}/${t.dataset.id}`, { ...x, o: Date.now() }); toast(`Verschoben auf Tag ${+t.value + 1}`); }
-  if (t.name === 'old') { t.form.elements.name.value = ''; const f = get(`people/${t.value}/flight/at`); if (f) { t.form.d.value = f.slice(0, 10); t.form.t.value = f.slice(11); } }
   if (t.id === 'file' && t.files[0]) restore(t.files[0]);
   if (t.name === 'url' && t.form?.dataset.f === 'stay') { // Datum steht oft im Link
     try { const u = new URL(t.value), q = u.searchParams, i = q.get('check_in') || q.get('checkin'), o = q.get('check_out') || q.get('checkout'), ok = /^\d{4}-\d\d-\d\d$/; if (ok.test(i) && ok.test(o)) { t.form.in.value = i; t.form.out.value = o; toast('Daten aus dem Link übernommen'); } } catch {}
@@ -322,18 +330,8 @@ document.addEventListener('keydown', e => { if (e.target.id === 'q' && e.key ===
 document.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f));
   const bad = (n, m) => { f[n].setCustomValidity(m); f[n].reportValidity(); f[n].addEventListener('input', () => f[n].setCustomValidity(''), { once: true }); };
-  if (f.dataset.f === 'setup') {
-    const n = v.name.replace(/[.#$\[\]\/\x00-\x1f]/g, '').trim() || v.old;
-    if (!n) return bad('name', 'Bitte trag deinen Vornamen ein.');
-    if (v.b && v.b <= v.d) return bad('b', 'Der Rückflug muss nach dem Abflug liegen.');
-    set('local/me', n, true); setMine('flight', { at: `${v.d}T${v.t}` }, true);
-    if (v.b) { set('trip/start', v.d, true); set('trip/end', v.b, true); set('trip/size', +v.size, true); }
-    location.hash = 'start'; draw();
-  } else if (f.dataset.f === 'join') {
+  if (f.dataset.f === 'join') {
     invited(v.link.trim().split('einladung/').pop()).then(() => draw());
-  } else if (f.dataset.f === 'settings') {
-    if (v.b <= v.a) return bad('b', 'Das Ende muss nach dem Anfang liegen.');
-    setMine('flight', { at: `${v.d}T${v.t}` }, true); set('trip/start', v.a, true); set('trip/end', v.b, true); close(); set('trip/size', +v.size); toast('Gespeichert');
   } else if (f.dataset.f === 'stay') {
     if (v.out <= v.in) return bad('out', 'Der Check-out muss nach dem Check-in liegen.');
     if (v.url && !safeUrl(v.url)) return bad('url', 'Bitte einen vollständigen Link mit https:// einfügen.');
@@ -370,7 +368,7 @@ async function fromSheet() {
   if (!location.hash.startsWith('#lernen') && me() && !sheet.open) draw(true);
 }
 function winner() {
-  const { a } = trip(); if (!a || today() <= a || get('trip/winner') || (Sync.group() && !Sync.isLive())) return;
+  const at = firstFlight(); if (!at || Date.now() < new Date(at) || get('trip/winner') || (Sync.group() && !Sync.isLive())) return;
   const s = L.standing(); if (!s[0]?.sure) return;
   set('trip/winner', { n: s.filter(x => x.sure === s[0].sure && x.xp === s[0].xp).map(x => x.n).join(' und '), sure: s[0].sure }, true);
 }

@@ -1,4 +1,4 @@
-const C = 'oman27-v2';
+const C = 'oman27-v3';
 const FONT = /cdn\.jsdelivr\.net|unpkg\.com/;
 const CORE = ['./', 'css/app.css', 'manifest.webmanifest', 'icon.svg', ...['app', 'config', 'door', 'learn', 'map', 'store', 'sync', 'util', 'weather'].map(n => `js/${n}.js`), ...['places', 'routes', 'info', 'checklist', 'arabic/letters', ...Array.from({ length: 18 }, (_, i) => `arabic/w${String(i + 1).padStart(2, '0')}`)].map(n => `data/${n}.json`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));

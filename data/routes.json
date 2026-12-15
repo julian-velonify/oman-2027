@@ -1,5 +1,173 @@
 [
  {
+  "id": "r16",
+  "days": 16,
+  "title": "Erst zu zweit, dann zu viert",
+  "summary": "Berge für die erste Gruppe, die großen Höhepunkte gemeinsam.",
+  "stops": [
+   {
+    "day": 1,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "qurum"
+    ],
+    "note": "Ausschlafen nach dem Nachtflug, abends an den Strand."
+   },
+   {
+    "day": 2,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "daymaniyat"
+    ],
+    "note": "Bootstour zu den Inseln, Nachmittag frei."
+   },
+   {
+    "day": 3,
+    "base": "Al Hamra",
+    "lat": 23.12,
+    "lon": 57.28,
+    "places": [
+     "nakhal",
+     "al-hamra"
+    ],
+    "note": "Über Nakhal in die Berge."
+   },
+   {
+    "day": 4,
+    "base": "Jebel Shams",
+    "lat": 23.2083,
+    "lon": 57.1973,
+    "places": [
+     "jebel-shams"
+    ],
+    "note": "Balkonweg am Vormittag, kühle Nacht oben."
+   },
+   {
+    "day": 5,
+    "base": "Nizwa",
+    "lat": 22.9333,
+    "lon": 57.53,
+    "places": [
+     "bahla",
+     "jabrin"
+    ],
+    "note": "Runter vom Berg, unterwegs die Forts."
+   },
+   {
+    "day": 6,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "royal-opera-house"
+    ],
+    "note": "Zurück nach Maskat. Nachts landet der Rest der Gruppe."
+   },
+   {
+    "day": 7,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "mutrah-souq",
+     "kahwa-dates"
+    ],
+    "note": "Ab heute zu viert. Ruhig starten, abends Souq und Corniche."
+   },
+   {
+    "day": 8,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "grand-mosque",
+     "old-muscat"
+    ],
+    "note": "Moschee am Vormittag, danach das alte Maskat."
+   },
+   {
+    "day": 9,
+    "base": "Sur",
+    "lat": 22.5667,
+    "lon": 59.5289,
+    "places": [
+     "bimmah",
+     "wadi-shab"
+    ],
+    "note": "Früh los zum Wadi Shab, danach nach Sur."
+   },
+   {
+    "day": 10,
+    "base": "Sur",
+    "lat": 22.5667,
+    "lon": 59.5289,
+    "places": [
+     "wadi-tiwi",
+     "sur",
+     "ras-al-jinz"
+    ],
+    "note": "Ruhiger Tag, abends Schildkrötentour."
+   },
+   {
+    "day": 11,
+    "base": "Wahiba Sands",
+    "lat": 22.44,
+    "lon": 58.76,
+    "places": [
+     "wadi-bani-khalid",
+     "wahiba-sands"
+    ],
+    "note": "Baden im Wadi, Sonnenuntergang und Nacht in der Wüste."
+   },
+   {
+    "day": 12,
+    "base": "Nizwa",
+    "lat": 22.9333,
+    "lon": 57.53,
+    "places": [
+     "halwa"
+    ],
+    "note": "Sonnenaufgang in den Dünen, dann nach Nizwa."
+   },
+   {
+    "day": 13,
+    "base": "Nizwa",
+    "lat": 22.9333,
+    "lon": 57.53,
+    "places": [
+     "nizwa",
+     "misfat"
+    ],
+    "note": "Freitags früh Viehmarkt, danach Fort und Misfat."
+   },
+   {
+    "day": 14,
+    "base": "Jebel Akhdar",
+    "lat": 23.0683,
+    "lon": 57.6425,
+    "places": [
+     "jebel-akhdar"
+    ],
+    "note": "Mit Allrad auf das Plateau."
+   },
+   {
+    "day": 15,
+    "base": "Maskat",
+    "lat": 23.588,
+    "lon": 58.3829,
+    "places": [
+     "al-hoota",
+     "shuwa"
+    ],
+    "note": "Höhle auf dem Rückweg, Abschiedsessen in Maskat. Nachts zum Flughafen."
+   }
+  ]
+ },
+ {
   "id": "r7",
   "days": 7,
   "title": "Maskat, Ostküste und Nizwa",

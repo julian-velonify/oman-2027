@@ -12,15 +12,15 @@
   "drive": "ca. 20 Min. ab Maskat Zentrum",
   "fourwd": false,
   "best": "gleich zur Öffnung",
-  "may": "gut",
-  "mayNote": "Drinnen angenehm kühl, nur der Weg über den Hof ist heiß.",
   "cost": "Eintritt laut Reiseführern frei, aktuell vor Ort prüfen",
   "tip": "Nichtmuslime: Samstag bis Donnerstag am Vormittag, ca. 8:30 bis 11:00 Uhr, freitags nicht. Arme und Beine bedecken, Frauen tragen ein Kopftuch. Zeiten vorher auf der offiziellen Seite prüfen.",
   "sources": [
    "https://experienceoman.om/destinations/muscat/sultan-qaboos-grand-mosque",
    "https://blog.wego.com/sultan-qaboos-grand-mosque/"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Angenehm warm, auch der Weg über den Hof ist vormittags kein Problem."
  },
  {
   "id": "mutrah-souq",
@@ -35,14 +35,14 @@
   "drive": "ca. 15 Min. ab Maskat Zentrum",
   "fourwd": false,
   "best": "später Nachmittag und Abend",
-  "may": "gut",
-  "mayNote": "Im Souq ist es schattig, abends an der Corniche ist es mild. Mittags eher meiden.",
   "cost": "Eintritt frei",
   "tip": "Handeln ist üblich. Viele Läden machen mittags Pause und öffnen am späten Nachmittag wieder.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Abends mild und ideal für Souq und Corniche."
  },
  {
   "id": "royal-opera-house",
@@ -57,14 +57,14 @@
   "drive": "ca. 15 Min. ab Maskat Zentrum",
   "fourwd": false,
   "best": "vormittags oder abends zur Vorstellung",
-  "may": "gut",
-  "mayNote": "Klimatisiert und ein guter Programmpunkt für die Mittagshitze.",
   "cost": "laut offizieller Seite Besichtigung ca. 3,15 OMR pro Erwachsene, aktuell prüfen",
   "tip": "Bei Besichtigung gilt ein Dresscode. Für Abendvorstellungen vorher Tickets und Kleiderordnung prüfen.",
   "sources": [
    "https://experienceoman.om/destinations/muscat/royal-opera-house"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Gut für die Mittagszeit oder einen Regentag."
  },
  {
   "id": "daymaniyat",
@@ -79,14 +79,14 @@
   "drive": "ca. 45 Min. bis zur Marina, dann 45-60 Min. Boot",
   "fourwd": false,
   "best": "früh morgens",
-  "may": "okay",
-  "mayNote": "Die Inselstrände sind im Sommer laut Anbietern wegen Brutzeit gesperrt, Schnorcheln vom Boot geht. Genaue Regeln für Mai vor Ort prüfen.",
   "cost": "Bootstouren laut Anbietern ca. 85-155 USD pro Person, aktuell vor Ort prüfen",
   "tip": "Mit Sonnenschutz, Lycra-Shirt und viel Wasser. Nur über seriöse Anbieter mit Erlaubnis buchen.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Vor der Sperrzeit von Mai bis Oktober. Inseln und Riffe sind mit Anbieter und Erlaubnis erreichbar."
  },
  {
   "id": "bimmah",
@@ -101,14 +101,14 @@
   "drive": "ca. 1 Std. ab Maskat",
   "fourwd": false,
   "best": "früh morgens oder spätnachmittags",
-  "may": "gut",
-  "mayNote": "Schwimmen ist bei der Hitze angenehm, nur mittags ist es am heißesten und am vollsten.",
   "cost": "Eintritt vor Ort prüfen",
   "tip": "Badesachen und Wasserschuhe mitnehmen. Auch hier dezent baden, nicht im Bikini herumlaufen.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Warm genug zum Baden. Früh ist es am leersten."
  },
  {
   "id": "wadi-shab",
@@ -123,15 +123,15 @@
   "drive": "ca. 1,5 Std. ab Maskat",
   "fourwd": false,
   "best": "früh morgens",
-  "may": "okay",
-  "mayNote": "Der Weg ist fast schattenlos und heiß. Früh starten, sonst wird es sehr anstrengend.",
   "cost": "Boot ca. 1 OMR pro Person, nur Bargeld",
   "tip": "Nicht bei Regen oder Unwetterwarnung gehen, Sturzflutgefahr. Wasserschuhe und wasserdichte Tasche mitnehmen. Der Weg ist ungesichert.",
   "sources": [
    "https://therestlessbeans.com/how-to-hike-wadi-shab-oman/",
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Gute Wandertemperatur mit meist 22 bis 28 Grad. In dieser Zeit kann es regnen, deshalb vorher das Wetter prüfen."
  },
  {
   "id": "wadi-tiwi",
@@ -146,14 +146,14 @@
   "drive": "ca. 1,5 Std. ab Maskat",
   "fourwd": false,
   "best": "früh morgens",
-  "may": "okay",
-  "mayNote": "Heiß und schattenarm, aber mit Pools zum Abkühlen.",
   "cost": "Eintritt vor Ort prüfen",
   "tip": "Bei Regen oder Gewitter in den Bergen das Wadi nicht befahren, es kann schnell fluten. Zur Straße vorher vor Ort fragen.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Angenehm zum Wandern und Baden. Nach Regen nicht hineinfahren."
  },
  {
   "id": "wadi-bani-khalid",
@@ -168,14 +168,14 @@
   "drive": "ca. 2,5 Std. ab Maskat",
   "fourwd": false,
   "best": "früh morgens",
-  "may": "okay",
-  "mayNote": "Die Pools laden zum Baden ein, mittags ist es heiß und voll.",
   "cost": "Eintritt vor Ort prüfen",
   "tip": "Der Wanderweg ist ungesichert. Vorsicht bei glatten Felsen und Unwetterwarnung, Sturzflutgefahr. Zum Baden dezent bekleidet sein.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Warm genug für die Pools. An Wochenenden und um Ostern kann es voll sein."
  },
  {
   "id": "sur",
@@ -190,14 +190,14 @@
   "drive": "ca. 2,5 Std. ab Maskat",
   "fourwd": false,
   "best": "späten Nachmittag",
-  "may": "okay",
-  "mayNote": "Heiß und feucht, am Wasser weht manchmal eine leichte Brise.",
   "cost": "Eintritt vor Ort prüfen",
   "tip": "Hier schlafen und von dort zu den Schildkröten fahren, dann musst du nach der Tour nicht lange fahren.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Warm mit Brise vom Meer, abends angenehm."
  },
  {
   "id": "ras-al-jinz",
@@ -212,14 +212,14 @@
   "drive": "ca. 3,5 Std. ab Maskat, 45 Min. ab Sur",
   "fourwd": false,
   "best": "abends nach Sonnenuntergang",
-  "may": "gut",
-  "mayNote": "Schildkröten sind ganzjährig zu sehen, die Nachttour ist angenehm kühler als der Tag.",
   "cost": "Preis vor Ort prüfen",
   "tip": "Vorher buchen, die Plätze sind begrenzt und es kann ein Ausweis verlangt werden. Besser in der Nähe übernachten, damit du nicht im Dunkeln lange fährst.",
   "sources": [
    "https://www.bradtguides.com/?p=19108"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Schildkröten kommen das ganze Jahr, die meisten aber von Mai bis September. Eine Sichtung ist nicht garantiert."
  },
  {
   "id": "wahiba-sands",
@@ -234,14 +234,14 @@
   "drive": "ca. 2,5 Std. ab Maskat, ab Bidiyah ca. 30-60 Min. in die Dünen",
   "fourwd": true,
   "best": "Sonnenuntergang und Sonnenaufgang",
-  "may": "schwierig",
-  "mayNote": "Tagsüber extrem heiß. Nur abends und morgens draußen, mittags im Camp bleiben.",
   "cost": "Camp inkl. Abendessen je nach Anbieter, Preis vor Ort prüfen",
   "tip": "Nicht allein in die Dünen fahren, Fahrer des Camps oder ein Anbieter mit Erfahrung nehmen. Viel Wasser, Sonnenschutz und volles Handy mitnehmen.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Gute Zeit für die Wüste. Tagsüber um 31 Grad, nachts um 19 Grad. Eine Jacke für den Abend einpacken."
  },
  {
   "id": "nizwa",
@@ -256,14 +256,14 @@
   "drive": "ca. 2 Std. ab Maskat",
   "fourwd": false,
   "best": "früh morgens",
-  "may": "okay",
-  "mayNote": "Im Fort wird es mittags sehr heiß. Früh gehen, mittags Pause im Café oder Hotel.",
   "cost": "Eintritt Fort laut Anbieter ca. 13 USD in Touren, offiziellen Preis vor Ort prüfen",
   "tip": "Der Freitagsmarkt ist früh am Vormittag am lebendigsten. Frauen bedecken Schultern und Knie.",
   "sources": [
    "https://timesofoman.com/article/125544-entry-fees-for-archaeological-site-visits-announced"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Tagsüber um 31 Grad. Das Fort geht auch am späten Vormittag noch gut."
  },
  {
   "id": "bahla",
@@ -278,14 +278,14 @@
   "drive": "ca. 40 Min. ab Nizwa",
   "fourwd": false,
   "best": "früh morgens",
-  "may": "okay",
-  "mayNote": "Draußen heiß, deshalb früh besuchen.",
   "cost": "Eintritt vor Ort prüfen",
   "tip": "Öffnungszeiten und Zugang zum Fort ändern sich wegen Restaurierung, vorher prüfen.",
   "sources": [
    "https://timesofoman.com/article/125544-entry-fees-for-archaeological-site-visits-announced"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Gut zu besuchen, mittags gibt es wenig Schatten."
  },
  {
   "id": "jabrin",
@@ -300,14 +300,14 @@
   "drive": "ca. 30 Min. ab Nizwa",
   "fourwd": false,
   "best": "früh morgens",
-  "may": "okay",
-  "mayNote": "Innen etwas kühler als draußen, aber ohne Klimaanlage warm.",
   "cost": "Eintritt vor Ort prüfen",
   "tip": "Lässt sich gut mit dem Fort in Bahla verbinden, beide liegen nah beieinander.",
   "sources": [
    "https://timesofoman.com/article/125544-entry-fees-for-archaeological-site-visits-announced"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Angenehm, auch innen."
  },
  {
   "id": "misfat",
@@ -322,14 +322,14 @@
   "drive": "ca. 1 Std. ab Nizwa",
   "fourwd": false,
   "best": "früh morgens oder spätnachmittags",
-  "may": "okay",
-  "mayNote": "Die Gassen sind schattig, die Wege trotzdem warm.",
   "cost": "Eintritt frei, Café und Gästehaus vor Ort prüfen",
   "tip": "Respektiert die Menschen im Dorf: dezente Kleidung tragen und niemanden ungefragt fotografieren.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Gute Zeit für den Spaziergang durch Gassen und Palmengärten."
  },
  {
   "id": "jebel-shams",
@@ -344,14 +344,14 @@
   "drive": "ca. 2,5 Std. ab Maskat über Nizwa, ca. 1,5 Std. ab Nizwa",
   "fourwd": true,
   "best": "früh morgens",
-  "may": "gut",
-  "mayNote": "Oben 10-15 Grad kühler als in der Ebene. Das Wetter ist im Mai angenehm.",
   "cost": "Eintritt vor Ort prüfen",
   "tip": "Die letzte Strecke ist teils Schotterpiste. Mit normalem Auto vorher vor Ort fragen, sonst Fahrer buchen. Der Weg ist ungesichert, auf Kinder und Schwindel achten.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Tagsüber um 20 Grad, nachts um 10 Grad und teils kälter. Warme Jacke mitnehmen und bei Gewitter nicht wandern."
  },
  {
   "id": "jebel-akhdar",
@@ -366,15 +366,15 @@
   "drive": "ca. 2 Std. ab Maskat",
   "fourwd": true,
   "best": "ganzer Tag, Rückfahrt vor Dunkelheit",
-  "may": "gut",
-  "mayNote": "Oben angenehm kühler, ein guter Ausgleich zur Küstenhitze.",
   "cost": "Eintritt Naturreservat vor Ort prüfen",
   "tip": "An einem Polizeikontrollpunkt am Fuß der Straße werden Autos ohne Allrad zurückgeschickt. Führerschein und Fahrzeugpapiere bereithalten. Alternativ Auto unten lassen und 4x4 Taxi nehmen.",
   "sources": [
    "https://roughguides.com/oman/western-hajar/jebel-akhdar-saiq-plateau",
    "https://en.wikivoyage.org/wiki/Hajar_Mountains"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Tagsüber um 21 Grad, nachts um 12 Grad. Die Rosenblüte fällt meist in den Frühling, den Stand vor Ort erfragen."
  },
  {
   "id": "al-hoota",
@@ -389,14 +389,14 @@
   "drive": "ca. 2 Std. ab Maskat, ca. 30 Min. ab Nizwa",
   "fourwd": false,
   "best": "vormittags",
-  "may": "gut",
-  "mayNote": "Drinnen kühl, ideal als Mittagsprogramm.",
   "cost": "Tickets laut Verkäufern ab ca. 1,05 OMR, Preis beim Anbieter prüfen",
   "tip": "Vorher online reservieren und Öffnungstage prüfen, die Höhle hat feste Zeiten.",
   "sources": [
    "https://muscat.platinumlist.net/event-tickets/al-hoota-cave"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Geht bei jedem Wetter und passt gut zu einem Regentag."
  },
  {
   "id": "snake-gorge",
@@ -411,14 +411,14 @@
   "drive": "ca. 3 Std. ab Maskat",
   "fourwd": true,
   "best": "früh morgens",
-  "may": "schwierig",
-  "mayNote": "Die Gorge ist nur etwas für Erfahrene und mit Führer. Bei Hitze und Sturzflutgefahr riskant.",
   "cost": "Führung vor Ort prüfen",
   "tip": "Die Strecke ist steil und teils nur mit Allrad machbar. Bei Regen in den Bergen nicht gehen. Nur mit Anbieter, nicht auf eigene Faust.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "schwierig",
+  "seasonNote": "Nur für Erfahrene mit Führer. Im Frühling ist Regen möglich und damit Sturzflutgefahr."
  },
  {
   "id": "al-hamra",
@@ -433,14 +433,14 @@
   "drive": "ca. 40 Min. ab Nizwa",
   "fourwd": false,
   "best": "früh morgens",
-  "may": "okay",
-  "mayNote": "Draußen heiß, die Altstadt ist ruhig.",
   "cost": "Eintritt Museum vor Ort prüfen",
   "tip": "Gut als Stopp auf dem Weg nach Jebel Shams.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Angenehm für einen Rundgang durch die Altstadt."
  },
  {
   "id": "nakhal",
@@ -455,14 +455,14 @@
   "drive": "ca. 1 Std. ab Maskat",
   "fourwd": false,
   "best": "früh morgens",
-  "may": "okay",
-  "mayNote": "Heiß, das Fort bietet Schatten und eine Aussicht.",
   "cost": "Eintritt vor Ort prüfen",
-  "tip": "Gut als Halt auf dem Weg von Maskat in die Berge. Warme Quelle ist im Sommer unangenehm warm.",
+  "tip": "Gut als Halt auf dem Weg von Maskat in die Berge. Die warme Quelle liegt gleich in der Nähe.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Warm, auf dem Fort weht oft etwas Wind."
  },
  {
   "id": "old-muscat",
@@ -477,14 +477,14 @@
   "drive": "ca. 15 Min. ab Maskat Zentrum",
   "fourwd": false,
   "best": "früh morgens oder abends",
-  "may": "gut",
-  "mayNote": "Kurzer Stopp, kaum Schatten, aber schnell erledigt.",
   "cost": "Eintritt frei, Forts sind nicht zugänglich",
   "tip": "Der Palast ist nur von außen. Militärische Anlagen nicht fotografieren.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Kurzer Stopp, der zu jeder Tageszeit geht."
  },
  {
   "id": "qurum",
@@ -499,14 +499,14 @@
   "drive": "ca. 15 Min. ab Maskat Zentrum",
   "fourwd": false,
   "best": "früh morgens oder abends",
-  "may": "gut",
-  "mayNote": "Baden ist erfrischend, mittags ist der Sand sehr heiß.",
   "cost": "Eintritt frei",
   "tip": "Dezent baden, Alkohol ist am Strand verboten. Strömungen beachten.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Angenehm am Strand, tagsüber um 30 Grad."
  },
  {
   "id": "shuwa",
@@ -521,14 +521,14 @@
   "drive": "in Nizwa",
   "fourwd": false,
   "best": "mittags oder abends",
-  "may": "gut",
-  "mayNote": "Im Restaurant mit Klimaanlage. Rund um Eid al-Adha ist es besonders verbreitet.",
   "cost": "Preis vor Ort prüfen",
-  "tip": "Während Eid Restaurants vorher anrufen, viele Betriebe haben dann Sonderzeiten. Bei Allergien nachfragen.",
+  "tip": "Vorher anrufen, nicht jedes Restaurant hat Shuwa täglich. Bei Allergien nachfragen.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Geht immer. Das große Fest liegt vor eurer Reise, deshalb nach Restaurants mit Shuwa fragen."
  },
  {
   "id": "halwa",
@@ -543,14 +543,14 @@
   "drive": "im Mutrah Souq",
   "fourwd": false,
   "best": "nachmittags",
-  "may": "gut",
-  "mayNote": "Süßes lässt sich gut in klimatisierten Läden probieren.",
   "cost": "Preis vor Ort prüfen",
   "tip": "Beim Kauf probieren lassen und die Verpackung für den Flug gut einpacken.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Geht immer, am schönsten abends im Souq."
  },
  {
   "id": "kahwa-dates",
@@ -565,14 +565,14 @@
   "drive": "in Nizwa",
   "fourwd": false,
   "best": "jederzeit",
-  "may": "gut",
-  "mayNote": "Heißer Kaffee in der Hitze ist üblich, Datteln geben Energie.",
   "cost": "Preis vor Ort prüfen",
   "tip": "Die Tasse ablehnen heißt, sie sanft schütteln. Mit der rechten Hand annehmen.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Geht immer und gehört zu fast jedem Besuch dazu."
  },
  {
   "id": "salalah",
@@ -587,15 +587,15 @@
   "drive": "Flug ab Maskat ca. 1,5 Std.",
   "fourwd": false,
   "best": "früh oder abends",
-  "may": "okay",
-  "mayNote": "Im Mai heiß und feucht, die Monsunzeit mit Nebel und Regen beginnt erst ab ca. 21. Juni.",
   "cost": "Flug und Mietwagen vor Ort prüfen",
-  "tip": "Direkt vor Ort einen Mietwagen buchen, nicht von Maskat fahren. Meer wird im Mai teils unruhig, Strömungen beachten.",
+  "tip": "Direkt vor Ort einen Mietwagen buchen, nicht von Maskat fahren. Im Meer Strömungen beachten.",
   "sources": [
    "https://blog.wego.com/salalah-khareef-from-uae/",
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "okay",
+  "seasonNote": "Warm mit etwa 31 Grad. Die grüne Monsunzeit beginnt erst ab etwa 21. Juni."
  },
  {
   "id": "mughsail",
@@ -610,14 +610,14 @@
   "drive": "ca. 1 Std. ab Salalah",
   "fourwd": false,
   "best": "früh morgens",
-  "may": "okay",
-  "mayNote": "Die Fontänen sind im Monsun am stärksten. Wie stark sie im Mai sind, vor Ort prüfen.",
   "cost": "Eintritt vor Ort prüfen",
   "tip": "Nicht zu nah an die Felsen am Wasser, Wellen und Strömung sind gefährlich.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "okay",
+  "seasonNote": "Schöner Strand, die Fontänen sind außerhalb des Monsuns aber schwächer."
  },
  {
   "id": "wadi-darbat",
@@ -627,19 +627,19 @@
   "type": "wadi",
   "lat": 17.0761,
   "lon": 54.4359,
-  "text": "Ein Tal mit See und Wasserfall in den Bergen bei Salalah. Es ist in der Monsunzeit grün, im Mai ist es deutlich trockener.",
+  "text": "Ein Tal mit See und Wasserfall in den Bergen bei Salalah. Es ist in der Monsunzeit grün, im Frühling ist es deutlich trockener.",
   "duration": "2 Std.",
   "drive": "ca. 45 Min. ab Salalah",
   "fourwd": false,
   "best": "früh morgens",
-  "may": "okay",
-  "mayNote": "Im Mai kaum Wasser und noch keine grüne Monsunlandschaft.",
   "cost": "Eintritt vor Ort prüfen",
-  "tip": "Bei Regen und in der Khareef-Zeit sind Straßen rutschig, jetzt im Mai aber meist trocken.",
+  "tip": "Bei Regen und in der Monsunzeit sind die Straßen rutschig.",
   "sources": [
    "https://blog.wego.com/salalah-khareef-from-uae/"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "okay",
+  "seasonNote": "Außerhalb des Monsuns eher trocken und nicht grün. Wasserstand vor Ort erfragen."
  },
  {
   "id": "al-baleed",
@@ -654,13 +654,13 @@
   "drive": "ca. 10 Min. ab Salalah",
   "fourwd": false,
   "best": "vormittags",
-  "may": "okay",
-  "mayNote": "Das Museum ist klimatisiert, das Gelände heiß.",
   "cost": "Eintritt vor Ort prüfen",
   "tip": "Gut als Kombination mit dem Weihrauchsouq in Salalah.",
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
   ],
-  "checked": "2026-12"
+  "checked": "2026-12",
+  "season": "gut",
+  "seasonNote": "Angenehm am Vormittag, das Museum ist klimatisiert."
  }
 ]

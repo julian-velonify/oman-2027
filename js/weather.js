@@ -22,12 +22,13 @@ async function load(key, url, ttl) {
 }
 const k = p => `${(+p.lat).toFixed(2)},${(+p.lon).toFixed(2)}`;
 export const forecast = p => load('f' + k(p), `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,precipitation_sum,uv_index_max,sunrise,sunset&timezone=Asia%2FMuscat&forecast_days=16`, 18e5);
-export async function mayAverage(p) {
-  const r = await load('m' + k(p), `https://archive-api.open-meteo.com/v1/archive?latitude=${p.lat}&longitude=${p.lon}&start_date=2026-05-01&end_date=2026-05-31&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FMuscat`, 1e11);
+// Messwerte aus demselben Zeitraum ein Jahr vorher
+export async function seasonAverage(p) {
+  const r = await load('s' + k(p), `https://archive-api.open-meteo.com/v1/archive?latitude=${p.lat}&longitude=${p.lon}&start_date=2026-03-21&end_date=2026-04-05&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Asia%2FMuscat`, 1e11);
   if (!r) return null;
   const avg = a => { a = a.filter(x => x != null); return a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null; };
   const max = avg(r.d.daily.temperature_2m_max), min = avg(r.d.daily.temperature_2m_min);
-  return max == null ? null : { max, min };
+  return max == null ? null : { max, min, wet: r.d.daily.precipitation_sum.filter(x => x >= 1).length, n: r.d.daily.time.length };
 }
 export const sky = (c, isDay = 1) => {
   const t = c === 0 ? 'Klar' : c <= 2 ? 'Leicht bewölkt' : c === 3 ? 'Bewölkt' : c <= 48 ? 'Nebel' : c <= 57 ? 'Niesel' : c <= 67 ? 'Regen' : c <= 77 ? 'Schnee' : c <= 82 ? 'Schauer' : 'Gewitter';

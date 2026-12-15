@@ -15,6 +15,8 @@ Der Gruppencode gehört nicht in dieses Repository. Wer ihn hat, kann mitlesen u
 
 Die Tabs „Orte“, „Vokabeln“ und „Checkliste“ überschreiben die Inhalte aus `data/`. „Daten“, „Unterkünfte“ und „Vokabelstand“ schreibt das Skript selbst.
 
+Flüge stehen im Tab „Daten“ unter `people/<Name>/flight` mit `at` (Abflug), `arr` (Landung), `back` (Rückflug) und `from`. Zeitraum der Reise: `trip/start` und `trip/end`.
+
 ## Dienste
 
 Open-Meteo (Wetter, Ortssuche), OpenStreetMap (Karte), OSRM (Fahrstrecken), jsDelivr und unpkg (Schriften, Leaflet).

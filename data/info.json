@@ -5,7 +5,7 @@
   "items": [
    "Du brauchst einen Reisepass. Er muss bei Einreise noch mindestens 6 Monate gültig sein. Der Personalausweis reicht nicht.",
    "Deutsche brauchen ein Visum. Das E-Visum der Royal Oman Police wird empfohlen.",
-   "Laut Auswärtigem Amt ist für bis zu 14 Tage ein kostenloses Visum bei Einreise möglich, bis 30 Tage gegen Gebühr. Dafür brauchst du Hotelbuchung, Rück- oder Weiterflug und genug Geld. Stand Anfang Dezember 2026, vor der Reise prüfen.",
+   "Laut Auswärtigem Amt ist für bis zu 14 Tage ein kostenloses Visum bei Einreise möglich, bis 30 Tage gegen Gebühr. Wer länger als 14 Tage bleibt, braucht also das Visum für 30 Tage. Dazu brauchst du Hotelbuchung, Rück- oder Weiterflug und genug Geld. Stand Anfang Dezember 2026, vor der Reise prüfen.",
    "Bei verspäteter Ausreise werden 10 OMR pro Tag fällig.",
    "Wer aus den VAE einreist, braucht ein eigenes Visum.",
    "Verboten bei der Einfuhr: Waffen, frische Lebensmittel, mehr als 2 Flaschen Alkohol (max. 2 Liter), freizügige Medien. Drohnen nur mit vorheriger Genehmigung.",
@@ -24,10 +24,10 @@
    "Meidet Militäranlagen, Öl- und Gasanlagen, Entsalzungsanlagen und US-Einrichtungen.",
    "Die Kriminalität ist sehr niedrig. An touristischen Orten gibt es trotzdem Diebstahl. Wertsachen sichern und Kopien der Papiere digital speichern.",
    "Auf Überlandstrecken gibt es oft Polizeikontrollen. Pass, Führerschein und Mietwagenpapiere bereithalten.",
-   "Wadis können nach Regen in Minuten fluten. Bei Unwetterwarnung sofort raus aus dem Wadi und nicht durch Trockenflüsse fahren.",
+   "Im März und April regnet es gelegentlich, teils kräftig. Wadis können dann in Minuten fluten. Bei Unwetterwarnung sofort raus aus dem Wadi und nicht durch Trockenflüsse fahren.",
    "Wanderwege in Wadis und Bergen sind meist ungesichert. In Wadi Shab und Wadi Bani Khalid gab es schon Unfälle.",
    "An Stränden gibt es gefährliche Strömungen. Nur an bewachten oder ruhigen Stellen baden.",
-   "Sonne und Hitze nicht unterschätzen. Bei 34-38 Grad viel trinken und mittags Pause machen.",
+   "Tagsüber sind es um 30 Grad, einzelne Tage waren auch 38 bis 40 Grad heiß. Sonne nicht unterschätzen und viel trinken.",
    "Tipp: Reisekrankenversicherung mit Rückholung abschließen. Kliniken verlangen oft vorab eine hohe Anzahlung."
   ],
   "sources": [
@@ -47,7 +47,7 @@
    "VPN wird kontrolliert und kann strafbar sein.",
    "Außerehelicher Sex und gleichgeschlechtliche Handlungen sind strafbar. Zeigt in der Öffentlichkeit keine Zärtlichkeiten.",
    "Kulturgüter, Fossilien und Muscheln dürfen nicht ausgeführt werden.",
-   "Im Ramadan darfst du tagsüber öffentlich nicht essen, trinken oder rauchen. Der Ramadan 2027 liegt im Februar und März, also vor eurer Reise."
+   "Im Ramadan darfst du tagsüber öffentlich nicht essen, trinken oder rauchen. Der Ramadan 2027 endet um den 9. März, also vor eurer Reise."
   ],
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160"
@@ -62,7 +62,7 @@
    "Für Moscheen: Frauen brauchen Kopftuch, Arme und Beine bedeckt. Männer lange Hosen. Abayas sind teils vor Ort ausleihbar.",
    "Baden: Badeanzug oder Shorts mit Shirt, an öffentlichen Orten nicht zu freizügig.",
    "Hut oder Cap, Sonnenbrille und Sonnencreme mit hohem Schutzfaktor.",
-   "Feste Schuhe für Forts und Wanderungen, Wasserschuhe für Wadis, Fleecejacke für kühle Nächte in den Bergen."
+   "Feste Schuhe für Forts und Wanderungen, Wasserschuhe für Wadis. Eine warme Jacke für die Berge, nachts waren es dort im Schnitt 10 bis 12 Grad, in einzelnen Nächten nur 6. Dazu eine leichte Regenjacke."
   ],
   "sources": [
    "https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160",
@@ -120,19 +120,17 @@
  },
  {
   "id": "eid",
-  "title": "Eid al-Adha & Feiertage",
+  "title": "Feiertage & Ostern",
   "items": [
-   "Eid al-Adha wird um den 16. bis 20. Mai 2027 erwartet. Das genaue Datum hängt von der Mondsichtung ab und wird erst kurz vorher bekannt gegeben.",
-   "Oman gibt für Eid meist mehrere freie Tage. Behörden, Banken und viele Läden sind dann geschlossen.",
-   "Rund um Eid sind Hotels, Flüge und Mietwagen stark ausgebucht und teurer. Früh buchen und stornierbar halten.",
-   "Viele Einheimische reisen dann in die Natur, Wadis und Strände sind voll.",
-   "Souqs und manche Restaurants haben Sonderzeiten. Vorher anrufen.",
-   "Nutze die Zeit für Familienkultur: Shuwa gibt es oft zum Fest. Grüße mit Eid Mubarak.",
-   "Plane die Fahrten vor und nach dem Fest mit Puffer, das Straßennetz ist dann voll."
+   "Der Ramadan 2027 beginnt um den 8. Februar und endet um den 9. März. Das genaue Datum hängt von der Mondsichtung ab.",
+   "Das Fest Eid al-Fitr wird um den 9. oder 10. März erwartet. Wenn ihr landet, ist es vorbei.",
+   "Eure Reise liegt über Ostern, Ostersonntag ist der 28. März. Unterkünfte, Wüstencamp und Mietwagen deshalb früh und stornierbar buchen.",
+   "Freitag und Samstag sind Wochenende. Wadis und Strände sind dann voller, viele Läden öffnen freitags erst am Nachmittag.",
+   "Der Viehmarkt in Nizwa findet freitags früh statt."
   ],
   "sources": [
-   "https://calendarific.com/holidays/2027/OM",
-   "https://www.officeholidays.com/countries/oman/2027"
+   "https://www.officeholidays.com/countries/oman/2027",
+   "https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates"
   ]
  },
  {
@@ -159,7 +157,7 @@
    "Omanische Halwa gibt es im Souq in Mutrah und Nizwa, serviert mit Kahwa, Kaffee mit Kardamom, und Datteln.",
    "Alkohol gibt es nur in lizenzierten Hotels und Restaurants. In der Öffentlichkeit ist er verboten.",
    "Trinke nur Wasser sicheren Ursprungs, auch zum Zähneputzen. Obst schälen und auf Straßenessen bei Hitze achten.",
-   "Kühle Getränke und Früchte als Snack gegen die Hitze, viel trinken.",
+   "Viel trinken, auch wenn es nicht heiß wirkt.",
    "Während des Ramadan ist Essen in der Öffentlichkeit tagsüber verboten. Der Ramadan 2027 liegt vor eurer Reise."
   ],
   "sources": [

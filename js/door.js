@@ -15,7 +15,7 @@ export function door({ open, fresh = [], big, unit, sub, label }) {
   let p = '';
   for (let n = 0; n < 18; n++) {
     const { x, y } = pos(n), w = n + 1, isOpen = open.includes(w), anim = fresh.includes(w);
-    p += `<a href="#arabisch/${w}" aria-label="Woche ${w}, ${isOpen ? 'geschafft' : 'noch geschlossen'}"><rect x="${x}" y="${y}" width="${PW}" height="${PH}" fill="transparent"/>${isOpen && !anim ? '' : `<use href="#carve" x="${x}" y="${y}" width="${PW}" height="${PH}" class="${anim ? 'd-opening' : ''}"/>`}</a>`;
+    p += `<a href="#arabisch/${w}" aria-label="Thema ${w}, ${isOpen ? 'geschafft' : 'noch geschlossen'}"><rect x="${x}" y="${y}" width="${PW}" height="${PH}" fill="transparent"/>${isOpen && !anim ? '' : `<use href="#carve" x="${x}" y="${y}" width="${PW}" height="${PH}" class="${anim ? 'd-opening' : ''}"/>`}</a>`;
   }
   let holes = '';
   for (let n = 0; n < 18; n++) { const { x, y } = pos(n); holes += `<rect x="${x}" y="${y}" width="${PW}" height="${PH}"/>`; }
