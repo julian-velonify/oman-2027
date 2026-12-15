@@ -3,31 +3,57 @@ import { get, set } from './store.js';
 import { esc, icon } from './util.js';
 import { lattice, plaque, burst } from './scene.js';
 import { say } from './learn.js';
+import { SONGS, LIVE } from './songs.js';
 
-/* Musik: läuft als Schleife über Web Audio, damit sie beim Vorlesen leiser werden kann. */
-let ctx, gain, src, wanted = false, loading;
+/* Musik: ein Lied nach dem anderen, bei jedem Öffnen beginnt ein anderes. Im Radio lässt sich alles gezielt wählen. */
+const au = new Audio(); au.preload = 'none';
+const ALL = [...SONGS, ...LIVE];
+let wanted = false, now = null, picked = false, busy = false, fails = 0, paintRadio = () => {};
 export const playing = () => wanted;
-const paint = () => document.querySelectorAll('[data-a=music]').forEach(b => { b.setAttribute('aria-pressed', wanted); b.setAttribute('aria-label', wanted ? 'Musik ausschalten' : 'Musik einschalten'); });
-async function load() {
-  const b = await (await fetch('audio/oman.m4a')).arrayBuffer();
-  const a = await ctx.decodeAudioData(b);
-  src = ctx.createBufferSource(); src.buffer = a; src.loop = true; src.connect(gain); src.start();
+export const radio = () => ({ now: now || SONGS[get('local/song', 0) % SONGS.length], on: wanted, busy, picked });
+export const onRadio = f => { paintRadio = f; };
+const paint = () => { document.querySelectorAll('.ib[data-a=radio]').forEach(b => { b.dataset.on = wanted ? 1 : 0; b.setAttribute('aria-label', wanted ? 'Radio, Musik läuft' : 'Radio, Musik ist aus'); }); paintRadio(); };
+// Auf dem iPhone lässt sich die Lautstärke nicht setzen. Dort hält die Musik beim Vorlesen kurz an.
+au.volume = .5; const canFade = au.volume === .5;
+let run = 0, again = false;
+async function start(x, retry) {
+  const r = ++run; again = !!retry; now = x; busy = true; wanted = true; set('local/music', 1, true);
+  if (!x.live) set('local/song', (SONGS.indexOf(x) + 1) % SONGS.length, true);
+  clearTimeout(duck.t); if (canFade) au.volume = x.live || picked ? .8 : .5;
+  au.src = x.src; paint();
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: x.t, artist: x.who, album: 'Oman 2027' });
+  try { await au.play(); fails = 0; return true; } catch (e) { return e.name === 'AbortError' && !au.error ? true : broken(x, r); }
+}
+// Lädt ein Lied nicht, kommt das nächste. Ohne Netz bleibt das eigene Stück aus dem Speicher.
+async function broken(x, r) {
+  if (r !== run || !wanted) return true; run++; busy = false;
+  if (x.live && !again) return start(x, true);
+  if (x.live || ++fails > 2) { if (!x.live && x.id !== 'oman') return start(SONGS.find(s => s.id === 'oman')); fails = 0; wanted = false; au.pause(); paint(); return false; }
+  return start(SONGS[(SONGS.indexOf(x) + 1) % SONGS.length]);
 }
 // Muss direkt aus einer Berührung kommen, sonst bleibt das iPhone stumm.
 export async function music(on) {
-  wanted = on; set('local/music', on ? 1 : 0, true); paint();
-  if (!on) { ctx?.suspend(); return true; }
-  try {
-    if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); gain = ctx.createGain(); gain.gain.value = .0001; gain.connect(ctx.destination); }
-    ctx.resume(); await (loading ??= load()); if (wanted) level(.5, 1.2); return true;
-  } catch { loading = null; wanted = false; paint(); return false; }
+  if (on) { if (now && au.paused && !now.live && au.src) { wanted = true; set('local/music', 1, true); paint(); try { await au.play(); return true; } catch { return start(now); } } return start(now?.live ? now : radio().now); }
+  wanted = false; busy = false; set('local/music', 0, true); clearTimeout(duck.t); au.pause(); if (now?.live) au.removeAttribute('src'); paint(); return true;
 }
-const level = (v, s) => { if (!gain) return; const t = ctx.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setTargetAtTime(v, t, s / 3); };
+export const tune = id => { picked = true; return start(ALL.find(x => x.id === id)); };
+export const step = n => { const l = now?.live ? LIVE : SONGS, x = radio().now; return start(l[(l.indexOf(x) + n + l.length) % l.length]); };
+au.addEventListener('playing', () => { busy = false; paint(); });
+au.addEventListener('waiting', () => { busy = true; paint(); });
+au.addEventListener('error', () => { if (wanted && au.getAttribute('src')) broken(now, run); });
+au.addEventListener('ended', () => { if (wanted) step(1); });
+if ('mediaSession' in navigator) for (const [k, f] of [['play', () => music(true)], ['pause', () => music(false)], ['nexttrack', () => step(1)], ['previoustrack', () => step(-1)]]) try { navigator.mediaSession.setActionHandler(k, f); } catch {}
 // Beim Vorlesen leiser
-export function duck() { if (!wanted || !gain) return; level(.1, .2); clearTimeout(duck.t); duck.t = setTimeout(() => level(.5, 1), 2600); }
-document.addEventListener('visibilitychange', () => { if (ctx && wanted) document.hidden ? ctx.suspend() : ctx.resume(); });
+export function duck() {
+  if (!wanted || au.paused && !duck.held) return; clearTimeout(duck.t);
+  const v = now.live || picked ? .8 : .5;
+  if (canFade) { au.volume = .12; duck.t = setTimeout(() => { au.volume = v; }, 2600); }
+  else { duck.held = true; au.pause(); duck.t = setTimeout(() => { duck.held = false; if (wanted) au.play().catch(() => {}); }, 2600); }
+}
+// Hintergrundmusik schweigt, wenn die Seite zu ist. Selbst gewählte Sender laufen weiter.
+document.addEventListener('visibilitychange', () => { if (!wanted || picked) return; document.hidden ? au.pause() : au.play().catch(() => {}); });
 // Nach Anrufen oder Siri hält iOS den Ton an, die nächste Berührung holt ihn zurück.
-document.addEventListener('pointerup', () => { if (ctx && wanted && ctx.state !== 'running') ctx.resume(); });
+document.addEventListener('click', e => { if (wanted && au.paused && !duck.held && !busy && !e.target.closest('dialog,#gate,[data-a=radio]')) au.play().catch(() => {}); });
 
 /* Begrüßung */
 const DAY = h => h >= 4 && h < 11 ? ['صباح الخير', 'ṣabāḥ al-khair', 'Guten Morgen'] : h >= 17 || h < 4 ? ['مساء الخير', 'masāʾ al-khair', 'Guten Abend'] : ['السلام عليكم', 'as-salāmu ʿalaykum', 'Friede sei mit euch'];

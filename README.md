@@ -29,3 +29,11 @@ Open-Meteo (Wetter, Ortssuche), OpenStreetMap (Karte), OSRM (Fahrstrecken), jsDe
 ## Das Wettrennen
 
 Die Karte hat 72 Felder, ein Feld sind fünf Wörter, vier Felder ein Thema. Die Tore öffnen weiter montags. Die Position jeder Person ergibt sich aus ihren gelernten Wörtern (`js/race.js`). Die Essens-Wette zählt weiterhin die sicheren Wörter.
+
+## Die Kasse
+
+Ausgaben liegen unter `trip/costs/<id>`, Unterkünfte mit Preis zählen von selbst mit. Aufteilen geht gleich, nach Tagen (wer später landet, zahlt erst ab dann), nach Anteilen oder mit festen Beträgen. `js/money.js` rechnet in ganzen Cent. Beträge in Rial behalten den Kurs vom Tag des Eintrags (open.er-api.com).
+
+## Das Radio
+
+`js/songs.js` listet freie Lieder (Wikimedia Commons, mit Urheber und Lizenz) und Sender aus Maskat. Im Hintergrund laufen die Lieder reihum, bei jedem Öffnen beginnt ein anderes. Neue Lieder einfach dort ergänzen.
