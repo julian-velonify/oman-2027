@@ -352,7 +352,7 @@ async function restore(file) {
 }
 async function invited(code) {
   if (!code) { const h = location.hash.slice(1).split('/'); if (h[0] !== 'einladung') return; code = h[1]; history.replaceState(null, '', location.pathname + location.search + '#start'); }
-  if (code === Sync.group()) return;
+  if (code === Sync.group()) { Sync.run(); fromSheet(); return; }
   if (!Sync.available || !Sync.validCode(code)) return toast('Dieser Einladungslink funktioniert nicht.');
   if (trip().a && !confirm('Dieser Gruppe beitreten? Dein bisheriger Plan auf diesem Gerät wird durch den gemeinsamen ersetzt. Deine Vokabeln bleiben.')) return;
   close(); app.innerHTML = '<p class="lead" role="status" style="padding-top:30vh;text-align:center">Eure Reise wird geladen</p>';
