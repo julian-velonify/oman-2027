@@ -3,7 +3,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:16px;accent-color:var(--wadi)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--text);caret-color:var(--wadi);overflow-x:hidden}
-::selection{background:var(--safran);color:var(--ink)}
+::selection{background:var(--safran);color:var(--on)}
 :focus-visible{outline:3px solid var(--safran);outline-offset:2px}
 main:focus{outline:0}
 h1,h2,h3{margin:0;text-wrap:balance}
@@ -92,7 +92,7 @@ details li{padding:5px 0 5px 18px;position:relative}details li::before{content:"
 /* Arabisch */
 .weeks li a,.weeks li>div{display:grid;grid-template-columns:2.250rem 1fr auto;gap:12px;align-items:center;min-height:60px;padding:10px 0;text-decoration:none;color:inherit}
 .weeks .n{width:34px;height:42px;display:grid;place-items:center;background:var(--coral);color:#fff;font:400 1.25rem var(--disp);border-radius:17px 17px 5px 5px}
-.weeks .done .n{background:var(--safran);color:var(--ink)}.weeks .lock{color:var(--mute)}.weeks .lock .n{background:var(--line);color:var(--mute)}
+.weeks .done .n{background:var(--safran);color:var(--on)}.weeks .lock{color:var(--mute)}.weeks .lock .n{background:var(--line);color:var(--mute)}
 .vocab li{display:flex;align-items:center;gap:10px;padding:10px 0}.vocab li>div{flex:1;min-width:0}
 .vocab .ar{display:block}.tr{color:var(--mute);font-style:italic}
 .boxes{display:flex;gap:3px}.boxes i{width:7px;height:16px;background:var(--line);border-radius:2px}.boxes i.on{background:var(--safran)}
