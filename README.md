@@ -20,3 +20,8 @@ Flüge stehen im Tab „Daten“ unter `people/<Name>/flight` mit `at` (Abflug),
 ## Dienste
 
 Open-Meteo (Wetter, Ortssuche), OpenStreetMap (Karte), OSRM (Fahrstrecken), jsDelivr und unpkg (Schriften, Leaflet).
+
+## Bilder und Musik
+
+- Fotos in `photos/` stammen von Wikimedia Commons. Urheber und Lizenz stehen in `data/photos.json` und auf jeder Ortsseite.
+- `audio/oman.m4a` ist ein eigens für diese Seite erzeugtes Stück mit Oud, Ney und Trommeln. Zum Austauschen einfach eine andere Datei mit diesem Namen hochladen, für die ihr die Rechte habt.

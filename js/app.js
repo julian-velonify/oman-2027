@@ -3,12 +3,13 @@ import * as Sync from './sync.js';
 import { esc, uid, iso, day, addDays, diff, today, fmt, arDigits, safeUrl, icon } from './util.js';
 import { WPLACES, forecast, seasonAverage, sky, warnings } from './weather.js';
 import { makeMap, pin, drive, geocode, AIRPORT } from './map.js';
-import { door } from './door.js';
+import { hero, band } from './scene.js';
+import { gate, cheer, music, playing, duck } from './fx.js';
 import * as L from './learn.js';
 
 const app = document.getElementById('app'), nav = document.getElementById('nav'), sheet = document.getElementById('sheet');
 const $ = (s, r = document) => r.querySelector(s);
-const D = { places: [], routes: [], info: [], checklist: [] };
+const D = { places: [], routes: [], info: [], checklist: [], photos: {} };
 const ui = { region: '', type: '', loved: false, open: true };
 const TYPES = { wadi: 'Wadi', wueste: 'Wüste', berge: 'Berge', meer: 'Meer', stadt: 'Stadt', kultur: 'Kultur', essen: 'Essen' };
 const STATUS = { idee: 'Idee', route: 'In der Route', gebucht: 'Gebucht' };
@@ -26,7 +27,11 @@ const nightAt = d => routeStays().find(s => s.in <= d && d < s.out);
 const hearts = id => Object.keys(get(`trip/hearts/${id}`, {}));
 const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); };
 const sayBtn = t => L.hasVoice() ? `<button class="snd" data-say="${esc(t)}" aria-label="Anhören">${icon('sound')}</button>` : '';
-const head = (t, back) => `<div class="top">${back ? `<a class="ib" href="${back}" aria-label="Zurück">${icon('back')}</a>` : ''}<h1 style="flex:1">${t}</h1><button class="ib" data-a="settings" aria-label="Einstellungen">${icon('gear')}</button></div>`;
+const tools = () => `<button class="ib" data-a="music" aria-pressed="${playing()}" aria-label="${playing() ? 'Musik ausschalten' : 'Musik einschalten'}">${icon('note')}</button><button class="ib" data-a="settings" aria-label="Einstellungen">${icon('gear')}</button>`;
+const head = (t, back, k) => k ? band(k, t, tools()) : `<div class="top">${back ? `<a class="ib" href="${back}" aria-label="Zurück">${icon('back')}</a>` : ''}<h1 style="flex:1">${t}</h1>${tools()}</div>`;
+const photo = (p, c = '') => `<span class="arch ${c}">${D.photos[p.id] ? `<img src="photos/${p.id}.jpg" alt="" loading="lazy">` : icon(p.type)}</span>`;
+const by = x => x.by ? `<small class="by">von ${esc(x.by)}</small>` : '';
+const savedHtml = () => { const on = Sync.isLive(); return `<p class="saved ${on ? '' : 'off'}" id="saved">${icon(on ? 'check' : 'cloud', 's')}${on ? 'Gespeichert. Ihr seht alle dieselbe Reise.' : 'Auf diesem Gerät gespeichert. Wird für alle übertragen, sobald du verbunden bist.'}</p>`; };
 
 /* ---------- Einrichtung ---------- */
 const flight = n => get(`people/${n}/flight`) || {};
@@ -38,7 +43,7 @@ const flightGroups = () => { const g = {}; members().forEach(n => { const f = fl
 const flightLine = (at, n) => { const f = flight(n[0]); return `${esc(list(n))}: ${fmt(at.slice(0, 10), { weekday: 'short', day: 'numeric', month: 'long' })}, ${at.slice(11)} Uhr${f.from ? ` ab ${esc(f.from)}` : ''}${f.arr ? `, Landung ${fmt(f.arr.slice(0, 10), { day: 'numeric', month: 'long' })}, ${f.arr.slice(11)} Uhr` : ''}`; };
 function vSetup() {
   const m = members(), known = !!trip().a && m.length;
-  return `<div class="narrow" style="padding-top:4vh"><p lang="ar" dir="rtl" class="ar" style="font-size:2.5rem;color:var(--wadi);text-align:left">أهلًا</p><h1 style="font-size:2.125rem;margin:4px 0 10px">Oman 2027</h1><p class="lead" style="margin-bottom:24px">${known ? 'Ahlan heißt willkommen. Wer bist du?' : 'Ahlan heißt willkommen. Öffne den Link eurer Gruppe oder füg ihn hier ein, dann ist eure Reise da.'}</p>
+  return `<div class="narrow" style="padding-top:4vh"><p lang="ar" dir="rtl" class="ar" style="font:400 3.500rem/1.3 var(--disp);color:var(--wadi);text-align:left">أهلًا</p><h1 style="font-size:2.750rem;margin:4px 0 10px">Oman 2027</h1><p class="lead" style="margin-bottom:24px">${known ? 'Ahlan heißt willkommen. Wer bist du?' : 'Ahlan heißt willkommen. Öffne den Link eurer Gruppe oder füg ihn hier ein, dann ist eure Reise da.'}</p>
   ${known ? `<div class="people">${m.map(p => `<button class="btn sec" data-a="iam" data-n="${esc(p)}">${esc(p)}</button>`).join('')}</div>` : joinForm()}</div>`;
 }
 const standalone = () => navigator.standalone || matchMedia('(display-mode: standalone)').matches;
@@ -58,18 +63,25 @@ function settingsHtml() {
 
 /* ---------- Start ---------- */
 function left() {
-  const at = mine('flight/at'); if (!at) return null;
+  // Alle zählen zusammen bis zum ersten Abflug. Wer später fliegt, sieht danach den eigenen Flug.
+  const f = firstFlight(), at = f && Date.now() < new Date(f) ? f : mine('flight/at'); if (!at) return null;
   const ms = new Date(at) - Date.now();
   return { ms, d: Math.floor(ms / 864e5), h: Math.floor(ms / 36e5) % 24, m: Math.floor(ms / 6e4) % 60 };
 }
 function countText() {
   const c = left();
   if (!c || c.ms <= 0) return { big: 'Los!', unit: 'Gute Reise', sub: 'رحلة سعيدة' };
-  return { big: c.d, unit: `${c.d === 1 ? 'Tag' : 'Tage'}, ${c.h} Std. und ${c.m} Min. bis Oman`, sub: arDigits(c.d) };
+  return { big: c.d, unit: `${c.d === 1 ? 'Tag' : 'Tage'}, ${c.h} Std. und ${c.m} Min. bis zum Abflug`, sub: arDigits(c.d) };
 }
 function togetherHtml() {
-  const g = flightGroups(), my = mine('flight/at'), mates = (g.find(([at]) => at === my)?.[1] || []).filter(n => n !== me()), late = g.at(-1), f = late && flight(late[1][0]);
-  return `<p class="lead trip">Du fliegst am ${fmt(my.slice(0, 10), { weekday: 'long', day: 'numeric', month: 'long' })} um ${esc(my.slice(11))} Uhr${mates.length ? ` mit ${esc(list(mates))}` : ''}.${g.length > 1 && f.arr ? ` Ab ${fmt(f.arr.slice(0, 10), { day: 'numeric', month: 'long' })} seid ihr alle zusammen in Oman.` : ''}</p>`;
+  const g = flightGroups(), line = (d, h, p) => `<li><time datetime="${d}">${day(d).getDate()}.<small>${fmt(d, { month: 'long' })}</small></time><div><h3>${h}</h3><p class="mute">${p}</p></div></li>`;
+  return `<section class="crew"><h2>Unsere Reise</h2><ul>${g.map(([at, n], i) => { const a = flight(n[0]).arr; return line(at.slice(0, 10), `${esc(list(n))} ${n.length > 1 ? 'heben' : 'hebt'} ab`, `${fmt(at.slice(0, 10), { weekday: 'long' })}, ${esc(at.slice(11))} Uhr${flight(n[0]).from ? ` ab ${esc(flight(n[0]).from)}` : ''}${a ? `, Landung ${fmt(a.slice(0, 10), { weekday: 'long' })} um ${esc(a.slice(11))} Uhr` : ''}${g.length > 1 && i === g.length - 1 ? '. Ab dann seid ihr vollzählig' : ''}`); }).join('')}${line(trip().b, 'Alle fliegen zurück', `${fmt(trip().b, { weekday: 'long' })}${mine('flight/back') ? `, ${esc(mine('flight/back').slice(11))} Uhr` : ''} ab Maskat`)}</ul>${savedHtml()}</section>`;
+}
+// Jeden Tag ein anderer Ort, auf den ihr euch freuen könnt
+function dreamHtml() {
+  const l = D.places.filter(p => D.photos[p.id] && p.season === 'gut'); if (!l.length) return '';
+  const p = l[Math.abs(diff('2026-12-01', today())) % l.length];
+  return `<a class="dream" href="#guide/${p.id}">${photo(p)}<div><h2>${esc(p.name)}</h2><p>${esc(p.text.split('. ')[0].replace(/\.$/, ''))}.</p><p class="more">Heute davon träumen</p></div></a>`;
 }
 function betHtml() {
   const win = get('trip/winner');
@@ -84,14 +96,14 @@ function vStart() {
   const done = L.doneWeeks(), seen = mine('doorSeen', []), fresh = done.filter(w => !seen.includes(w)), w = L.currentWeek(), due = L.due().length, n = L.weekDone(w);
   if (fresh.length) setTimeout(() => setMine('doorSeen', done, true), 600);
   const cl = checks().filter(c => !c.done), late = cl.filter(c => c.date && c.date <= today()), next = [...cl].sort((a, b) => (a.date || '9').localeCompare(b.date || '9'))[0], c = countText();
-  return `${head(`Hallo ${esc(me())}`)}<div class="startgrid"><div>${door({ open: done, fresh, ...c, label: `${c.big} ${c.unit}. ${done.length} von 18 Feldern offen.` })}
-    <p class="small mute" style="text-align:center;margin-top:12px">${done.length ? `${done.length} von 18 Feldern sind offen.` : 'Jedes geschaffte Arabisch-Thema öffnet ein Feld.'}</p></div>
+  return `${head(`Hallo ${esc(me())}`)}<div class="startgrid"><div>${hero({ open: done, fresh, ...c, label: `${c.big} ${c.unit}. ${done.length} von 18 Sternen leuchten.` })}
+    <p class="small mute" style="text-align:center;margin-top:12px">${done.length ? `${done.length} von 18 Sternen leuchten auf deinem Bogen.` : 'Jedes geschaffte Arabisch-Thema lässt einen Stern auf dem Bogen leuchten.'}</p></div>
   <div>${togetherHtml()}<div class="weather" id="w"></div><div id="ww"></div>
   <ul class="rows" style="margin-top:20px">
     <li><a class="row" href="#arabisch/${due ? 'wiederholen' : w}">${icon('arabisch')}<div><h3>${due ? `${due} ${due === 1 ? 'Wort' : 'Wörter'} wiederholen` : `Thema ${w}: ${esc(L.COURSE[w]?.title || '')}`}</h3><p>${due ? 'Heute fällig' : n >= 20 ? 'Geschafft' : `${n} von 20 gelernt`}</p></div>${icon('next')}</a></li>
     <li><a class="row" href="#liste">${icon('liste')}<div><h3>${next ? esc(next.text) : 'Alles erledigt'}</h3><p class="${late.length ? 'late' : ''}">${late.length ? `${late.length} ${late.length === 1 ? 'Punkt ist' : 'Punkte sind'} fällig` : `${cl.length} Punkte offen`}</p></div>${icon('next')}</a></li>
     <li><a class="row" href="#reise/route">${icon('bed')}<div><h3>Unterkünfte</h3><p>${stays().length ? `${stays().length} gesammelt, ${gaps().n} ${gaps().n === 1 ? 'Nacht' : 'Nächte'} offen` : 'Noch keine eingetragen'}</p></div>${icon('next')}</a></li>
-  </ul>${betHtml()}</div></div>`;
+  </ul>${dreamHtml()}${betHtml()}</div></div>`;
 }
 async function fillStart(id) {
   const p = WPLACES.find(x => x.n === get('local/wplace')) || WPLACES[0], el = $('#w');
@@ -110,27 +122,27 @@ const season = p => `<span class="tag ${esc(p.season)}">${{ gut: 'Gute Reisezeit
 function vGuide() {
   const l = D.places.filter(p => (!ui.region || p.region === ui.region) && (!ui.type || p.type === ui.type) && (!ui.loved || hearts(p.id).length));
   const chip = (k, v, t) => `<button class="chip" data-a="filter" data-k="${k}" data-v="${esc(v)}" aria-pressed="${ui[k] === v}">${esc(t)}</button>`;
-  return `${head('Guide')}<nav class="seg" aria-label="Guide"><a href="#guide" aria-current="page">Orte</a><a href="#guide/infos">Gut zu wissen</a></nav>
+  return `${head('Guide', '', 'guide')}<nav class="seg" aria-label="Guide"><a href="#guide" aria-current="page">Orte</a><a href="#guide/infos">Gut zu wissen</a></nav>
   <div class="chips"><button class="chip" data-a="loved" aria-pressed="${ui.loved}">Unsere Herzen</button>${[...new Set(D.places.map(p => p.region))].map(r => chip('region', r, r)).join('')}</div>
   <div class="chips">${Object.entries(TYPES).filter(([k]) => D.places.some(p => p.type === k)).map(([k, t]) => chip('type', k, t)).join('')}</div>
-  ${l.length ? `<ul class="rows">${l.map(p => `<li class="place"><a class="row" href="#guide/${p.id}">${icon(p.type)}<div><h3>${esc(p.name)}</h3><p>${esc(p.duration)}${p.fourwd ? ', nur mit 4x4' : ''}</p><p>${season(p)}</p></div></a>${heart(p.id)}</li>`).join('')}</ul>`
+  ${l.length ? [...new Set(l.map(p => p.region))].map(r => `<section><h2>${esc(r)}</h2><ul class="tiles">${l.filter(p => p.region === r).map(p => `<li><a href="#guide/${p.id}">${photo(p)}<h3>${esc(p.name)}</h3><p>${esc(p.duration)}${p.fourwd ? ', nur mit 4x4' : ''}</p>${p.season === 'gut' ? '' : season(p)}</a>${heart(p.id)}</li>`).join('')}</ul></section>`).join('')
     : `<div class="empty"><h3>Hier ist noch nichts</h3><p>${ui.loved ? 'Tippt bei Orten auf das Herz. Dann seht ihr hier, was ihr alle wollt.' : 'Zu diesem Filter gibt es keinen Ort.'}</p><button class="btn sec" data-a="nofilter">Filter zurücksetzen</button></div>`}`;
 }
 function vPlace(p) {
   const h = hearts(p.id), g = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
-  return `${head(esc(p.name), '#guide')}<div class="narrow"><p class="ar" lang="ar" dir="rtl" style="text-align:left;color:var(--wadi);font-size:1.75rem">${esc(p.ar)}</p><p class="lead" style="margin:10px 0 16px">${esc(p.text)}</p>
+  return `${head(esc(p.name), '#guide')}<div class="narrow">${photo(p, 'shot')}<p class="ar" lang="ar" dir="rtl" style="text-align:left;color:var(--wadi);font:400 2.250rem/1.4 var(--disp)">${esc(p.ar)}</p><p class="lead" style="margin:10px 0 16px">${esc(p.text)}</p>
   ${p.tip ? `<p class="warn">${esc(p.tip)}</p>` : ''}
   <dl class="facts"><div><dt>Ende März</dt><dd>${season(p)} ${esc(p.seasonNote)}</dd></div><div><dt>Beste Zeit</dt><dd>${esc(p.best)}</dd></div><div><dt>Dauer</dt><dd>${esc(p.duration)}</dd></div><div><dt>Anfahrt</dt><dd>${esc(p.drive)}</dd></div><div><dt>Auto</dt><dd>${p.fourwd ? '4x4 nötig' : 'Normaler Mietwagen reicht'}</dd></div><div><dt>Kosten</dt><dd>${esc(p.cost)}</dd></div><div><dt>Wetter</dt><dd id="pw">Lädt</dd></div></dl>
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" data-a="toplan" data-id="${p.id}">${icon('plus')}In den Plan</button>${heart(p.id)}<span class="small mute">${h.length ? `${esc(h.join(', '))} ${h.length > 1 ? 'wollen' : 'will'} hin` : ''}</span></div>
   <p style="margin-top:18px"><a href="${g}" target="_blank" rel="noopener">In Google Maps öffnen</a></p>
-  <p class="small mute" style="margin-top:22px">Geprüft ${esc(p.checked)}. Quellen: ${(p.sources || []).map(safeUrl).filter(Boolean).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join(', ')}</p></div>`;
+  <p class="small mute" style="margin-top:22px">Geprüft ${esc(p.checked)}. Quellen: ${(p.sources || []).map(safeUrl).filter(Boolean).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join(', ')}</p>${D.photos[p.id] ? `<p class="small mute">Foto: <a href="${esc(D.photos[p.id].page)}" target="_blank" rel="noopener">${esc(D.photos[p.id].by)}, Wikimedia Commons</a>, ${D.photos[p.id].lu ? `<a href="${esc(D.photos[p.id].lu)}" target="_blank" rel="noopener">${esc(D.photos[p.id].lic)}</a>` : esc(D.photos[p.id].lic)}, zugeschnitten</p>` : ''}</div>`;
 }
 async function fillPlace(p, id) {
   const [r, m] = await Promise.all([forecast(p), seasonAverage(p)]); if (id !== drawId) return;
   const c = r?.d.current;
   $('#pw').textContent = [c ? `Jetzt ${Math.round(c.temperature_2m)} °C, ${sky(c.weather_code).t}.` : '', m ? `Vom 21. März bis 5. April 2026 waren es im Schnitt ${m.min} bis ${m.max} °C, an ${m.wet} von ${m.n} Tagen gab es Regen.` : ''].filter(Boolean).join(' ') || 'Gerade nicht verfügbar';
 }
-const vInfo = () => `${head('Guide')}<nav class="seg" aria-label="Guide"><a href="#guide">Orte</a><a href="#guide/infos" aria-current="page">Gut zu wissen</a></nav>
+const vInfo = () => `${head('Guide', '', 'guide')}<nav class="seg" aria-label="Guide"><a href="#guide">Orte</a><a href="#guide/infos" aria-current="page">Gut zu wissen</a></nav>
   <p class="warn" style="margin:0 auto 14px">Die Sicherheitslage in der Region kann sich schnell ändern. <a href="https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160" target="_blank" rel="noopener">Aktuelle Hinweise des Auswärtigen Amts</a></p>
   <div>${D.info.map(i => `<details><summary>${esc(i.title)}${icon('next')}</summary><ul>${i.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="small mute">${(i.sources || []).map(safeUrl).filter(Boolean).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join(', ')}</p></details>`).join('')}</div>`;
 
@@ -150,11 +162,11 @@ function who(d, i, ds) {
 const share = n => routeStays().reduce((sum, s) => { const k = diff(s.in, s.out); let x = 0; for (let i = 0; i < k; i++) { const p = present(addDays(s.in, i)), q = p.length ? p : present(trip().a); if (q.includes(n)) x += (+s.price || 0) / k / q.length; } return sum + x; }, 0);
 function vDays() {
   const ds = days(), any = ds.some((_, i) => items(i).length);
-  return `${head('Reise')}${seg(0)}${any ? '' : `<div class="empty"><h3>Mit einer Route starten</h3><p>Nimm einen Vorschlag und passt ihn an, oder füllt die Tage selbst.</p><div style="display:flex;flex-wrap:wrap;gap:10px">${D.routes.map(r => `<button class="btn sec" data-a="route" data-id="${r.id}">${r.days} Tage</button>`).join('')}</div></div>`}
+  return `${head('Reise', '', 'reise')}${seg(0)}${savedHtml()}${any ? '' : `<div class="empty"><h3>Mit einer Route starten</h3><p>Nimm einen Vorschlag und passt ihn an, oder füllt die Tage selbst.</p><div style="display:flex;flex-wrap:wrap;gap:10px">${D.routes.map(r => `<button class="btn sec" data-a="route" data-id="${r.id}">${r.days} Tage</button>`).join('')}</div></div>`}
   <div>${ds.map((d, i) => { const n = nightAt(d), l = items(i);
-    return `<section class="day"><h3>Tag ${i + 1}, ${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}</h3>${who(d, i, ds)}<p class="small mute" data-w="${i}"></p>
-    ${i < ds.length - 1 ? `<p class="night">${icon('bed', 's')}${n ? esc(n.name) : '<a href="#reise/route">Unterkunft fehlt</a>'}</p>` : ''}
-    <ul>${l.map(x => { const p = x.p && place(x.p); return `<li>${p ? `<a href="#guide/${p.id}">${esc(p.name)}</a>` : `<span>${esc(x.t || 'Eintrag')}</span>`}<select data-c="move" data-day="${i}" data-id="${x.id}" aria-label="Verschieben"><option value="">Tag ${i + 1}</option>${ds.map((_, j) => j === i ? '' : `<option value="${j}">Tag ${j + 1}</option>`).join('')}</select><button class="ib" data-a="unplan" data-day="${i}" data-id="${x.id}" aria-label="Entfernen">${icon('x', 's')}</button></li>`; }).join('')}</ul>
+    const pic = l.map(x => x.p && place(x.p)).find(Boolean); return `<section class="day"><header><div><h3>Tag ${i + 1}</h3><p>${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}</p>${who(d, i, ds)}<p class="small mute" data-w="${i}"></p>
+    ${i < ds.length - 1 ? `<p class="night">${icon('bed', 's')}${n ? esc(n.name) : '<a href="#reise/route">Unterkunft fehlt</a>'}</p>` : ''}</div>${pic ? photo(pic) : ''}</header>
+    <ul>${l.map(x => { const p = x.p && place(x.p); return `<li>${p ? `<a href="#guide/${p.id}">${esc(p.name)}</a>` : `<span>${esc(x.t || 'Eintrag')}${by(x)}</span>`}<select data-c="move" data-day="${i}" data-id="${x.id}" aria-label="Verschieben"><option value="">Tag ${i + 1}</option>${ds.map((_, j) => j === i ? '' : `<option value="${j}">Tag ${j + 1}</option>`).join('')}</select><button class="ib" data-a="unplan" data-day="${i}" data-id="${x.id}" aria-label="Entfernen">${icon('x', 's')}</button></li>`; }).join('')}</ul>
     <button class="txt" data-a="add" data-day="${i}">Etwas hinzufügen</button></section>`; }).join('')}</div>${any ? '<p style="margin-top:20px"><button class="txt del" data-a="clearplan">Plan leeren</button></p>' : ''}`;
 }
 async function fillDays(id) {
@@ -169,8 +181,8 @@ async function fillDays(id) {
 const host = u => { try { const h = new URL(u).hostname.replace('www.', ''); return /airbnb|abnb/.test(h) ? 'Airbnb' : /booking/.test(h) ? 'Booking' : h; } catch { return ''; } };
 function vRoute() {
   const s = stays(), r = s.filter(x => x.status !== 'idee'), ideas = s.filter(x => x.status === 'idee'), g = gaps(), sum = r.reduce((a, x) => a + (+x.price || 0), 0);
-  const item = (x, n) => { const u = safeUrl(x.url); return `<li class="stay"><span class="pin ${n ? '' : 'idea'}" style="flex:none">${n || '?'}</span><div><h3>${esc(x.name)}</h3><p class="mute">${fmt(x.in)} bis ${fmt(x.out)}, ${diff(x.in, x.out)} ${diff(x.in, x.out) === 1 ? 'Nacht' : 'Nächte'}${x.price ? `, ${(+x.price).toLocaleString('de-DE')} €` : ''}</p>${x.note ? `<p class="small">${esc(x.note)}</p>` : ''}<div class="act">${x.status === 'gebucht' ? '<span class="tag">Gebucht</span>' : ''}${x.lat ? '' : '<span class="tag schwierig">Ort fehlt</span>'}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${icon('link', 's')}${esc(host(u))}</a>` : ''}</div></div><button class="ib" data-a="stay" data-id="${x.id}" aria-label="${esc(x.name)} bearbeiten">${icon('edit', 's')}</button></li>`; };
-  return `${head('Reise')}${seg(1)}<div class="routegrid"><div class="map" id="map"></div><div>
+  const item = (x, n) => { const u = safeUrl(x.url); return `<li class="stay"><span class="pin ${n ? '' : 'idea'}" style="flex:none">${n || '?'}</span><div><h3>${esc(x.name)}</h3><p class="mute">${fmt(x.in)} bis ${fmt(x.out)}, ${diff(x.in, x.out)} ${diff(x.in, x.out) === 1 ? 'Nacht' : 'Nächte'}${x.price ? `, ${(+x.price).toLocaleString('de-DE')} €` : ''}</p>${x.note ? `<p class="small">${esc(x.note)}</p>` : ''}${by(x)}<div class="act">${x.status === 'gebucht' ? '<span class="tag">Gebucht</span>' : ''}${x.lat ? '' : '<span class="tag schwierig">Ort fehlt</span>'}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${icon('link', 's')}${esc(host(u))}</a>` : ''}</div></div><button class="ib" data-a="stay" data-id="${x.id}" aria-label="${esc(x.name)} bearbeiten">${icon('edit', 's')}</button></li>`; };
+  return `${head('Reise', '', 'reise')}${seg(1)}${savedHtml()}<div class="routegrid"><div class="map" id="map"></div><div>
   <button class="btn wide" data-a="stay">${icon('plus')}Unterkunft eintragen</button>
   ${s.length ? '' : `<div class="empty"><h3>Eure Route entsteht hier</h3><p>Kopier den Link aus Airbnb oder Booking, trag den Ort ein und die Karte verbindet alle Stationen ab Flughafen Maskat.</p></div>`}
   ${r.length ? `<p class="mute" style="margin:16px 0 4px" id="sum">${r.length} ${r.length === 1 ? 'Station' : 'Stationen'}${sum ? `, zusammen ${sum.toLocaleString('de-DE')} €, dein Anteil ${Math.ceil(share(me())).toLocaleString('de-DE')} €` : ''}</p>` : ''}
@@ -189,7 +201,7 @@ async function fillRoute(id) {
     if (at.length) m.fitBounds([[AIRPORT.lat, AIRPORT.lon], ...at], { padding: [36, 36], maxZoom: 11 });
     if (!r.length) return;
     const d = await drive(pts); if (id !== drawId) return;
-    G.polyline(d.line, { color: '#0B6B62', weight: 4, opacity: .85, dashArray: d.road ? null : '6 8' }).addTo(m);
+    G.polyline(d.line, { color: '#F0654A', weight: 5, opacity: .85, dashArray: d.road ? null : '6 8' }).addTo(m);
     d.legs.forEach((l, i) => { const e = $(`[data-leg="${i < r.length ? r[i].id : 'end'}"]`); if (e) e.textContent += d.road ? `, ${l.km} km, ca. ${l.min > 59 ? `${Math.floor(l.min / 60)} Std. ` : ''}${l.min % 60} Min.` : `, ${l.km} km Luftlinie`; });
     const s = $('#sum'); if (s && d.road) s.append(`, ${d.legs.reduce((a, l) => a + l.km, 0)} km`);
   } catch { const e = $('#map'); if (e && id === drawId) e.innerHTML = '<p style="padding:24px">Die Karte lädt gerade nicht. Prüfe deine Verbindung. Eure Unterkünfte sind gespeichert.</p>'; }
@@ -223,8 +235,8 @@ async function geo() {
 /* ---------- Arabisch ---------- */
 function vArabic() {
   const due = L.due().length, w = L.currentWeek(), n = L.weekDone(w), st = L.streak(), any = Object.keys(L.COURSE).length;
-  if (!any) return `${head('Arabisch')}<div class="empty"><h3>Die Lektionen laden nicht</h3><p>Prüfe deine Verbindung und lade die Seite neu.</p></div>`;
-  return `${head('Arabisch')}<p class="lead">${mine('xp', 0)} Punkte${st ? `, ${st} ${st === 1 ? 'Tag' : 'Tage'} in Folge` : ''}</p>
+  if (!any) return `${head('Arabisch', '', 'arabisch')}<div class="empty"><h3>Die Lektionen laden nicht</h3><p>Prüfe deine Verbindung und lade die Seite neu.</p></div>`;
+  return `${head('Arabisch', '', 'arabisch')}<p class="lead">${mine('xp', 0)} Punkte${st ? `, ${st} ${st === 1 ? 'Tag' : 'Tage'} in Folge` : ''}</p>
   <div class="empty"><h3>${due ? `${due} ${due === 1 ? 'Wort wartet' : 'Wörter warten'} auf dich` : `Thema ${w}: ${esc(L.COURSE[w].title)}`}</h3><p>${due ? 'Wiederholen bringt Wörter in Richtung sicher. Das zählt für die Essens-Wette.' : n < 20 ? `${n} von 20 gelernt. Fünf neue Einträge pro Lektion.` : `Alle offenen Themen sind geschafft. ${w < 18 ? `Thema ${w + 1} startet am ${fmt(L.weekStart(w + 1))}.` : ''}`}</p><a class="btn" href="#lernen/${due ? 'wiederholen' : w}">${due ? 'Wiederholen' : n < 20 ? 'Lektion starten' : 'Noch mal üben'}</a></div>
   ${L.hasVoice() ? '' : '<p class="small mute">Auf diesem Gerät ist keine arabische Stimme installiert. Auf dem iPhone findest du sie unter Einstellungen, Bedienungshilfen, Gesprochene Inhalte, Stimmen.</p>'}
   <h2>Alle Themen</h2><ul class="rows weeks">${Array.from({ length: 18 }, (_, i) => { const k = i + 1, c = L.COURSE[k], o = L.isOpen(k), d = L.weekDone(k); if (!c) return ''; const b = `<span class="n">${k}</span><div><h3>${esc(c.title)}</h3><p class="small mute">${o ? `${d} von 20` : `Ab ${fmt(L.weekStart(k), { day: 'numeric', month: 'long' })}`}</p></div>`; return `<li class="${d >= 20 ? 'done' : o ? '' : 'lock'}">${o ? `<a href="#arabisch/${k}">${b}${icon('next')}</a>` : `<div>${b}</div>`}</li>`; }).join('')}</ul>
@@ -246,7 +258,7 @@ function checks() {
 }
 function vList() {
   const l = checks(), s = l.filter(c => !ui.open || !c.done), cats = [...new Set(l.map(c => c.cat))], n = l.filter(c => c.done).length;
-  return `${head('Checkliste')}<div><progress style="width:100%" max="${l.length}" value="${n}" aria-label="Erledigt"></progress><p class="mute" style="margin:6px 0 12px">${n} von ${l.length} erledigt</p></div>
+  return `${head('Checkliste', '', 'liste')}<div><progress style="width:100%" max="${l.length}" value="${n}" aria-label="Erledigt"></progress><p class="mute" style="margin:6px 0 12px">${n} von ${l.length} erledigt</p></div>
   <div class="chips"><button class="chip" data-a="open" data-v="1" aria-pressed="${ui.open}">Offen</button><button class="chip" data-a="open" data-v="" aria-pressed="${!ui.open}">Alle</button><button class="chip" data-a="addcheck">Punkt hinzufügen</button></div>
   ${s.length ? cats.map(k => { const x = s.filter(c => c.cat === k).sort((a, b) => a.date.localeCompare(b.date)); return x.length ? `<section><h2 style="margin-top:22px">${esc(k)}</h2><ul class="rows">${x.map(c => `<li><label class="ck"><input type="checkbox" data-c="check" data-id="${esc(c.id)}" data-scope="${c.scope}" ${c.done ? 'checked' : ''}><span><span class="x">${esc(c.text)}</span><small>${c.scope === 'ich' ? 'Jede Person selbst' : c.done ? `Für alle, erledigt von ${esc(c.done)}` : 'Einmal für alle'}</small></span><small class="${!c.done && c.date && c.date <= today() ? 'late' : ''}">${c.by ? `<button class="ib" data-a="delcheck" data-id="${esc(c.id)}" aria-label="Löschen">${icon('x', 's')}</button>` : c.date ? `bis ${fmt(c.date)}` : ''}</small></label></li>`).join('')}</ul></section>` : ''; }).join('') : '<div class="empty"><h3>Alles erledigt</h3><p>Ihr seid startklar. Über „Alle“ siehst du die ganze Liste.</p></div>'}`;
 }
@@ -261,7 +273,7 @@ function addSheet(i) {
   const l = [...D.places].sort((a, b) => hearts(b.id).length - hearts(a.id).length);
   open(`<h2 style="margin-top:0">Für Tag ${+i + 1}</h2><form data-f="own" data-day="${i}" class="inl"><input name="t" required maxlength="80" placeholder="Eigener Eintrag" aria-label="Eigener Eintrag"><button class="btn sec">Dazu</button></form><h3 style="margin:22px 0 8px">Aus dem Guide</h3><ul class="rows">${l.map(p => `<li><button class="row" data-a="pick" data-day="${i}" data-id="${p.id}">${icon(p.type)}<div><h3>${esc(p.name)}</h3><p>${esc(p.region)}, ${esc(p.duration)}${hearts(p.id).length ? `, Herz von ${esc(hearts(p.id).join(', '))}` : ''}</p></div></button></li>`).join('')}</ul>`);
 }
-const plan = (i, x) => set(`trip/plan/${i}/${uid()}`, { o: Date.now(), ...x });
+const plan = (i, x) => set(`trip/plan/${i}/${uid()}`, { o: Date.now(), by: me(), ...x });
 
 /* ---------- Ablauf ---------- */
 function draw(keep) {
@@ -285,6 +297,7 @@ function draw(keep) {
 const A = {
   iam: b => { set('local/me', b.dataset.n, true); location.hash = 'start'; draw(); },
   settings: () => open(settingsHtml()),
+  music: async () => { const on = !playing(); if (!await music(on)) toast('Die Musik lädt gerade nicht. Prüfe deine Verbindung.'); },
   invite: async () => { const u = Sync.inviteLink(); try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ title: 'Oman 2027', text: 'Plan mit uns die Oman-Reise', url: u }); else { await navigator.clipboard.writeText(u); toast('Link kopiert'); } } catch (e) { if (e.name !== 'AbortError') prompt('Diesen Link kopieren:', u); } },
   home: () => {
     // Der Code steht kurz in der Adresse, damit das Homescreen-Symbol die Gruppe kennt.
@@ -299,13 +312,13 @@ const A = {
   loved: () => { ui.loved = !ui.loved; draw(true); }, nofilter: () => { Object.assign(ui, { region: '', type: '', loved: false }); draw(); },
   heart: b => { const p = `trip/hearts/${b.dataset.id}/${me()}`; set(p, get(p) ? undefined : 1); },
   toplan: b => open(`<h2 style="margin-top:0">An welchem Tag?</h2><ul class="rows">${days().map((d, i) => `<li><button class="row" data-a="pick" data-day="${i}" data-id="${b.dataset.id}"><div><h3>Tag ${i + 1}</h3><p>${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}</p></div></button></li>`).join('')}</ul>`),
-  pick: b => { close(); plan(b.dataset.day, { p: b.dataset.id }); toast(`${place(b.dataset.id).name} steht an Tag ${+b.dataset.day + 1}`); },
+  pick: b => { close(); plan(b.dataset.day, { p: b.dataset.id }); cheer(`${place(b.dataset.id).name} steht an Tag ${+b.dataset.day + 1}`); },
   add: b => addSheet(b.dataset.day), unplan: b => set(`trip/plan/${b.dataset.day}/${b.dataset.id}`, undefined),
   clearplan: () => { if (confirm('Alle Einträge aus dem Tagesplan entfernen? Unterkünfte bleiben.')) set('trip/plan', undefined); },
   route: b => {
     const r = D.routes.find(x => x.id === b.dataset.id), n = days().length, p = {};
     r.stops.forEach(s => { if (s.day > n) return; const l = [...(s.note ? [{ t: `${s.base}: ${s.note}` }] : []), ...s.places.map(q => ({ p: q }))]; p[s.day - 1] = Object.fromEntries(l.map((x, o) => [uid(), { o, ...x }])); });
-    set('trip/plan', p); toast(r.days > n ? `Eure Reise hat ${n} Tage. Die Route ist gekürzt.` : 'Route übernommen');
+    set('trip/plan', p); cheer(r.days > n ? `Eure Reise hat ${n} Tage. Die Route ist gekürzt.` : 'Eure Route steht, für alle vier');
   },
   stay: b => staySheet(b.dataset.id), delstay: b => { if (confirm('Diese Unterkunft löschen?')) { close(); set(`trip/stays/${b.dataset.id}`, undefined); } },
   open: b => { ui.open = !!b.dataset.v; draw(true); }, delcheck: b => set(`trip/checks/${b.dataset.id}`, undefined),
@@ -319,6 +332,7 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const t = e.target, c = t.dataset.c;
   if (c === 'wplace') set('local/wplace', t.value);
+  if (c === 'check' && t.checked) cheer(checks().find(x => x.id === t.dataset.id)?.text.split(':')[0]);
   if (c === 'check') t.dataset.scope === 'ich' ? setMine(`checks/${t.dataset.id}`, t.checked || undefined) : set(`trip/done/${t.dataset.id}`, t.checked ? me() : undefined);
   if (c === 'move' && t.value) { const f = `trip/plan/${t.dataset.day}/${t.dataset.id}`, x = get(f); set(f, undefined, true); set(`trip/plan/${t.value}/${t.dataset.id}`, { ...x, o: Date.now() }); toast(`Verschoben auf Tag ${+t.value + 1}`); }
   if (t.id === 'file' && t.files[0]) restore(t.files[0]);
@@ -335,9 +349,9 @@ document.addEventListener('submit', e => {
   } else if (f.dataset.f === 'stay') {
     if (v.out <= v.in) return bad('out', 'Der Check-out muss nach dem Check-in liegen.');
     if (v.url && !safeUrl(v.url)) return bad('url', 'Bitte einen vollständigen Link mit https:// einfügen.');
-    const s = { url: v.url, name: v.name.trim(), in: v.in, out: v.out, price: v.price, status: v.status, note: v.note };
-    if (v.lat) { s.lat = +v.lat; s.lon = +v.lon; } const id = f.dataset.id || uid(); close(); set(`trip/stays/${id}`, s); toast('Unterkunft gespeichert');
-  } else if (f.dataset.f === 'own') { close(); plan(f.dataset.day, { t: v.t.trim() }); }
+    const s = { url: v.url, name: v.name.trim(), in: v.in, out: v.out, price: v.price, status: v.status, note: v.note, by: f.dataset.id ? get(`trip/stays/${f.dataset.id}/by`, me()) : me() };
+    if (v.lat) { s.lat = +v.lat; s.lon = +v.lon; } const id = f.dataset.id || uid(); close(); set(`trip/stays/${id}`, s); cheer(`${s.name} ist für alle gespeichert`);
+  } else if (f.dataset.f === 'own') { close(); plan(f.dataset.day, { t: v.t.trim() }); cheer(`${v.t.trim()} steht an Tag ${+f.dataset.day + 1}`); }
   else if (f.dataset.f === 'check') { close(); set(`trip/checks/${uid()}`, { text: v.text.trim(), cat: v.cat, scope: v.scope, by: me() }); }
 });
 addEventListener('hashchange', async () => { close(); if (location.hash.startsWith('#einladung')) await invited(); draw(); });
@@ -374,7 +388,12 @@ function winner() {
 }
 // Eine laufende Lektion nie durch fremde Änderungen unterbrechen.
 onChange(() => { if (!location.hash.startsWith('#lernen')) draw(true); });
-Sync.onStatus(v => { if (v) winner(); });
+Sync.onStatus(v => { if (v) winner(); const e = $('#saved'); if (e) e.outerHTML = savedHtml(); });
+L.whenDone(t => cheer(t)); L.whenSpeaking(duck);
+// Bei jedem Öffnen, auch wenn das iPhone die Seite nur aus dem Hintergrund holt
+let away = 0;
+document.addEventListener('visibilitychange', () => { if (document.hidden) away = Date.now(); else if (away && Date.now() - away > 6e5 && !sheet.open && !location.hash.startsWith('#lernen')) gate(me()); });
+gate(me());
 const j = n => fetch(`data/${n}.json`).then(r => r.json()).then(x => D[n] = x).catch(() => {});
 await Promise.all([...Object.keys(D).map(j), L.loadCourse()]);
 if (location.hash.startsWith('#einladung')) await invited(); else if (Sync.group()) { Sync.run(); fromSheet(); }

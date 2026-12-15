@@ -34,16 +34,18 @@ let voice = null;
 const pick = () => { const v = speechSynthesis.getVoices().filter(x => x.lang.toLowerCase().startsWith('ar')); voice = v.find(x => x.lang === 'ar-SA') || v[0] || null; };
 if ('speechSynthesis' in window) { pick(); speechSynthesis.addEventListener?.('voiceschanged', pick); }
 export const hasVoice = () => !!voice;
+export let onSay = null; export const whenSpeaking = f => { onSay = f; };
 export function say(t) {
   if (!voice) return false;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(t.replace(/…/g, '')); u.voice = voice; u.lang = voice.lang; u.rate = .8;
-  speechSynthesis.speak(u); return true;
+  onSay?.(); speechSynthesis.speak(u); return true;
 }
 const snd = (t, c = '') => hasVoice() ? `<button class="snd ${c}" data-say="${esc(t)}" aria-label="Anhören">${icon('sound')}</button>` : '';
 
 // Lektion
-let S = null, root, leave;
+let S = null, root, leave, onFinish;
+export const whenDone = f => { onFinish = f; };
 const clean = t => t.replace(/[؟?!.…،,]/g, '').trim();
 export function startLesson(el, { week, review }, onLeave) {
   root = el; leave = onLeave;
@@ -169,8 +171,8 @@ function finish() {
   setMine('xp', mine('xp', 0) + S.xp, true);
   const opened = doneWeeks().length > before, n = S.week ? weekDone(S.week) : 0;
   root.innerHTML = `<div class="lesson done"><section><h1>${opened ? `Thema ${S.week} geschafft` : 'Lektion geschafft'}</h1>
-    <p class="lead">${opened ? 'Ein neues Feld deiner Tür geht auf.' : S.week ? `${n} von 20 Einträgen aus Thema ${S.week} kennst du jetzt.` : 'Die Wörter wandern weiter ins Langzeitgedächtnis.'}</p>
+    <p class="lead">${opened ? 'Ein neuer Stern leuchtet auf eurem Bogen.' : S.week ? `${n} von 20 Einträgen aus Thema ${S.week} kennst du jetzt.` : 'Die Wörter wandern weiter ins Langzeitgedächtnis.'}</p>
     <ul class="sum"><li><b>${S.xp}</b> Punkte</li><li><b>${S.right} von ${S.asked}</b> richtig</li><li><b>${mine('streak').n}</b> ${mine('streak').n === 1 ? 'Tag' : 'Tage'} in Folge</li></ul></section>
-    <footer>${opened ? '<a class="btn" href="#start">Tür ansehen</a>' : '<button class="btn" data-l="leave">Fertig</button>'}</footer></div>`;
-  S.at = 1e9;
+    <footer>${opened ? '<a class="btn" href="#start">Stern ansehen</a>' : '<button class="btn" data-l="leave">Fertig</button>'}</footer></div>`;
+  S.at = 1e9; onFinish?.(opened ? `Thema ${S.week}` : '');
 }
