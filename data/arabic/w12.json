@@ -1,117 +1,119 @@
 {
  "week": 12,
- "title": "Wiederholung und Schrift",
+ "title": "Kurze Sätze, Teil 2",
  "items": [
   {
    "id": "w12-01",
-   "ar": "أُرِيد قَهْوَة بِدون سُكَّر",
-   "tr": "urīd qahwa bidūn sukkar",
-   "de": "Ich möchte Kaffee ohne Zucker",
+   "ar": "قَهْوَة بِدون سُكَّر",
+   "tr": "qahwa bidūn sukkar",
+   "de": "Kaffee ohne Zucker",
    "type": "phrase"
   },
   {
    "id": "w12-02",
-   "ar": "شاي مَعَ حَليب، لَوْ سَمَحْت",
-   "tr": "schāy maʿa ḥalīb, lau samaḥt",
-   "de": "Tee mit Milch, bitte",
+   "ar": "شاي مَعَ حَليب",
+   "tr": "schāy maʿa ḥalīb",
+   "de": "Tee mit Milch",
    "type": "phrase"
   },
   {
    "id": "w12-03",
-   "ar": "هَلِ المَطْعَم قَريب مِنْ هُنا؟",
-   "tr": "hali l-maṭʿam qarīb min hunā",
-   "de": "Ist das Restaurant nah von hier?",
+   "ar": "المَطْعَم قَريب",
+   "tr": "al-maṭʿam qarīb",
+   "de": "Das Restaurant ist nah",
    "type": "phrase"
   },
   {
    "id": "w12-04",
-   "ar": "أَنا جائِع وَعَطْشان",
-   "tr": "anā dschāʾiʿ wa-ʿaṭschān",
-   "de": "Ich habe Hunger und Durst",
-   "type": "phrase"
+   "ar": "أَنا جائِع",
+   "tr": "anā dschāʾiʿ",
+   "de": "Ich habe Hunger",
+   "type": "phrase",
+   "note": "Als Frau: anā dschāʾiʿa"
   },
   {
    "id": "w12-05",
-   "ar": "الطَّعام لَذيذ جِدًّا",
-   "tr": "aṭ-ṭaʿām ladhīdh dschiddan",
-   "de": "Das Essen ist sehr lecker",
+   "ar": "الطَّعام لَذيذ",
+   "tr": "aṭ-ṭaʿām ladhīdh",
+   "de": "Das Essen ist lecker",
    "type": "phrase"
   },
   {
    "id": "w12-06",
-   "ar": "أُرِيد خُبْز وَجُبْن",
-   "tr": "urīd khubz wa-dschubn",
-   "de": "Ich möchte Brot und Käse",
+   "ar": "خُبْز وَجُبْن",
+   "tr": "khubz wa-dschubn",
+   "de": "Brot und Käse",
    "type": "phrase"
   },
   {
    "id": "w12-07",
-   "ar": "أُرِيد رُزّ وَدَجاج، غَيْر حارّ",
-   "tr": "urīd ruzz wa-dadschādsch, ghair ḥārr",
-   "de": "Ich möchte Reis mit Huhn, nicht scharf",
+   "ar": "رُزّ وَدَجاج",
+   "tr": "ruzz wa-dadschādsch",
+   "de": "Reis mit Huhn",
    "type": "phrase"
   },
   {
    "id": "w12-08",
-   "ar": "هَذا الخِنْجَر غالي جِدًّا",
-   "tr": "hādhā l-khandschar ghālī dschiddan",
-   "de": "Dieser Dolch ist sehr teuer",
-   "type": "phrase"
+   "ar": "أَنا عَطْشان",
+   "tr": "anā ʿaṭschān",
+   "de": "Ich habe Durst",
+   "type": "phrase",
+   "note": "Als Frau: anā ʿaṭschāna"
   },
   {
    "id": "w12-09",
-   "ar": "هَلْ عِنْدَك سِعْر أَقَلّ؟",
-   "tr": "hal ʿindak siʿr aqall",
-   "de": "Hast du einen niedrigeren Preis?",
+   "ar": "سِعْر أَقَلّ",
+   "tr": "siʿr aqall",
+   "de": "ein niedrigerer Preis",
    "type": "phrase"
   },
   {
    "id": "w12-10",
-   "ar": "أُرِيد لُبان هَدِيَّة",
-   "tr": "urīd lubān hadiyya",
-   "de": "Ich möchte Weihrauch als Geschenk",
+   "ar": "أُريد لُبان",
+   "tr": "urīd lubān",
+   "de": "Ich möchte Weihrauch",
    "type": "phrase"
   },
   {
    "id": "w12-11",
-   "ar": "أَيْنَ السُّوق، مِنْ فَضْلِك؟",
-   "tr": "aina s-sūq, min faḍlik",
-   "de": "Wo ist der Souq, bitte?",
+   "ar": "أَيْنَ السّوق؟",
+   "tr": "aina s-sūq",
+   "de": "Wo ist der Souq?",
    "type": "phrase"
   },
   {
    "id": "w12-12",
-   "ar": "السُّوق بَعيد مِنْ هُنا",
-   "tr": "as-sūq baʿīd min hunā",
-   "de": "Der Souq ist weit von hier",
+   "ar": "السّوق بَعيد",
+   "tr": "as-sūq baʿīd",
+   "de": "Der Souq ist weit",
    "type": "phrase"
   },
   {
    "id": "w12-13",
-   "ar": "عِنْد الدَّوّار إِلى اليَمين",
-   "tr": "ʿind ad-dawwār ilā l-yamīn",
-   "de": "Am Kreisverkehr nach rechts",
+   "ar": "إِلى اليَمين",
+   "tr": "ilā l-yamīn",
+   "de": "nach rechts",
    "type": "phrase"
   },
   {
    "id": "w12-14",
-   "ar": "أُرِيد سَيّارَة صَغيرَة",
-   "tr": "urīd sayyāra ṣaghīra",
-   "de": "Ich möchte ein kleines Auto",
+   "ar": "سَيّارَة صَغيرَة",
+   "tr": "sayyāra ṣaghīra",
+   "de": "ein kleines Auto",
    "type": "phrase"
   },
   {
    "id": "w12-15",
-   "ar": "قِفْ عِنْد المَسْجِد",
-   "tr": "qif ʿind al-masdschid",
-   "de": "Halt an der Moschee",
+   "ar": "المَسْجِد هُنا",
+   "tr": "al-masdschid hunā",
+   "de": "Die Moschee ist hier",
    "type": "phrase"
   },
   {
    "id": "w12-16",
-   "ar": "الطَّريق طَويل وَالسَّيّارَة بَطيئَة",
-   "tr": "aṭ-ṭarīq ṭawīl wa-s-sayyāra baṭīʾa",
-   "de": "Der Weg ist lang und das Auto langsam",
+   "ar": "الطَّريق طَويل",
+   "tr": "aṭ-ṭarīq ṭawīl",
+   "de": "Der Weg ist lang",
    "type": "phrase"
   },
   {
@@ -123,23 +125,23 @@
   },
   {
    "id": "w12-18",
-   "ar": "أَشْتَري هَدِيَّة صَغيرَة",
-   "tr": "aschtarī hadiyya ṣaghīra",
-   "de": "Ich kaufe ein kleines Geschenk",
+   "ar": "هَدِيَّة صَغيرَة",
+   "tr": "hadiyya ṣaghīra",
+   "de": "ein kleines Geschenk",
    "type": "phrase"
   },
   {
    "id": "w12-19",
-   "ar": "زُجاجَة ماء بارِد، مِنْ فَضْلِك",
-   "tr": "zudschādschat māʾ bārid, min faḍlik",
-   "de": "Eine Flasche kaltes Wasser, bitte",
+   "ar": "ماء بارِد",
+   "tr": "māʾ bārid",
+   "de": "kaltes Wasser",
    "type": "phrase"
   },
   {
    "id": "w12-20",
-   "ar": "المَطْعَم أَمام الشّاطِئ",
-   "tr": "al-maṭʿam amāma asch-schāṭiʾ",
-   "de": "Das Restaurant liegt gegenüber vom Strand",
+   "ar": "أُريد قَهْوَة",
+   "tr": "urīd qahwa",
+   "de": "Ich möchte Kaffee",
    "type": "phrase"
   }
  ]

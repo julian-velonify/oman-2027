@@ -7,24 +7,14 @@
    "ar": "يَمين",
    "tr": "yamīn",
    "de": "rechts",
-   "type": "word",
-   "ex": {
-    "ar": "إِلى اليَمين",
-    "tr": "ilā l-yamīn",
-    "de": "Nach rechts"
-   }
+   "type": "word"
   },
   {
    "id": "w10-02",
    "ar": "يَسار",
    "tr": "yasār",
    "de": "links",
-   "type": "word",
-   "ex": {
-    "ar": "إِلى اليَسار",
-    "tr": "ilā l-yasār",
-    "de": "Nach links"
-   }
+   "type": "word"
   },
   {
    "id": "w10-03",
@@ -38,168 +28,98 @@
    "ar": "قَريب",
    "tr": "qarīb",
    "de": "nah",
-   "type": "word",
-   "ex": {
-    "ar": "المَطْعَم قَريب",
-    "tr": "al-maṭʿam qarīb",
-    "de": "Das Restaurant ist nah"
-   }
+   "type": "word"
   },
   {
    "id": "w10-05",
    "ar": "بَعيد",
    "tr": "baʿīd",
    "de": "weit",
-   "type": "word",
-   "ex": {
-    "ar": "السُّوق بَعيد",
-    "tr": "as-sūq baʿīd",
-    "de": "Der Souq ist weit"
-   }
+   "type": "word"
   },
   {
    "id": "w10-06",
    "ar": "هُناك",
    "tr": "hunāka",
    "de": "dort",
-   "type": "word",
-   "ex": {
-    "ar": "الماء هُناك",
-    "tr": "al-māʾ hunāka",
-    "de": "Das Wasser ist dort"
-   }
+   "type": "word"
   },
   {
    "id": "w10-07",
    "ar": "أَمام",
    "tr": "amāma",
    "de": "vor, gegenüber",
-   "type": "word",
-   "ex": {
-    "ar": "المَطْعَم أَمام السُّوق",
-    "tr": "al-maṭʿam amāma s-sūq",
-    "de": "Das Restaurant ist vor dem Souq"
-   }
+   "type": "word"
   },
   {
    "id": "w10-08",
    "ar": "وَراء",
    "tr": "warāʾ",
    "de": "hinter",
-   "type": "word",
-   "ex": {
-    "ar": "المَطْعَم وَراء السُّوق",
-    "tr": "al-maṭʿam warāʾa s-sūq",
-    "de": "Das Restaurant ist hinter dem Souq"
-   }
+   "type": "word"
   },
   {
    "id": "w10-09",
    "ar": "بِجانِب",
    "tr": "bi-dschānib",
    "de": "neben",
-   "type": "word",
-   "ex": {
-    "ar": "السُّوق بِجانِب المَطْعَم",
-    "tr": "as-sūq bi-dschānib al-maṭʿam",
-    "de": "Der Souq ist neben dem Restaurant"
-   }
+   "type": "word"
   },
   {
    "id": "w10-10",
    "ar": "شارِع",
    "tr": "schāriʿ",
    "de": "Straße",
-   "type": "word",
-   "ex": {
-    "ar": "هَذا الشّارِع كَبير",
-    "tr": "hādhā asch-schāriʿ kabīr",
-    "de": "Diese Straße ist groß"
-   }
+   "type": "word"
   },
   {
    "id": "w10-11",
    "ar": "زاوِيَة",
    "tr": "zāwiya",
    "de": "Ecke",
-   "type": "word",
-   "ex": {
-    "ar": "الزّاوِيَة قَريبَة",
-    "tr": "az-zāwiya qarība",
-    "de": "Die Ecke ist nah"
-   }
+   "type": "word"
   },
   {
    "id": "w10-12",
    "ar": "عِنْد",
    "tr": "ʿind",
    "de": "bei, an",
-   "type": "word",
-   "ex": {
-    "ar": "عِنْد الزّاوِيَة",
-    "tr": "ʿind az-zāwiya",
-    "de": "An der Ecke"
-   }
+   "type": "word"
   },
   {
    "id": "w10-13",
    "ar": "خَريطَة",
    "tr": "kharīṭa",
    "de": "Karte (Landkarte)",
-   "type": "word",
-   "ex": {
-    "ar": "أَيْنَ الخَريطَة؟",
-    "tr": "aina l-kharīṭa",
-    "de": "Wo ist die Karte?"
-   }
+   "type": "word"
   },
   {
    "id": "w10-14",
    "ar": "دَوّار",
    "tr": "dawwār",
    "de": "Kreisverkehr",
-   "type": "word",
-   "ex": {
-    "ar": "عِنْد الدَّوّار",
-    "tr": "ʿind ad-dawwār",
-    "de": "Am Kreisverkehr"
-   }
+   "type": "word"
   },
   {
    "id": "w10-15",
    "ar": "مَسْجِد",
    "tr": "masdschid",
    "de": "Moschee",
-   "type": "word",
-   "ex": {
-    "ar": "المَسْجِد الكَبير",
-    "tr": "al-masdschid al-kabīr",
-    "de": "Die große Moschee"
-   }
+   "type": "word"
   },
   {
    "id": "w10-16",
    "ar": "شاطِئ",
    "tr": "schāṭiʾ",
    "de": "Strand",
-   "type": "word",
-   "ex": {
-    "ar": "شاطِئ جَميل",
-    "tr": "schāṭiʾ dschamīl",
-    "de": "Schöner Strand"
-   }
+   "type": "word"
   },
   {
    "id": "w10-17",
    "ar": "بَحْر",
    "tr": "baḥr",
    "de": "Meer",
-   "type": "word",
-   "ex": {
-    "ar": "البَحْر بَعيد",
-    "tr": "al-baḥr baʿīd",
-    "de": "Das Meer ist weit"
-   }
+   "type": "word"
   },
   {
    "id": "w10-18",
@@ -210,10 +130,10 @@
   },
   {
    "id": "w10-19",
-   "ar": "كَيْفَ أَصِلُ إِلى …؟",
-   "tr": "kaifa aṣilu ilā …",
-   "de": "Wie komme ich nach …?",
-   "type": "phrase"
+   "ar": "إِلى",
+   "tr": "ilā",
+   "de": "nach, zu",
+   "type": "word"
   },
   {
    "id": "w10-20",

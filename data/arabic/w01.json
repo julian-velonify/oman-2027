@@ -4,105 +4,96 @@
  "items": [
   {
    "id": "w01-01",
-   "ar": "السَّلامُ عَلَيْكُم",
-   "tr": "as-salāmu ʿalaikum",
-   "de": "Hallo (wörtlich: Friede sei mit euch)",
-   "type": "phrase",
-   "note": "Standard-Gruß, passt immer"
-  },
-  {
-   "id": "w01-02",
-   "ar": "وَعَلَيْكُمُ السَّلام",
-   "tr": "wa-ʿalaikumu s-salām",
-   "de": "Und mit euch Frieden (Antwort)",
-   "type": "phrase",
-   "note": "Pflichtantwort auf den Gruß"
-  },
-  {
-   "id": "w01-03",
    "ar": "مَرْحَبًا",
    "tr": "marḥaban",
-   "de": "Hallo, hi",
-   "type": "phrase",
+   "de": "Hallo",
+   "type": "word",
    "gulf": {
     "ar": "هَلا",
     "tr": "hala"
-   },
-   "note": "Locker und freundlich"
+   }
+  },
+  {
+   "id": "w01-02",
+   "ar": "شُكْرًا",
+   "tr": "schukran",
+   "de": "Danke",
+   "type": "word"
+  },
+  {
+   "id": "w01-03",
+   "ar": "نَعَمْ",
+   "tr": "naʿam",
+   "de": "Ja",
+   "type": "word",
+   "gulf": {
+    "ar": "أَيْوَه",
+    "tr": "aiwa"
+   }
   },
   {
    "id": "w01-04",
-   "ar": "صَباحُ الخَيْر",
-   "tr": "ṣabāḥ al-khair",
-   "de": "Guten Morgen",
-   "type": "phrase",
-   "note": "Antwort: ṣabāḥ an-nūr"
+   "ar": "لا",
+   "tr": "lā",
+   "de": "Nein",
+   "type": "word"
   },
   {
    "id": "w01-05",
-   "ar": "صَباحُ النُّور",
-   "tr": "ṣabāḥ an-nūr",
-   "de": "Guten Morgen (Antwort)",
-   "type": "phrase"
+   "ar": "أَهْلًا",
+   "tr": "ahlan",
+   "de": "Willkommen",
+   "type": "word"
   },
   {
    "id": "w01-06",
+   "ar": "السَّلامُ عَلَيْكُم",
+   "tr": "as-salāmu ʿalaikum",
+   "de": "Friede sei mit euch (Gruß)",
+   "type": "phrase",
+   "note": "Passt immer, auch im Laden oder Taxi"
+  },
+  {
+   "id": "w01-07",
+   "ar": "وَعَلَيْكُمُ السَّلام",
+   "tr": "wa-ʿalaikumu s-salām",
+   "de": "Und mit euch Frieden (Antwort)",
+   "type": "phrase"
+  },
+  {
+   "id": "w01-08",
+   "ar": "صَباحُ الخَيْر",
+   "tr": "ṣabāḥ al-khair",
+   "de": "Guten Morgen",
+   "type": "phrase"
+  },
+  {
+   "id": "w01-09",
    "ar": "مَساءُ الخَيْر",
    "tr": "masāʾ al-khair",
    "de": "Guten Abend",
    "type": "phrase"
   },
   {
-   "id": "w01-07",
-   "ar": "مَساءُ النُّور",
-   "tr": "masāʾ an-nūr",
-   "de": "Guten Abend (Antwort)",
-   "type": "phrase"
-  },
-  {
-   "id": "w01-08",
-   "ar": "تُصْبِحُ عَلى خَيْر",
-   "tr": "tuṣbiḥ ʿalā khair",
-   "de": "Gute Nacht",
-   "type": "phrase",
-   "note": "Zu einer Frau: tuṣbiḥīn ʿalā khair"
-  },
-  {
-   "id": "w01-09",
+   "id": "w01-10",
    "ar": "مَعَ السَّلامَة",
    "tr": "maʿa s-salāma",
-   "de": "Auf Wiedersehen",
-   "type": "phrase",
-   "gulf": {
-    "ar": "في أَمان اللّٰه",
-    "tr": "fī amān Allāh"
-   }
-  },
-  {
-   "id": "w01-10",
-   "ar": "إِلى اللِّقاء",
-   "tr": "ilā l-liqāʾ",
-   "de": "Bis zum Wiedersehen",
+   "de": "Tschüss",
    "type": "phrase"
   },
   {
    "id": "w01-11",
-   "ar": "كَيْفَ حالُك؟",
-   "tr": "kaifa ḥāluk",
-   "de": "Wie geht es dir?",
-   "type": "phrase",
-   "gulf": {
-    "ar": "شْلونَك",
-    "tr": "schlōnak"
-   },
-   "note": "Zu einer Frau: ḥāluki"
+   "ar": "كَيْفَ الحال؟",
+   "tr": "kaifa l-ḥāl",
+   "de": "Wie geht's?",
+   "type": "phrase"
   },
   {
    "id": "w01-12",
    "ar": "بِخَيْر",
    "tr": "bi-khair",
-   "de": "Gut, mir geht es gut",
-   "type": "phrase"
+   "de": "Mir geht's gut",
+   "type": "word"
   },
   {
    "id": "w01-13",
@@ -110,91 +101,58 @@
    "tr": "al-ḥamdu li-llāh",
    "de": "Gott sei Dank",
    "type": "phrase",
-   "note": "Übliche Antwort auf „Wie geht's?“"
+   "note": "Auch als Antwort auf „Wie geht's?“"
   },
   {
    "id": "w01-14",
-   "ar": "أَهْلًا وَسَهْلًا",
-   "tr": "ahlan wa-sahlan",
-   "de": "Herzlich willkommen",
-   "type": "phrase",
-   "gulf": {
-    "ar": "يا هَلا",
-    "tr": "yā hala"
-   }
-  },
-  {
-   "id": "w01-15",
-   "ar": "أَهْلًا بِك",
-   "tr": "ahlan bik",
-   "de": "Schön, dich zu sehen",
+   "ar": "يا هَلا",
+   "tr": "yā hala",
+   "de": "Schön, dass du da bist",
    "type": "phrase"
   },
   {
-   "id": "w01-16",
-   "ar": "شُكْرًا",
-   "tr": "schukran",
-   "de": "Danke",
+   "id": "w01-15",
+   "ar": "حَبيبي",
+   "tr": "ḥabībī",
+   "de": "Mein Lieber, mein Freund",
    "type": "word",
-   "ex": {
-    "ar": "شُكْرًا، بِخَيْر",
-    "tr": "schukran, bi-khair",
-    "de": "Danke, gut"
-   }
+   "note": "Zu einer Frau: ḥabībtī"
+  },
+  {
+   "id": "w01-16",
+   "ar": "سَلام",
+   "tr": "salām",
+   "de": "Frieden, auch ein kurzes Hallo",
+   "type": "word"
   },
   {
    "id": "w01-17",
-   "ar": "نَعَم",
-   "tr": "naʿam",
-   "de": "Ja",
-   "type": "word",
-   "gulf": {
-    "ar": "أَيْوَه",
-    "tr": "aiwa"
-   },
-   "ex": {
-    "ar": "نَعَم، بِخَيْر",
-    "tr": "naʿam, bi-khair",
-    "de": "Ja, gut"
-   }
+   "ar": "صَباحُ النُّور",
+   "tr": "ṣabāḥ an-nūr",
+   "de": "Guten Morgen (Antwort)",
+   "type": "phrase"
   },
   {
    "id": "w01-18",
-   "ar": "لا",
-   "tr": "lā",
-   "de": "Nein",
-   "type": "word",
-   "ex": {
-    "ar": "لا، شُكْرًا",
-    "tr": "lā, schukran",
-    "de": "Nein, danke"
-   }
+   "ar": "مَساءُ النُّور",
+   "tr": "masāʾ an-nūr",
+   "de": "Guten Abend (Antwort)",
+   "type": "phrase"
   },
   {
    "id": "w01-19",
-   "ar": "سَيِّد",
-   "tr": "sayyid",
-   "de": "Herr",
-   "type": "word",
-   "note": "Vor dem Namen. In Oman auch Titel der Herrscherfamilie",
-   "ex": {
-    "ar": "سَيِّد أَحْمَد",
-    "tr": "sayyid aḥmad",
-    "de": "Herr Ahmad"
-   }
+   "ar": "تُصْبِحُ عَلى خَيْر",
+   "tr": "tuṣbiḥ ʿalā khair",
+   "de": "Gute Nacht",
+   "type": "phrase",
+   "note": "Zu einer Frau: tuṣbiḥīn ʿalā khair"
   },
   {
    "id": "w01-20",
-   "ar": "سَيِّدَة",
-   "tr": "sayyida",
-   "de": "Frau (Anrede)",
-   "type": "word",
-   "note": "Vor dem Namen",
-   "ex": {
-    "ar": "سَيِّدَة سارَة",
-    "tr": "sayyida sāra",
-    "de": "Frau Sara"
-   }
+   "ar": "إِلى اللِّقاء",
+   "tr": "ilā l-liqāʾ",
+   "de": "Bis zum nächsten Mal",
+   "type": "phrase"
   }
  ]
 }

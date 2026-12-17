@@ -7,48 +7,28 @@
    "ar": "فُنْدُق",
    "tr": "funduq",
    "de": "Hotel",
-   "type": "word",
-   "ex": {
-    "ar": "أَيْنَ الفُنْدُق؟",
-    "tr": "aina l-funduq",
-    "de": "Wo ist das Hotel?"
-   }
+   "type": "word"
   },
   {
    "id": "w13-02",
    "ar": "غُرْفَة",
    "tr": "ghurfa",
    "de": "Zimmer",
-   "type": "word",
-   "ex": {
-    "ar": "غُرْفَة صَغيرَة",
-    "tr": "ghurfa ṣaghīra",
-    "de": "Ein kleines Zimmer"
-   }
+   "type": "word"
   },
   {
    "id": "w13-03",
    "ar": "حَجْز",
    "tr": "ḥadschz",
    "de": "Reservierung",
-   "type": "word",
-   "ex": {
-    "ar": "عِنْدي حَجْز",
-    "tr": "ʿindī ḥadschz",
-    "de": "Ich habe eine Reservierung"
-   }
+   "type": "word"
   },
   {
    "id": "w13-04",
    "ar": "مِفْتاح",
    "tr": "miftāḥ",
    "de": "Schlüssel",
-   "type": "word",
-   "ex": {
-    "ar": "المِفْتاح، مِنْ فَضْلِك",
-    "tr": "al-miftāḥ, min faḍlik",
-    "de": "Den Schlüssel, bitte"
-   }
+   "type": "word"
   },
   {
    "id": "w13-05",
@@ -62,165 +42,105 @@
    "ar": "اِسْتِقْبال",
    "tr": "istiqbāl",
    "de": "Rezeption",
-   "type": "word",
-   "ex": {
-    "ar": "أَيْنَ الاِسْتِقْبال؟",
-    "tr": "aina l-istiqbāl",
-    "de": "Wo ist die Rezeption?"
-   }
+   "type": "word"
   },
   {
    "id": "w13-07",
    "ar": "لَيْلَة",
    "tr": "laila",
    "de": "Nacht (Übernachtung)",
-   "type": "word",
-   "ex": {
-    "ar": "لَيْلَة واحِدَة",
-    "tr": "laila wāḥida",
-    "de": "Eine Nacht"
-   }
+   "type": "word"
   },
   {
    "id": "w13-08",
    "ar": "مُكَيِّف",
    "tr": "mukaiyif",
    "de": "Klimaanlage",
-   "type": "word",
-   "ex": {
-    "ar": "المُكَيِّف لا يَعْمَل",
-    "tr": "al-mukaiyif lā yaʿmal",
-    "de": "Die Klimaanlage geht nicht"
-   }
+   "type": "word"
   },
   {
    "id": "w13-09",
    "ar": "حَمّام",
    "tr": "ḥammām",
    "de": "Bad, Badezimmer",
-   "type": "word",
-   "ex": {
-    "ar": "حَمّام نَظيف",
-    "tr": "ḥammām naẓīf",
-    "de": "Sauberes Bad"
-   }
+   "type": "word"
   },
   {
    "id": "w13-10",
    "ar": "نَظيف",
    "tr": "naẓīf",
    "de": "sauber",
-   "type": "word",
-   "ex": {
-    "ar": "الغُرْفَة نَظيفَة",
-    "tr": "al-ghurfa naẓīfa",
-    "de": "Das Zimmer ist sauber"
-   }
+   "type": "word"
   },
   {
    "id": "w13-11",
    "ar": "وَسِخ",
    "tr": "wasikh",
    "de": "schmutzig",
-   "type": "word",
-   "ex": {
-    "ar": "الحَمّام وَسِخ",
-    "tr": "al-ḥammām wasikh",
-    "de": "Das Bad ist schmutzig"
-   }
+   "type": "word"
   },
   {
    "id": "w13-12",
    "ar": "سَرير",
    "tr": "sarīr",
    "de": "Bett",
-   "type": "word",
-   "ex": {
-    "ar": "سَرير كَبير",
-    "tr": "sarīr kabīr",
-    "de": "Ein großes Bett"
-   }
+   "type": "word"
   },
   {
    "id": "w13-13",
    "ar": "مِنْشَفَة",
    "tr": "minschafa",
    "de": "Handtuch",
-   "type": "word",
-   "ex": {
-    "ar": "مِنْشَفَة نَظيفَة، مِنْ فَضْلِك",
-    "tr": "minschafa naẓīfa, min faḍlik",
-    "de": "Ein sauberes Handtuch, bitte"
-   }
+   "type": "word"
   },
   {
    "id": "w13-14",
    "ar": "واي فاي",
    "tr": "wāi fāi",
    "de": "WLAN",
-   "type": "word",
-   "ex": {
-    "ar": "أَيْنَ الواي فاي؟",
-    "tr": "aina l-wāi fāi",
-    "de": "Wo ist das WLAN?"
-   }
+   "type": "word"
   },
   {
    "id": "w13-15",
-   "ar": "ما كَلِمَة سِرّ الواي فاي؟",
-   "tr": "mā kalimat sirr al-wāi fāi",
-   "de": "Wie lautet das WLAN-Passwort?",
+   "ar": "كَلِمَة السِّرّ",
+   "tr": "kalimat as-sirr",
+   "de": "Passwort",
    "type": "phrase"
   },
   {
    "id": "w13-16",
-   "ar": "هَلِ الفُطور مَشْمول؟",
-   "tr": "hali l-fuṭūr maschmūl",
-   "de": "Ist das Frühstück inklusive?",
-   "type": "phrase"
+   "ar": "مَشْمول",
+   "tr": "maschmūl",
+   "de": "inklusive",
+   "type": "word"
   },
   {
    "id": "w13-17",
    "ar": "مَسْبَح",
    "tr": "masbaḥ",
    "de": "Schwimmbad, Pool",
-   "type": "word",
-   "ex": {
-    "ar": "المَسْبَح بِجانِب الشّاطِئ",
-    "tr": "al-masbaḥ bi-dschānib asch-schāṭiʾ",
-    "de": "Der Pool ist neben dem Strand"
-   }
+   "type": "word"
   },
   {
    "id": "w13-18",
    "ar": "مَصْعَد",
    "tr": "maṣʿad",
    "de": "Aufzug",
-   "type": "word",
-   "ex": {
-    "ar": "المَصْعَد هُناك",
-    "tr": "al-maṣʿad hunāka",
-    "de": "Der Aufzug ist dort"
-   }
+   "type": "word"
   },
   {
    "id": "w13-19",
    "ar": "طابِق",
    "tr": "ṭābiq",
    "de": "Stockwerk",
-   "type": "word",
-   "ex": {
-    "ar": "الطّابِق خَمْسَة",
-    "tr": "aṭ-ṭābiq khamsa",
-    "de": "Etage fünf"
-   }
+   "type": "word"
   },
   {
    "id": "w13-20",
-   "ar": "مَتى تَسْجيل الخُروج؟",
-   "tr": "matā tasdschīl al-khurūdsch",
-   "de": "Wann ist der Check-out?",
-   "type": "phrase"
+   "ar": "خُروج",
+   "tr": "khurūdsch",
+   "de": "Ausgang, Check-out",
+   "type": "word"
   }
  ]
 }

@@ -7,108 +7,63 @@
    "ar": "أَحَدَ عَشَر",
    "tr": "aḥada ʿaschar",
    "de": "elf",
-   "type": "word",
-   "ex": {
-    "ar": "أَحَدَ عَشَرَ رِيالًا",
-    "tr": "aḥada ʿaschara riyālan",
-    "de": "Elf Rial"
-   }
+   "type": "word"
   },
   {
    "id": "w05-02",
    "ar": "اِثْنا عَشَر",
    "tr": "ithnā ʿaschar",
    "de": "zwölf",
-   "type": "word",
-   "ex": {
-    "ar": "اِثْنا عَشَرَ رِيالًا",
-    "tr": "ithnā ʿaschara riyālan",
-    "de": "Zwölf Rial"
-   }
+   "type": "word"
   },
   {
    "id": "w05-03",
    "ar": "خَمْسَةَ عَشَر",
    "tr": "khamsata ʿaschar",
    "de": "fünfzehn",
-   "type": "word",
-   "ex": {
-    "ar": "خَمْسَةَ عَشَرَ رِيالًا",
-    "tr": "khamsata ʿaschara riyālan",
-    "de": "Fünfzehn Rial"
-   }
+   "type": "word"
   },
   {
    "id": "w05-04",
    "ar": "عِشْرون",
    "tr": "ʿischrūn",
    "de": "zwanzig",
-   "type": "word",
-   "ex": {
-    "ar": "عِشْرون رِيالًا",
-    "tr": "ʿischrūn riyālan",
-    "de": "Zwanzig Rial"
-   }
+   "type": "word"
   },
   {
    "id": "w05-05",
    "ar": "ثَلاثون",
    "tr": "thalāthūn",
    "de": "dreißig",
-   "type": "word",
-   "ex": {
-    "ar": "ثَلاثون رِيالًا",
-    "tr": "thalāthūn riyālan",
-    "de": "Dreißig Rial"
-   }
+   "type": "word"
   },
   {
    "id": "w05-06",
    "ar": "أَرْبَعون",
    "tr": "arbaʿūn",
    "de": "vierzig",
-   "type": "word",
-   "ex": {
-    "ar": "أَرْبَعون بَيْسَة",
-    "tr": "arbaʿūn baisa",
-    "de": "Vierzig Baisa"
-   }
+   "type": "word"
   },
   {
    "id": "w05-07",
    "ar": "خَمْسون",
    "tr": "khamsūn",
    "de": "fünfzig",
-   "type": "word",
-   "ex": {
-    "ar": "خَمْسون بَيْسَة",
-    "tr": "khamsūn baisa",
-    "de": "Fünfzig Baisa"
-   }
+   "type": "word"
   },
   {
    "id": "w05-08",
    "ar": "مِئَة",
    "tr": "miʾa",
    "de": "hundert",
-   "type": "word",
-   "ex": {
-    "ar": "مِئَة بَيْسَة",
-    "tr": "miʾat baisa",
-    "de": "Hundert Baisa"
-   }
+   "type": "word"
   },
   {
    "id": "w05-09",
    "ar": "أَلْف",
    "tr": "alf",
    "de": "tausend",
-   "type": "word",
-   "ex": {
-    "ar": "أَلْف بَيْسَة",
-    "tr": "alf baisa",
-    "de": "Tausend Baisa"
-   }
+   "type": "word"
   },
   {
    "id": "w05-10",
@@ -116,12 +71,7 @@
    "tr": "riyāl",
    "de": "Rial",
    "type": "word",
-   "note": "Omanischer Rial (OMR), 3 bis 10: riyālāt",
-   "ex": {
-    "ar": "خَمْسَة رِيالات",
-    "tr": "khamsat riyālāt",
-    "de": "Fünf Rial"
-   }
+   "note": "Omanischer Rial (OMR), 3 bis 10: riyālāt"
   },
   {
    "id": "w05-11",
@@ -129,12 +79,7 @@
    "tr": "baisa",
    "de": "Baisa",
    "type": "word",
-   "note": "1000 Baisa = 1 Rial",
-   "ex": {
-    "ar": "ثَلاثون بَيْسَة",
-    "tr": "thalāthūn baisa",
-    "de": "Dreißig Baisa"
-   }
+   "note": "1000 Baisa = 1 Rial"
   },
   {
    "id": "w05-12",
@@ -145,11 +90,6 @@
    "gulf": {
     "ar": "وايِد",
     "tr": "wāyid"
-   },
-   "ex": {
-    "ar": "رَخيص جِدًّا",
-    "tr": "rakhīṣ dschiddan",
-    "de": "Sehr billig"
    }
   },
   {
@@ -164,84 +104,49 @@
    "ar": "غالي",
    "tr": "ghālī",
    "de": "teuer",
-   "type": "word",
-   "ex": {
-    "ar": "هَذا غالي",
-    "tr": "hādhā ghālī",
-    "de": "Das ist teuer"
-   }
+   "type": "word"
   },
   {
    "id": "w05-15",
    "ar": "رَخيص",
    "tr": "rakhīṣ",
    "de": "billig",
-   "type": "word",
-   "ex": {
-    "ar": "هَذا رَخيص",
-    "tr": "hādhā rakhīṣ",
-    "de": "Das ist billig"
-   }
+   "type": "word"
   },
   {
    "id": "w05-16",
    "ar": "نِصْف",
    "tr": "niṣf",
    "de": "halb, Hälfte",
-   "type": "word",
-   "ex": {
-    "ar": "نِصْف رِيال",
-    "tr": "niṣf riyāl",
-    "de": "Ein halber Rial"
-   }
+   "type": "word"
   },
   {
    "id": "w05-17",
    "ar": "بِطاقَة",
    "tr": "biṭāqa",
    "de": "Karte (Kreditkarte)",
-   "type": "word",
-   "ex": {
-    "ar": "بِطاقَة، مِنْ فَضْلِك",
-    "tr": "biṭāqa, min faḍlik",
-    "de": "Karte, bitte"
-   }
+   "type": "word"
   },
   {
    "id": "w05-18",
    "ar": "كاش",
    "tr": "kāsch",
    "de": "bar, Bargeld",
-   "type": "word",
-   "ex": {
-    "ar": "نَعَم، كاش",
-    "tr": "naʿam, kāsch",
-    "de": "Ja, bar"
-   }
+   "type": "word"
   },
   {
    "id": "w05-19",
    "ar": "خَصْم",
    "tr": "khaṣm",
    "de": "Rabatt",
-   "type": "word",
-   "ex": {
-    "ar": "خَصْم، مِنْ فَضْلِك",
-    "tr": "khaṣm, min faḍlik",
-    "de": "Rabatt, bitte"
-   }
+   "type": "word"
   },
   {
    "id": "w05-20",
    "ar": "كَثير",
    "tr": "kathīr",
    "de": "viel",
-   "type": "word",
-   "ex": {
-    "ar": "ماء كَثير",
-    "tr": "māʾ kathīr",
-    "de": "Viel Wasser"
-   }
+   "type": "word"
   }
  ]
 }

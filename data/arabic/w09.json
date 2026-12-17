@@ -7,139 +7,84 @@
    "ar": "سُوق",
    "tr": "sūq",
    "de": "Souq, Markt",
-   "type": "word",
-   "ex": {
-    "ar": "أَيْنَ السُّوق؟",
-    "tr": "aina s-sūq",
-    "de": "Wo ist der Souq?"
-   }
+   "type": "word"
   },
   {
    "id": "w09-02",
    "ar": "ذَلِك",
    "tr": "dhālika",
    "de": "jenes, das da",
-   "type": "word",
-   "ex": {
-    "ar": "أُرِيد ذَلِك",
-    "tr": "urīd dhālika",
-    "de": "Ich möchte das da"
-   }
+   "type": "word"
   },
   {
    "id": "w09-03",
    "ar": "أَشْتَري",
    "tr": "aschtarī",
    "de": "ich kaufe",
-   "type": "word",
-   "ex": {
-    "ar": "أَشْتَري هَذا",
-    "tr": "aschtarī hādhā",
-    "de": "Ich kaufe das"
-   }
+   "type": "word"
   },
   {
    "id": "w09-04",
-   "ar": "أَنا أَنْظُر فَقَط",
-   "tr": "anā anẓur faqaṭ",
-   "de": "Ich schaue nur",
-   "type": "phrase"
+   "ar": "فَقَط",
+   "tr": "faqaṭ",
+   "de": "nur",
+   "type": "word"
   },
   {
    "id": "w09-05",
    "ar": "سِعْر",
    "tr": "siʿr",
    "de": "Preis",
-   "type": "word",
-   "ex": {
-    "ar": "السِّعْر غالي",
-    "tr": "as-siʿr ghālī",
-    "de": "Der Preis ist hoch"
-   }
+   "type": "word"
   },
   {
    "id": "w09-06",
    "ar": "أَقَلّ",
    "tr": "aqall",
    "de": "weniger, billiger",
-   "type": "word",
-   "ex": {
-    "ar": "سِعْر أَقَلّ",
-    "tr": "siʿr aqall",
-    "de": "Ein niedrigerer Preis"
-   }
+   "type": "word"
   },
   {
    "id": "w09-07",
    "ar": "أَكْثَر",
    "tr": "akthar",
    "de": "mehr",
-   "type": "word",
-   "ex": {
-    "ar": "أُرِيد أَكْثَر",
-    "tr": "urīd akthar",
-    "de": "Ich möchte mehr"
-   }
+   "type": "word"
   },
   {
    "id": "w09-08",
    "ar": "كَبير",
    "tr": "kabīr",
    "de": "groß",
-   "type": "word",
-   "ex": {
-    "ar": "هَذا كَبير",
-    "tr": "hādhā kabīr",
-    "de": "Das ist groß"
-   }
+   "type": "word"
   },
   {
    "id": "w09-09",
    "ar": "صَغير",
    "tr": "ṣaghīr",
    "de": "klein",
-   "type": "word",
-   "ex": {
-    "ar": "هَذا صَغير",
-    "tr": "hādhā ṣaghīr",
-    "de": "Das ist klein"
-   }
+   "type": "word"
   },
   {
    "id": "w09-10",
    "ar": "لَوْن",
    "tr": "laun",
    "de": "Farbe",
-   "type": "word",
-   "ex": {
-    "ar": "ما اللَّوْن؟",
-    "tr": "mā l-laun",
-    "de": "Welche Farbe?"
-   }
+   "type": "word"
   },
   {
    "id": "w09-11",
    "ar": "هَدِيَّة",
    "tr": "hadiyya",
    "de": "Geschenk",
-   "type": "word",
-   "ex": {
-    "ar": "هَذا هَدِيَّة",
-    "tr": "hādhā hadiyya",
-    "de": "Das ist ein Geschenk"
-   }
+   "type": "word"
   },
   {
    "id": "w09-12",
    "ar": "بَخور",
    "tr": "bakhūr",
    "de": "Räucherwerk",
-   "type": "word",
-   "ex": {
-    "ar": "بَخور عُمانِيّ",
-    "tr": "bakhūr ʿumānī",
-    "de": "Omanisches Räucherwerk"
-   }
+   "type": "word"
   },
   {
    "id": "w09-13",
@@ -147,12 +92,7 @@
    "tr": "lubān",
    "de": "Weihrauch",
    "type": "word",
-   "note": "Omans berühmtes Harz aus Dhofar",
-   "ex": {
-    "ar": "لُبان وَبَخور",
-    "tr": "lubān wa-bakhūr",
-    "de": "Weihrauch und Räucherwerk"
-   }
+   "note": "Omans berühmtes Harz aus Dhofar"
   },
   {
    "id": "w09-14",
@@ -160,42 +100,27 @@
    "tr": "khandschar",
    "de": "Krummdolch",
    "type": "word",
-   "note": "Der Khanjar ist Omans Wahrzeichen",
-   "ex": {
-    "ar": "خِنْجَر عُمانِيّ",
-    "tr": "khandschar ʿumānī",
-    "de": "Omanischer Khanjar"
-   }
+   "note": "Der Khanjar ist Omans Wahrzeichen"
   },
   {
    "id": "w09-15",
    "ar": "فِضَّة",
    "tr": "fiḍḍa",
    "de": "Silber",
-   "type": "word",
-   "ex": {
-    "ar": "خِنْجَر فِضَّة",
-    "tr": "khandschar fiḍḍa",
-    "de": "Silberdolch"
-   }
+   "type": "word"
   },
   {
    "id": "w09-16",
    "ar": "قُماش",
    "tr": "qumāsch",
    "de": "Stoff",
-   "type": "word",
-   "ex": {
-    "ar": "قُماش جَميل",
-    "tr": "qumāsch dschamīl",
-    "de": "Schöner Stoff"
-   }
+   "type": "word"
   },
   {
    "id": "w09-17",
-   "ar": "ما آخِر سِعْر؟",
-   "tr": "mā ākhir siʿr",
-   "de": "Was ist dein letzter Preis?",
+   "ar": "آخِر سِعْر؟",
+   "tr": "ākhir siʿr",
+   "de": "Letzter Preis?",
    "type": "phrase"
   },
   {
@@ -207,9 +132,9 @@
   },
   {
    "id": "w09-19",
-   "ar": "هَلْ يُمْكِن خَصْم؟",
-   "tr": "hal yumkin khaṣm",
-   "de": "Ist ein Rabatt möglich?",
+   "ar": "في خَصْم؟",
+   "tr": "fī khaṣm",
+   "de": "Gibt es Rabatt?",
    "type": "phrase"
   },
   {

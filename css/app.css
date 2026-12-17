@@ -262,3 +262,10 @@ body.gated{overflow:hidden}
 .radio [aria-current] h3,.radio [aria-current]>.i{color:var(--safran)}.radio .rows span[lang]{font-weight:500;margin-left:6px}
 @media(min-width:960px){.kasse{max-width:720px!important;margin-left:max(0px,calc((100% - 1080px)/2))!important}}
 @media(max-width:350px){.modes span{font-size:.75rem}}
+
+/* Hören und Sprechen */
+.lies{font-weight:600;font-size:1.125rem}.lies.huge{font:400 2.375rem/1.2 var(--disp);color:var(--ink);hyphens:manual}.word .note b,.gulf b{color:var(--ink)}
+.two-snd{display:flex;align-items:center;gap:14px;margin-bottom:8px}.snd.big{width:88px;height:88px;background:var(--safran);color:var(--on)}.snd.big:hover{background:var(--wadi-d)}.snd.big .i{width:42px;height:42px}
+.slow{min-height:48px;padding:0 18px;border-radius:24px;background:var(--tint);font-weight:600}.slow:hover{background:#3A3392}
+.opt.voice{display:flex;align-items:center;justify-content:center;gap:10px}.pairs .opt{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px}.pairs .i{width:20px;height:20px;color:var(--safran)}.pairs .lies{font-size:1rem}
+.mic{display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 26px;border-radius:30px;background:var(--coral);color:#fff;font-weight:600;margin-top:12px;background:#B93B2B}.mic.on{animation:mic 1s ease-in-out infinite alternate}.mic:disabled{opacity:.6}@keyframes mic{to{box-shadow:0 0 0 12px rgba(217,80,63,.35)}}

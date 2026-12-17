@@ -7,24 +7,14 @@
    "ar": "صِفْر",
    "tr": "ṣifr",
    "de": "null",
-   "type": "word",
-   "ex": {
-    "ar": "لا، صِفْر",
-    "tr": "lā, ṣifr",
-    "de": "Nein, null"
-   }
+   "type": "word"
   },
   {
    "id": "w04-02",
    "ar": "واحِد",
    "tr": "wāḥid",
    "de": "eins",
-   "type": "word",
-   "ex": {
-    "ar": "ماء واحِد، مِنْ فَضْلِك",
-    "tr": "māʾ wāḥid, min faḍlik",
-    "de": "Ein Wasser, bitte"
-   }
+   "type": "word"
   },
   {
    "id": "w04-03",
@@ -32,120 +22,70 @@
    "tr": "ithnān",
    "de": "zwei",
    "type": "word",
-   "note": "Vor Nomen: ithnain",
-   "ex": {
-    "ar": "اِثْنان، مِنْ فَضْلِك",
-    "tr": "ithnān, min faḍlik",
-    "de": "Zwei, bitte"
-   }
+   "note": "Vor Nomen: ithnain"
   },
   {
    "id": "w04-04",
    "ar": "ثَلاثَة",
    "tr": "thalātha",
    "de": "drei",
-   "type": "word",
-   "ex": {
-    "ar": "ثَلاثَة، شُكْرًا",
-    "tr": "thalātha, schukran",
-    "de": "Drei, danke"
-   }
+   "type": "word"
   },
   {
    "id": "w04-05",
    "ar": "أَرْبَعَة",
    "tr": "arbaʿa",
    "de": "vier",
-   "type": "word",
-   "ex": {
-    "ar": "نَحْنُ أَرْبَعَة",
-    "tr": "naḥnu arbaʿa",
-    "de": "Wir sind vier"
-   }
+   "type": "word"
   },
   {
    "id": "w04-06",
    "ar": "خَمْسَة",
    "tr": "khamsa",
    "de": "fünf",
-   "type": "word",
-   "ex": {
-    "ar": "خَمْسَة، تَمام",
-    "tr": "khamsa, tamām",
-    "de": "Fünf, passt"
-   }
+   "type": "word"
   },
   {
    "id": "w04-07",
    "ar": "سِتَّة",
    "tr": "sitta",
    "de": "sechs",
-   "type": "word",
-   "ex": {
-    "ar": "سِتَّة، طَيِّب",
-    "tr": "sitta, ṭaiyib",
-    "de": "Sechs, okay"
-   }
+   "type": "word"
   },
   {
    "id": "w04-08",
    "ar": "سَبْعَة",
    "tr": "sabʿa",
    "de": "sieben",
-   "type": "word",
-   "ex": {
-    "ar": "سَبْعَة، نَعَم",
-    "tr": "sabʿa, naʿam",
-    "de": "Sieben, ja"
-   }
+   "type": "word"
   },
   {
    "id": "w04-09",
    "ar": "ثَمانِيَة",
    "tr": "thamāniya",
    "de": "acht",
-   "type": "word",
-   "ex": {
-    "ar": "ثَمانِيَة، لا بَأْس",
-    "tr": "thamāniya, lā baʾs",
-    "de": "Acht, passt schon"
-   }
+   "type": "word"
   },
   {
    "id": "w04-10",
    "ar": "تِسْعَة",
    "tr": "tisʿa",
    "de": "neun",
-   "type": "word",
-   "ex": {
-    "ar": "تِسْعَة، جَميل",
-    "tr": "tisʿa, dschamīl",
-    "de": "Neun, schön"
-   }
+   "type": "word"
   },
   {
    "id": "w04-11",
    "ar": "عَشَرَة",
    "tr": "ʿaschara",
    "de": "zehn",
-   "type": "word",
-   "ex": {
-    "ar": "عَشَرَة، مُمْتاز",
-    "tr": "ʿaschara, mumtāz",
-    "de": "Zehn, ausgezeichnet"
-   }
+   "type": "word"
   },
   {
    "id": "w04-12",
    "ar": "كَمْ",
    "tr": "kam",
    "de": "wie viel, wie viele",
-   "type": "word",
-   "ex": {
-    "ar": "كَمْ ماء؟",
-    "tr": "kam māʾ",
-    "de": "Wie viel Wasser?"
-   }
+   "type": "word"
   },
   {
    "id": "w04-13",
@@ -156,11 +96,6 @@
    "gulf": {
     "ar": "أَيْش",
     "tr": "ēsch"
-   },
-   "ex": {
-    "ar": "ما هَذا؟",
-    "tr": "mā hādhā",
-    "de": "Was ist das?"
    }
   },
   {
@@ -168,24 +103,14 @@
    "ar": "مَنْ",
    "tr": "man",
    "de": "wer",
-   "type": "word",
-   "ex": {
-    "ar": "مَنْ أَنْتَ؟",
-    "tr": "man anta",
-    "de": "Wer bist du?"
-   }
+   "type": "word"
   },
   {
    "id": "w04-15",
    "ar": "مَتى",
    "tr": "matā",
    "de": "wann",
-   "type": "word",
-   "ex": {
-    "ar": "مَتى هَذا؟",
-    "tr": "matā hādhā",
-    "de": "Wann ist das?"
-   }
+   "type": "word"
   },
   {
    "id": "w04-16",
@@ -196,11 +121,6 @@
    "gulf": {
     "ar": "لَيْش",
     "tr": "lēsch"
-   },
-   "ex": {
-    "ar": "لِماذا لا؟",
-    "tr": "limādhā lā",
-    "de": "Warum nicht?"
    }
   },
   {
@@ -208,24 +128,14 @@
    "ar": "كَيْف",
    "tr": "kaif",
    "de": "wie",
-   "type": "word",
-   "ex": {
-    "ar": "كَيْف هَذا؟",
-    "tr": "kaif hādhā",
-    "de": "Wie ist das?"
-   }
+   "type": "word"
   },
   {
    "id": "w04-18",
    "ar": "هَلْ",
    "tr": "hal",
    "de": "Fragewort für Ja/Nein-Fragen",
-   "type": "word",
-   "ex": {
-    "ar": "هَلْ أَنْتَ سائِح؟",
-    "tr": "hal anta sāʾiḥ",
-    "de": "Bist du Tourist?"
-   }
+   "type": "word"
   },
   {
    "id": "w04-19",
@@ -233,24 +143,14 @@
    "tr": "hādhā",
    "de": "das, dies (m.)",
    "type": "word",
-   "note": "Weiblich: hādhihi",
-   "ex": {
-    "ar": "هَذا ماء",
-    "tr": "hādhā māʾ",
-    "de": "Das ist Wasser"
-   }
+   "note": "Weiblich: hādhihi"
   },
   {
    "id": "w04-20",
    "ar": "هُنا",
    "tr": "hunā",
    "de": "hier",
-   "type": "word",
-   "ex": {
-    "ar": "أَنا هُنا",
-    "tr": "anā hunā",
-    "de": "Ich bin hier"
-   }
+   "type": "word"
   }
  ]
 }

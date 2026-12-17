@@ -15,13 +15,14 @@ export const onRadio = f => { paintRadio = f; };
 const paint = () => { document.querySelectorAll('.ib[data-a=radio]').forEach(b => { b.dataset.on = wanted ? 1 : 0; b.setAttribute('aria-label', wanted ? 'Radio, Musik läuft' : 'Radio, Musik ist aus'); }); paintRadio(); };
 // Auf dem iPhone lässt sich die Lautstärke nicht setzen. Dort hält die Musik beim Vorlesen kurz an.
 au.volume = .5; const canFade = au.volume === .5;
-let run = 0, again = false;
+let run = 0, again = false, quiet = false;
 async function start(x, retry) {
   const r = ++run; again = !!retry; now = x; busy = true; wanted = true; set('local/music', 1, true);
   if (!x.live) set('local/song', (SONGS.indexOf(x) + 1) % SONGS.length, true);
   clearTimeout(duck.t); if (canFade) au.volume = x.live || picked ? .8 : .5;
   au.src = x.src; paint();
   if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: x.t, artist: x.who, album: 'Oman 2027' });
+  if (quiet) { busy = false; return true; } // in einer Lektion nur bereitlegen
   try { await au.play(); fails = 0; return true; } catch (e) { return e.name === 'AbortError' && !au.error ? true : broken(x, r); }
 }
 // Lädt ein Lied nicht, kommt das nächste. Ohne Netz bleibt das eigene Stück aus dem Speicher.
@@ -43,17 +44,19 @@ au.addEventListener('waiting', () => { busy = true; paint(); });
 au.addEventListener('error', () => { if (wanted && au.getAttribute('src')) broken(now, run); });
 au.addEventListener('ended', () => { if (wanted) step(1); });
 if ('mediaSession' in navigator) for (const [k, f] of [['play', () => music(true)], ['pause', () => music(false)], ['nexttrack', () => step(1)], ['previoustrack', () => step(-1)]]) try { navigator.mediaSession.setActionHandler(k, f); } catch {}
+// In Lektionen ist Ruhe, damit du die Aussprache gut hörst.
+export function hush(on) { if (on === quiet) return; quiet = on; clearTimeout(duck.t); duck.held = false; if (!wanted) return; if (on) au.pause(); else { if (canFade) au.volume = now.live || picked ? .8 : .5; const r = run; au.play().catch(e => { if (e.name !== 'AbortError') broken(now, r); }); } }
 // Beim Vorlesen leiser
 export function duck() {
-  if (!wanted || au.paused && !duck.held) return; clearTimeout(duck.t);
+  if (quiet || !wanted || au.paused && !duck.held) return; clearTimeout(duck.t);
   const v = now.live || picked ? .8 : .5;
   if (canFade) { au.volume = .12; duck.t = setTimeout(() => { au.volume = v; }, 2600); }
   else { duck.held = true; au.pause(); duck.t = setTimeout(() => { duck.held = false; if (wanted) au.play().catch(() => {}); }, 2600); }
 }
 // Hintergrundmusik schweigt, wenn die Seite zu ist. Selbst gewählte Sender laufen weiter.
-document.addEventListener('visibilitychange', () => { if (!wanted || picked) return; document.hidden ? au.pause() : au.play().catch(() => {}); });
+document.addEventListener('visibilitychange', () => { if (!wanted || picked || quiet) return; document.hidden ? au.pause() : au.play().catch(() => {}); });
 // Nach Anrufen oder Siri hält iOS den Ton an, die nächste Berührung holt ihn zurück.
-document.addEventListener('click', e => { if (wanted && au.paused && !duck.held && !busy && !e.target.closest('dialog,#gate,[data-a=radio]')) au.play().catch(() => {}); });
+document.addEventListener('click', e => { if (wanted && !quiet && au.paused && !duck.held && !busy && !e.target.closest('dialog,#gate,[data-a=radio]')) au.play().catch(() => {}); });
 
 /* Begrüßung */
 const DAY = h => h >= 4 && h < 11 ? ['صباح الخير', 'ṣabāḥ al-khair', 'Guten Morgen'] : h >= 17 || h < 4 ? ['مساء الخير', 'masāʾ al-khair', 'Guten Abend'] : ['السلام عليكم', 'as-salāmu ʿalaykum', 'Friede sei mit euch'];

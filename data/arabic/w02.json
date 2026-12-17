@@ -35,9 +35,9 @@
   },
   {
    "id": "w02-05",
-   "ar": "مَعْذِرَة",
-   "tr": "maʿdhira",
-   "de": "Verzeihung",
+   "ar": "ما في مُشْكِلَة",
+   "tr": "mā fī muschkila",
+   "de": "Kein Problem",
    "type": "phrase"
   },
   {
@@ -63,18 +63,19 @@
   },
   {
    "id": "w02-09",
-   "ar": "جَزاكَ اللّٰه خَيْرًا",
-   "tr": "dschazāka llāhu khairan",
-   "de": "Gott vergelte es dir (herzlicher Dank)",
-   "type": "phrase"
+   "ar": "يَلّا",
+   "tr": "yalla",
+   "de": "Los, auf geht's",
+   "type": "word",
+   "note": "Hörst du in Oman ständig"
   },
   {
    "id": "w02-10",
-   "ar": "يُعْطيكَ العافِيَة",
-   "tr": "yuʿṭīka l-ʿāfiya",
-   "de": "Danke für deine Mühe",
-   "type": "phrase",
-   "note": "Typisch Golf, sehr höflich"
+   "ar": "خَلاص",
+   "tr": "khalāṣ",
+   "de": "Fertig, das reicht",
+   "type": "word",
+   "note": "Auch beim Nachschenken von Kaffee"
   },
   {
    "id": "w02-11",
@@ -115,11 +116,6 @@
    "gulf": {
     "ar": "زَيْن",
     "tr": "zain"
-   },
-   "ex": {
-    "ar": "طَيِّب، شُكْرًا",
-    "tr": "ṭaiyib, schukran",
-    "de": "Okay, danke"
    }
   },
   {
@@ -127,12 +123,7 @@
    "ar": "تَمام",
    "tr": "tamām",
    "de": "Alles klar, passt",
-   "type": "word",
-   "ex": {
-    "ar": "نَعَم، تَمام",
-    "tr": "naʿam, tamām",
-    "de": "Ja, alles klar"
-   }
+   "type": "word"
   },
   {
    "id": "w02-17",
@@ -143,11 +134,6 @@
    "gulf": {
     "ar": "حِلْو",
     "tr": "ḥilw"
-   },
-   "ex": {
-    "ar": "جَميل، شُكْرًا",
-    "tr": "dschamīl, schukran",
-    "de": "Schön, danke"
    }
   },
   {
@@ -155,24 +141,14 @@
    "ar": "مُمْتاز",
    "tr": "mumtāz",
    "de": "Ausgezeichnet",
-   "type": "word",
-   "ex": {
-    "ar": "شُكْرًا، مُمْتاز",
-    "tr": "schukran, mumtāz",
-    "de": "Danke, ausgezeichnet"
-   }
+   "type": "word"
   },
   {
    "id": "w02-19",
    "ar": "مَبْروك",
    "tr": "mabrūk",
    "de": "Glückwunsch",
-   "type": "word",
-   "ex": {
-    "ar": "مَبْروك، مُمْتاز!",
-    "tr": "mabrūk, mumtāz",
-    "de": "Glückwunsch, ausgezeichnet!"
-   }
+   "type": "word"
   },
   {
    "id": "w02-20",

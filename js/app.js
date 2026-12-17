@@ -4,7 +4,7 @@ import { esc, uid, iso, day, addDays, diff, today, fmt, arDigits, safeUrl, icon 
 import { WPLACES, forecast, seasonAverage, sky, warnings } from './weather.js';
 import { makeMap, pin, drive, geocode, AIRPORT } from './map.js';
 import { hero, band } from './scene.js';
-import { gate, cheer, music, playing, duck, radio, onRadio, tune, step } from './fx.js';
+import { gate, cheer, music, playing, hush, duck, radio, onRadio, tune, step } from './fx.js';
 import { SONGS, LIVE } from './songs.js';
 import * as Kasse from './kasse.js';
 import * as L from './learn.js';
@@ -243,7 +243,7 @@ function vArabic() {
   if (!Object.keys(L.COURSE).length) return offline();
   return `${head('Themen', '#arabisch')}${L.hasVoice() ? '' : '<p class="small mute">Auf diesem Gerät ist keine arabische Stimme installiert. Auf dem iPhone findest du sie unter Einstellungen, Bedienungshilfen, Gesprochene Inhalte, Stimmen.</p>'}
   <ul class="rows weeks">${Array.from({ length: 18 }, (_, i) => { const k = i + 1, c = L.COURSE[k], o = L.isOpen(k), d = L.weekDone(k); if (!c) return ''; const b = `<span class="n">${k}</span><div><h3>${esc(c.title)}</h3><p class="small mute">${o ? `${d} von 20` : `Ab ${fmt(L.weekStart(k), { day: 'numeric', month: 'long' })}`}</p></div>`; return `<li class="${d >= 20 ? 'done' : o ? '' : 'lock'}">${o ? `<a href="#arabisch/${k}">${b}${icon('next')}</a>` : `<div>${b}</div>`}</li>`; }).join('')}</ul>
-  <h2>Die Schrift</h2><p class="mute" style="margin-bottom:12px">28 Buchstaben, gelesen von rechts nach links.</p><div class="letters">${L.LETTERS.map(l => `<div><span class="ar" lang="ar">${esc(l.ar)}</span>${esc(l.name)}</div>`).join('')}</div>${betHtml()}`;
+  <h2>So liest du die Aussprache</h2><dl class="facts">${L.RULES.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${betHtml()}`;
 }
 function vWeek(w) {
   const c = L.COURSE[w]; if (!c) return vArabic();
@@ -251,7 +251,7 @@ function vWeek(w) {
   const n = L.weekDone(w);
   return `${head(`Thema ${w}: ${esc(c.title)}`, '#arabisch/liste')}<a class="btn wide" style="max-width:420px;margin-left:0" href="${n < 20 ? '#arabisch' : `#lernen/${w}`}">${n < 20 ? 'Auf der Karte weiterspielen' : 'Noch mal üben'}</a>
   <p class="small mute" style="margin-top:14px">Die Balken zeigen, wie sicher du bist. Ab vier Balken zählt das Wort für die Wette.</p>
-  <ul class="rows vocab" style="margin-top:10px">${c.items.map(i => { const b = mine(`words/${i.id}/b`, 0); return `<li>${sayBtn(i.ar)}<div><span class="ar" lang="ar" dir="rtl" style="text-align:left">${esc(i.ar)}</span><span class="tr">${esc(i.tr)}</span><br>${esc(i.de)}</div><span class="boxes" role="img" aria-label="Stufe ${b} von 5">${[1, 2, 3, 4, 5].map(x => `<i class="${x <= b ? 'on' : ''}"></i>`).join('')}</span></li>`; }).join('')}</ul>`;
+  <ul class="rows vocab" style="margin-top:10px">${c.items.map(i => { const b = mine(`words/${i.id}/b`, 0); return `<li>${sayBtn(i.ar)}<div><span class="lies">${esc(L.lies(i.tr))}</span><br>${esc(i.de)}</div><span class="boxes" role="img" aria-label="Stufe ${b} von 5">${[1, 2, 3, 4, 5].map(x => `<i class="${x <= b ? 'on' : ''}"></i>`).join('')}</span></li>`; }).join('')}</ul>`;
 }
 
 /* ---------- Liste ---------- */
@@ -299,6 +299,7 @@ const plan = (i, x) => set(`trip/plan/${i}/${uid()}`, { o: Date.now(), by: me(),
 function draw(keep) {
   const id = ++drawId, y = scrollY; map?.remove(); map = null; clearInterval(tick);
   const [tab, sub] = (location.hash.slice(1) || 'start').split('/');
+  hush(tab === 'lernen');
   const ready = me() && mine('flight/at') && trip().a && trip().b;
   nav.hidden = !ready; document.body.classList.toggle('racing', !!ready && tab === 'arabisch' && !sub); document.body.classList.toggle('learning', !ready || tab === 'lernen');
   if (!ready) { app.innerHTML = vSetup(); return; }
@@ -350,7 +351,7 @@ const A = {
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-say],[data-l],[data-a]'); if (!b) return;
-  if (b.dataset.say) return L.say(b.dataset.say); if (b.dataset.l) return L.lessonClick(b);
+  if (b.dataset.say) return L.say(b.dataset.say, b.dataset.slow); if (b.dataset.l) return L.lessonClick(b);
   if (b.closest('label')) e.preventDefault(); A[b.dataset.a]?.(b);
 });
 document.addEventListener('change', e => {
